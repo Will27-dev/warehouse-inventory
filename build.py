@@ -12,7 +12,8 @@ html = html.replace('<script src="js/app.js', "".join('<script src="%s"></script
 # Web-font links stay as links; offline, the single file falls back to system fonts.
 html = re.sub(r'<link\s+rel="stylesheet"\s+href="(?!https?:)([^"]+)"\s*/?>',
               lambda m: "<style>\n" + read(m.group(1)) + "</style>", html)
-html = re.sub(r'<script\s+src="([^"]+)"\s*></script>',
+# async/defer/id are dropped: inline scripts run in page order (items, then readers, then app).
+html = re.sub(r'<script\b[^>]*?\ssrc="([^"]+)"[^>]*></script>',
               lambda m: "<script>\n" + read(m.group(1)) + "\n</script>", html)
 # Images under img/ (the logo and tab icon) go in as data URIs.
 import base64

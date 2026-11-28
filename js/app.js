@@ -361,9 +361,20 @@
       h: (n + " " + d + " " + l + " " + notes + " " + c).toLowerCase(),
     };
   }
+  // The item list (js/data/items-data.js) loads after the page, so the page shows at once.
+  var itemsReady = false;
+  function itemsOn() {
+    itemsReady = !!window.BASE;
+    if (itemsReady && !window.CATID) {
+      window.CATID = {}; // Cat ID by item number, from the list's 6th column
+      BASE.forEach(function (r) {
+        if (r[5]) CATID[r[0]] = r[5];
+      });
+    }
+  }
   function rebuild() {
     items = [];
-    BASE.forEach(function (r, i) {
+    (window.BASE || []).forEach(function (r, i) {
       var id = "b" + i;
       if (st.deleted[id]) return;
       var e = st.edits[id];
@@ -578,7 +589,9 @@
         : "Locator prefix <code>" + esc(TABS[sel[0]].p) + "</code>");
     var e = $("empty");
     e.hidden = list.length > 0;
-    e.textContent = st.lowOnly && !$("q").value.trim()
+    e.textContent = !itemsReady
+      ? "Loading items…"
+      : st.lowOnly && !$("q").value.trim()
       ? "Nothing here is low on stock. Set a low stock level in an item's Edit form."
       : m.searching
       ? "No items in this tab match your search. The numbers on the other tabs show where matches are."
@@ -2579,7 +2592,7 @@
     wrap.hidden = !vis.length;
     emp.hidden = !!vis.length;
     updEwoSel();
-    emp.textContent = "No items match your search in " + ewoLabel().toLowerCase() + ".";
+    emp.textContent = itemsReady ? "No items match your search in " + ewoLabel().toLowerCase() + "." : "Loading items…";
     $("ewoN").textContent = list.length.toLocaleString();
     $("ewoNote").textContent =
       "Showing " +
@@ -5308,7 +5321,9 @@
       })
       .join("");
     $("gMore").textContent = !n
-      ? terms.length
+      ? !itemsReady
+        ? "Loading items…"
+        : terms.length
         ? "No items match “" + raw + "”. Try fewer words, or just the item number."
         : "No items to show yet."
       : n > GMAX
@@ -13269,6 +13284,7 @@
 
   loadDl();
   load();
+  itemsOn();
   rebuild();
   // A session from before the cloud login has no cloud sign-in: ask to sign in again.
   if (sess && !cloudOn()) setSess(null);
@@ -13285,4 +13301,17 @@
       })
       .catch(function () {});
   } else cloudSync(true);
+  if (!itemsReady) {
+    $("itemsData").addEventListener("load", function () {
+      itemsOn();
+      rebuild();
+      render();
+    });
+    $("itemsData").addEventListener("error", function () {
+      toast("The item list didn't load. Check the connection, then reload the page.");
+    });
+  }
+  // Keep a copy of the app on this device (sw.js) so later opens start at once, even on weak signal.
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
+    navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
