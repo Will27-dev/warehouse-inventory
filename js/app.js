@@ -4377,17 +4377,15 @@
     ["Front Receiving", '<path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-8h8v8"/>'],
     ["Back Receiving", '<rect x="2" y="7" width="13" height="9" rx="1"/><path d="M15 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'],
     ["Consignments", '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>'],
-    ["Shipping", '<path d="M3 12h13M12 7l5 5-5 5"/><path d="M21 4v16"/>'],
-    ["Inventory Counts", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
     ["Pick Lists", '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'],
     ["Put Away", '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>'],
     ["Equipment", '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'],
     ["Other", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/>'],
   ];
-  // Tiles: everything first, then the topics. "Other" has no tile; its solutions show under All.
+  // Tiles: everything first, then every topic. Solutions saved under a removed topic (Shipping, Inventory Counts) show under All and in search.
   var SOL_TILES = [
     ["All Problems & Solutions", '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
-  ].concat(SOL_TAGS.slice(0, 8));
+  ].concat(SOL_TAGS);
   var solTag = -1; // the open tile (index into SOL_TILES; 0 = all), -1: none
   function solTileOf(tag) {
     var i = SOL_TILES.findIndex(function (g) {
