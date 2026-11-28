@@ -410,6 +410,15 @@
     ["Select Create new manifest to start a trip, then scan each box onto it.", "Select Done Loading once every box is on the truck.", "Select Submit manifest to send a fully delivered trip to Manage."],
     ["Choose a date, then select Create daily summary.", "It lists each person's pick lists, put aways, deliveries and Greens moves for that day.", "Pick an earlier date to look back at a past shift."],
     ["Select a location to see it by size and count it.", "Select Save for later to finish a count another time, then Continue to pick it up.", "Transfers saved for later wait under Transferable until someone approves them."],
+    // 7 onward: Manage, one set per section (7 + mgOpt).
+    ["Select Users to add people or change their access.", "Select Permissions to choose what each person is allowed to do.", "Tick Show hidden users to see people you've hidden from your lists."],
+    ["Choose a day to see every delivery created that day.", "Select a name to open their manifest.", "Trips sent with Submit manifest on the Delivery page show up here."],
+    ["Select Upload PDF, or drag PDF files onto the page.", "PDFs up to 30 MB are saved to the cloud, so every device can use them.", "Uploaded forms can be used as inspection sheet templates."],
+    ["Choose a day to see submitted pick lists and stock changes.", "See who added, removed or moved stock on that day.", "Select a name to see their last 7 days."],
+    ["Finished inspection sheets are listed newest first.", "Templates in the cloud are the blank forms people fill in.", "Select View or Download PDF on a finished sheet."],
+    ["See the top 10 departments that order on pick lists.", "See the top 10 items they order.", "Compare this month with last month."],
+    ["Select a location to see it by size and count it.", "Select Create greens count to count a location.", "Select Transfer to move greens between locations."],
+    ["Problems show here when someone uses App problems? in the left menu.", "Add a note if you like, then tick Resolved.", "The person who reported it sees the note under the bell on their profile."],
   ];
   function renderRail(k) {
     $("rail").hidden = !(k >= 0 && RAIL_TIPS[k]);
@@ -499,7 +508,7 @@
     if (!$("solPanel").hidden) renderSol();
     if (tp === 5) renderSummary();
     if (onEwos) renderEwosPage();
-    renderRail(onSide || onMg ? -1 : onInv ? 0 : tp);
+    renderRail(onSide ? -1 : onMg ? 7 + mgOpt : onInv ? 0 : tp);
     if (!onInv) return;
     var list = m.list,
       vis = list.slice(0, shown);
@@ -6301,6 +6310,7 @@
     mgOpt = +b.dataset.opt;
     $("mgBody").dataset.dir = "fwd";
     renderManage();
+    renderRail(7 + mgOpt);
   });
 
   var mgShowHid = false,
