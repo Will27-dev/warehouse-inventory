@@ -5137,6 +5137,15 @@ html.dark .pfj1 { --jc: #B69CF5; } html.dark .pfj2 { --jc: #EE6C2C; } html.dark 
 #profDlg .pfjh svg { width: 18px; height: 18px; flex: none; }
 #profDlg .pfacts b { font-family: var(--disp); font-size: 34px; line-height: 1; margin-top: 6px; }
 #profDlg .pfacts small { color: var(--mute); font-size: 12px; }
+/* Profile tiles lift and tilt a little on hover (alternate tiles lean opposite ways); off for reduced motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #profDlg .pfacts button { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+  #profDlg .pfacts button:hover, #profDlg .pfacts button:focus-visible { transform: translateY(-4px) rotate(-1.5deg); }
+  #profDlg .pfacts button:nth-child(even):hover, #profDlg .pfacts button:nth-child(even):focus-visible { transform: translateY(-4px) rotate(1.5deg); }
+  #profDlg .pfacts button:active { transform: translateY(-1px) scale(.98); transition-duration: .08s; }
+  #profDlg .pfjh svg { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+  #profDlg .pfacts button:hover .pfjh svg { transform: rotate(-10deg) scale(1.15); }
+}
 </style>
     <script>
 /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
