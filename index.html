@@ -6,7 +6,7 @@
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
-    <title>Warehouse inventory</title>
+    <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261130g" />
+    <link rel="stylesheet" href="css/styles.css?v=20261130h" />
     <script src="js/theme.js"></script>
   </head>
   <body>
@@ -62,7 +62,7 @@
       <footer class="ldlegal"><a href="terms.html">Terms of service</a><a href="cookies.html">Cookie policy</a></footer>
       <dialog id="ldDlg" class="lddlg" aria-labelledby="ldDlgH">
         <form class="lgcard ldform" id="ldForm">
-          <h2 id="ldDlgH">Log in</h2>
+          <h2 id="ldDlgH">Log In</h2>
           <p class="ldhint">Use the email and password your manager set up for you.</p>
           <label>Email<input name="em" type="email" required autocomplete="username" /></label>
           <label>Password<input name="pw" type="password" required autocomplete="current-password" /></label>
@@ -87,7 +87,7 @@
       <div class="hmbody">
         <div class="hmleft">
           <svg class="hmrack" viewBox="0 30 640 340" aria-hidden="true"><g fill="none" class="sv-ink-s" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".28"><path d="M40 40V362M52 40V362M220 40V362M232 40V362M400 40V362M412 40V362M580 40V362M592 40V362"/><path d="M46 48V356M226 48V356M406 48V356M586 48V356" stroke-dasharray="2 9"/><path d="M52 60L40 90M52 120L40 150M232 60L220 90M232 120L220 150M412 60L400 90M412 120L400 150M592 60L580 90M592 120L580 150"/><path d="M60 130h150v8H60zM240 130h150v8H240zM420 130h150v8H420zM60 240h150v8H60zM420 240h150v8H420zM60 346h150v8H60zM240 346h150v8H240z"/><path d="M66 82h64v48H66zM98 82v16M136 96h54v34h-54zM163 96v12M246 70h48v60h-48zM270 70v16M300 90h80v40h-80zM340 90v14M430 98h40v32h-40zM450 98v10M476 76h86v54h-86zM519 76v18M66 196h70v44H66zM101 196v14M142 210h60v30h-60zM172 210v10M432 186h56v54h-56zM460 186v16M494 204h66v36h-66zM527 204v12M68 300h52v46H68zM94 300v14M126 292h76v54h-76zM164 292v16M250 306h60v40h-60zM280 306v12M316 296h66v50h-66zM349 296v14"/></g><path class="sv-acc-s" stroke-width="3" stroke-linecap="round" opacity=".45" d="M52 140H220M232 140H400M412 140H580M52 250H220M232 250H400M412 250H580M52 356H580"/></svg>
-          <h1 id="hmH">Welcome back.</h1>
+          <h1 id="hmH">Welcome Back.</h1>
           <p class="hmsub">Pick a section to get started.</p>
           <div class="hmgrid" id="hmGrid"></div>
           <h2 class="hmsh">Shortcuts</h2>
@@ -106,7 +106,7 @@
       <div class="gpage">
         <div class="ghead">
           <div>
-            <h1 id="gH">Find an item</h1>
+            <h1 id="gH">Find An Item</h1>
             <p>Search by item number, description or locator to see where it's stored.</p>
           </div>
           <span class="gn" id="gN"></span>
@@ -135,8 +135,8 @@
           </div>
           <div>
             <b role="heading" aria-level="1"
-              ><button class="homebtn" id="homeBtn" title="Home">Warehouse inventory</button></b
-            ><span>Location look-up</span>
+              ><button class="homebtn" id="homeBtn" title="Home">Warehouse Inventory</button></b
+            ><span>Location Look-Up</span>
           </div>
         </div>
         <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="sideMenu" aria-label="Menu">
@@ -288,7 +288,7 @@
           <section class="panel" id="loginPanel" hidden>
             <div class="head">
               <div>
-                <h2 id="lgH">Log in</h2>
+                <h2 id="lgH">Log In</h2>
                 <p id="lgP">Sign in with your email and password.</p>
               </div>
             </div>
@@ -358,7 +358,7 @@
                     /></label>
                     <label>Access<select name="role"></select></label>
                     <fieldset class="mgnp">
-                      <legend>Starting permissions</legend>
+                      <legend>Starting Permissions</legend>
                       <div id="mgNewPerms"></div>
                     </fieldset>
                     <div class="mgact"><button class="primary" id="mgAdd">Add user</button></div>
@@ -410,7 +410,7 @@
               <div id="mgOpt3" hidden><div class="mgpad" id="mgMaterial"></div></div>
               <div id="mgOpt4" hidden>
                 <div class="mgpad">
-                  <h3 class="fdsec">Finished inspection sheets</h3>
+                  <h3 class="fdsec">Finished Inspection Sheets</h3>
                   <div id="mgFinished"></div>
                   <details class="mgdet fdfold">
                     <summary><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="who"><b>Templates in the cloud</b><small>The blank forms people fill in</small></span><span class="cnt" id="fdCount"></span></summary>
@@ -480,9 +480,9 @@
                   <tr>
                     <th>Name</th>
                     <th>Department</th>
-                    <th>Phone number</th>
+                    <th>Phone Number</th>
                     <th>Extension</th>
-                    <th>Fax number</th>
+                    <th>Fax Number</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -495,7 +495,7 @@
           </section>
           <section class="panel" id="solPanel" hidden>
             <div class="solhero">
-              <h2>What problem do you need help with?</h2>
+              <h2>What Problem Do You Need Help With?</h2>
               <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input id="solQ" type="search" placeholder="Search solutions" autocomplete="off" aria-label="Search solutions" /></label>
             </div>
             <div class="solbody">
@@ -508,7 +508,7 @@
                 <div id="solList" aria-live="polite"></div>
               </div>
               <aside class="soladd" id="solAdd" hidden>
-                <h3>Add a quick solution</h3>
+                <h3>Add A Quick Solution</h3>
                 <form id="solForm" novalidate>
                   <label>Topic<select name="tag"></select></label>
                   <label>Problem<input name="t" maxlength="120" placeholder="What goes wrong" /></label>
@@ -617,7 +617,7 @@
                   <tr>
                     <th>Item #</th>
                     <th>Description</th>
-                    <th>Sub-tab</th>
+                    <th>Sub-Tab</th>
                     <th>Locator</th>
                     <th>Quantity</th>
                   </tr>
@@ -688,7 +688,7 @@
           <section class="panel" id="sumPanel" hidden>
             <div class="head">
               <div>
-                <h2>Daily summary</h2>
+                <h2>Daily Summary</h2>
                 <p>
                   Each person's pick lists, put aways, deliveries and Greens moves on a chosen day.
                 </p>
@@ -703,8 +703,8 @@
           <footer class="millfoot"></footer>
         </main>
         <aside class="rail" id="rail" aria-label="Recent activity and tips" hidden>
-          <section class="railcard"><h2>Recent activity</h2><ul id="railAct"></ul></section>
-          <section class="railcard railtips"><h2>Tips for this page</h2><ul id="railTips"></ul></section>
+          <section class="railcard"><h2>Recent Activity</h2><ul id="railAct"></ul></section>
+          <section class="railcard railtips"><h2>Tips For This Page</h2><ul id="railTips"></ul></section>
           <svg class="railrack" viewBox="0 0 220 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" class="sv-ink-s" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><path d="M20 10V354M30 10V354M190 10V354M200 10V354M18 10h14M188 10h14"/><path d="M25 18V348M195 18V348" stroke-dasharray="2 9"/><path d="M30 30L20 60M30 90L20 120M30 150L20 180M30 210L20 240M30 270L20 300M200 30L190 60M200 90L190 120M200 150L190 180M200 210L190 240M200 270L190 300"/><path d="M40 110h140v8H40zM40 226h140v8H40zM40 342h140v8H40z"/><path d="M46 62h60v48H46zM76 62v14M112 76h62v34h-62zM143 76v12M48 170h78v56H48zM87 170v16M132 188h44v38h-44zM154 188v12M46 292h52v50H46zM72 292v14M104 280h72v62h-72zM140 280v18"/><path d="M0 356H220"/></g><path class="sv-acc-s" stroke-width="3" stroke-linecap="round" opacity=".55" d="M30 120H190M30 236H190M30 352H190"/></svg>
         </aside>
       </div>
@@ -712,7 +712,7 @@
 
     <dialog id="xferDlg">
       <form method="dialog" id="xferForm">
-        <h2>Subinventory transfer</h2>
+        <h2>Subinventory Transfer</h2>
         <div class="xlabel">Items and quantities</div>
         <div class="xitems" id="xItems"></div>
         <div class="xlabel">Transfer to</div>
@@ -795,7 +795,7 @@
     </dialog>
     <dialog id="spotDlg">
       <form method="dialog" id="spotForm">
-        <h2 id="spotTitle">Add location</h2>
+        <h2 id="spotTitle">Add Location</h2>
         <label>Name<input name="nm" required maxlength="80" autocomplete="off" /></label>
         <label>Pictures<input type="file" id="spotFile" accept="image/*" multiple /></label>
         <div class="thumbs" id="spotThumbs"></div>
@@ -818,7 +818,7 @@
     </dialog>
     <dialog id="areaDlg">
       <form method="dialog" id="areaForm">
-        <h2 id="areaTitle">Add button</h2>
+        <h2 id="areaTitle">Add Button</h2>
         <label>Name<input name="nm" required maxlength="40" autocomplete="off" /></label>
         <div class="xlabel">Outline color</div>
         <div class="swatches" id="areaColors"></div>
@@ -832,7 +832,7 @@
     <dialog id="imgDlg" class="imgdlg" aria-label="Picture"><img id="imgBig" alt="" /></dialog>
     <dialog id="ctDlg">
       <form method="dialog" id="ctForm">
-        <h2 id="ctDlgTitle">Add contact</h2>
+        <h2 id="ctDlgTitle">Add Contact</h2>
         <label>Name<input name="nm" required maxlength="80" autocomplete="off" /></label>
         <label>Department<input name="dept" maxlength="80" autocomplete="off" /></label>
         <div class="two">
@@ -856,7 +856,7 @@
       <form method="dialog" id="profForm">
         <button type="button" class="pfbell" id="pfBell" aria-label="Notifications" aria-expanded="false" aria-controls="pfNotes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="pfbadge" id="pfBadge" hidden></span></button>
         <div class="pfnotes" id="pfNotes" hidden></div>
-        <h2>Your profile</h2>
+        <h2>Your Profile</h2>
         <div class="pftop">
           <div class="pfleft">
             <div class="pfpic" id="pfPic"></div>
@@ -884,7 +884,7 @@
           </div>
         </div>
         <div class="pfday">
-          <h3>Your work</h3>
+          <h3>Your Work</h3>
           <div class="pfdays" id="pfDays" role="group" aria-label="Which day"
             ><button type="button" data-pfday="t" aria-pressed="true">Today</button
             ><button type="button" data-pfday="y" aria-pressed="false">Yesterday</button
@@ -918,7 +918,7 @@
     </dialog>
     <dialog id="slipDlg">
       <form method="dialog" id="slipForm" novalidate>
-        <h2>Create a solution slip</h2>
+        <h2>Create A Solution Slip</h2>
         <p class="aphint">Work from top to bottom. People find it under its topic, in All Problems &amp; Solutions, and by its hashtags.</p>
         <label>Topic<select name="tag"></select></label>
         <label>Hashtags (up to 4)<input name="hs" autocomplete="off" placeholder="forklift battery dock2" /></label>
@@ -950,7 +950,7 @@
     </dialog>
     <dialog id="apDlg">
       <form method="dialog" id="apForm">
-        <h2>App problems?</h2>
+        <h2>App Problems?</h2>
         <p class="aphint">Tell Admin what went wrong: what you tapped, what you expected, and what happened instead.</p>
         <label>What happened<textarea name="msg" rows="6" maxlength="1000" placeholder="Example: On Pick List, Submit did nothing after I scanned the last item."></textarea></label>
         <p class="mgmsg" id="apMsg" role="alert"></p>
@@ -962,7 +962,7 @@
     </dialog>
     <dialog id="userDlg">
       <form method="dialog" id="userForm">
-        <h2>Edit user</h2>
+        <h2>Edit User</h2>
         <label>Full name<input name="nm" maxlength="80" autocomplete="off" /></label>
         <label
           >Email (user name)<input
@@ -990,7 +990,7 @@
     </dialog>
     <dialog id="qtDlg">
       <form method="dialog" id="qtForm">
-        <h2 id="qtTitle">Type the question text</h2>
+        <h2 id="qtTitle">Type The Question Text</h2>
         <p class="m" id="qtHelp" style="color: var(--mute); font-size: 13px"></p>
         <textarea name="t" aria-labelledby="qtTitle" rows="14" style="width: 100%; font: inherit"></textarea>
         <p class="mgmsg" id="qtMsg" role="alert"></p>
@@ -1021,7 +1021,7 @@
     </dialog>
     <dialog id="tplDlg">
       <form method="dialog" id="tplForm">
-        <h2>Edit template</h2>
+        <h2>Edit Template</h2>
         <label>Name<input name="nm" required maxlength="120" autocomplete="off" /></label>
         <label
           >Guide for (optional)<input
@@ -1038,7 +1038,7 @@
     </dialog>
     <dialog id="camDlg" class="camdlg">
       <div class="pdfhead">
-        <h2>Scan QR code</h2>
+        <h2>Scan QR Code</h2>
         <span class="sp"></span><button type="button" class="primary" id="camClose">Done</button>
       </div>
       <div class="camwrap"><video id="camVideo" playsinline muted></video><i class="camframe"></i><i class="camhold" aria-hidden="true"></i></div>
@@ -1048,7 +1048,7 @@
     <div class="toast" id="toast" role="status" hidden></div>
     <dialog id="subDlg">
       <form method="dialog" id="subForm">
-        <h2 id="subTitle">Add sub-tab</h2>
+        <h2 id="subTitle">Add Sub-Tab</h2>
         <label>Name<input name="nm" required maxlength="40" /></label>
         <label>Locator prefix<input name="p" list="prefList" required autocomplete="off" /></label>
         <datalist id="prefList"></datalist>
@@ -1062,7 +1062,7 @@
     </dialog>
     <dialog id="namesDlg">
       <form method="dialog" id="namesForm">
-        <h2>Edit tab names</h2>
+        <h2>Edit Tab Names</h2>
         <p class="hint" id="namesNote"></p>
         <div id="namesFields"></div>
         <div class="actions">
@@ -1085,7 +1085,7 @@
       </form>
     </dialog>
     <dialog id="grDlg" aria-labelledby="grDlgH">
-      <h2 id="grDlgH">Create greens count</h2>
+      <h2 id="grDlgH">Create Greens Count</h2>
       <p>Pick the location you're counting.</p>
       <div class="grsites" id="grSites">
         <button type="button" data-site="Main Warehouse">Main Warehouse</button
@@ -1106,7 +1106,7 @@
       </form>
     </dialog>
     <dialog id="grAskDlg" aria-labelledby="grAskH">
-      <h2 id="grAskH">Update the quantities?</h2>
+      <h2 id="grAskH">Update The Quantities?</h2>
       <p>Update quantities makes this count the location's current quantities. Save sheet only keeps it under View count sheets, and you can use it later with Use count sheet for updated Qty.</p>
       <div class="actions"
         ><button type="button" data-grask="back">Keep counting</button><button type="button" data-grask="save">Save sheet only</button
@@ -1114,7 +1114,7 @@
       >
     </dialog>
     <dialog id="grZeroDlg" aria-labelledby="grZeroH">
-      <h2 id="grZeroH">Apply zero quantity to items you didn't scan?</h2>
+      <h2 id="grZeroH">Apply Zero Quantity To Items You Didn't Scan?</h2>
       <p id="grZeroP"></p>
       <ul id="grZeroL"></ul>
       <div class="actions"
@@ -1123,7 +1123,7 @@
       >
     </dialog>
     <dialog id="grShowDlg" class="grshow" aria-labelledby="grShowH">
-      <h2 id="grShowH">Count sheet</h2>
+      <h2 id="grShowH">Count Sheet</h2>
       <p id="grShowP"></p>
       <div id="grShowB"></div>
       <div class="actions"
@@ -1140,7 +1140,7 @@
       <div class="actions"><span class="sp"></span><button type="button" id="grXX">Cancel</button><button type="button" class="primary" id="grXGo">Start scanning</button></div>
     </dialog>
     <dialog id="pkOkDlg" aria-labelledby="pkOkTitle">
-      <h2 id="pkOkTitle">Submit pick list?</h2>
+      <h2 id="pkOkTitle">Submit Pick List?</h2>
       <div id="pkOkBody"></div>
       <div class="actions">
         <span class="sp"></span><button type="button" id="pkOkBack">Go back</button
@@ -1148,7 +1148,7 @@
       </div>
     </dialog>
     <dialog id="pkSubDlg" class="pksubdlg" aria-labelledby="pkSubTitle">
-      <h2 id="pkSubTitle">Pick list</h2>
+      <h2 id="pkSubTitle">Pick List</h2>
       <p class="pkmeta" id="pkSubMeta"></p>
       <div id="pkSubBody"></div>
       <div class="actions">
@@ -1160,7 +1160,7 @@
     </dialog>
     <dialog id="dlg">
       <form method="dialog" id="form">
-        <h2 id="dlgTitle">Add item</h2>
+        <h2 id="dlgTitle">Add Item</h2>
         <label>Item number<input name="n" required /></label>
         <label>Description<textarea name="d" rows="3" required></textarea></label>
         <div class="two" id="locPick">
@@ -1202,6 +1202,6 @@
     <!-- items-data.js has its own version tag: change it only when the item data changes,
          so app updates don't re-download 5.2 MB. The PDF and barcode readers load on first use. -->
     <script src="js/data/items-data.js?v=data-20261123"></script>
-    <script src="js/app.js?v=20261130g"></script>
+    <script src="js/app.js?v=20261130h"></script>
   </body>
 </html>

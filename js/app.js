@@ -827,7 +827,7 @@
   }
   function openSub(g) {
     subG = g;
-    $("subTitle").textContent = "Add sub-tab to " + gname(g);
+    $("subTitle").textContent = "Add Sub-Tab To " + gname(g);
     var c = {};
     items.forEach(function (i) {
       var s = i.l.split(".");
@@ -1072,7 +1072,7 @@
       })
       .slice(-100)
       .reverse();
-    $("histH").textContent = "History of " + it.n;
+    $("histH").textContent = "History Of " + it.n;
     $("histSub").textContent = String(it.d).slice(0, 120);
     $("histList").innerHTML = list.length
       ? list
@@ -1837,8 +1837,8 @@
     if (!p.rows.length)
       return '<p class="pknote">No pick lines were found. This reader knows the USS Pick Slip Report layout; check that this PDF is one.</p>';
     return (
-      '<table class="pktab"><thead><tr><th>Item #</th><th>Allocated</th><th>UOM</th><th>Deliver to</th>' +
-      "<th>Picked</th><th>On hand (slip)</th><th>On hand now</th><th>Left after pick</th><th>Check</th></tr></thead><tbody>" +
+      '<table class="pktab"><thead><tr><th>Item #</th><th>Allocated</th><th>UOM</th><th>Deliver To</th>' +
+      "<th>Picked</th><th>On Hand (Slip)</th><th>On Hand Now</th><th>Left After Pick</th><th>Check</th></tr></thead><tbody>" +
       p.rows
         .map(function (r, j) {
           var now = "now" in r ? r.now : pkNow(r),
@@ -2032,7 +2032,7 @@
         ".</p>";
     if (off.length && !can("qty"))
       h += "<p>You can't change quantities, so picked amounts won't come off. Ask a manager for that permission.</p>";
-    $("pkOkTitle").textContent = "Submit " + (no ? "pick slip " + no : p.name) + "?";
+    $("pkOkTitle").textContent = "Submit " + (no ? "Pick Slip " + no : p.name) + "?";
     $("pkOkBody").innerHTML = h + "<p class=\"m\">It's sent to the cloud and can't be changed after.</p>";
     $("pkOkGo").textContent = bad.length ? "Submit anyway" : "Submit";
     pkOkFor = p;
@@ -2147,7 +2147,7 @@
       fmt = function (ts) {
         return new Date(ts).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       };
-    $("pkSubTitle").textContent = (pkSub.editing ? "Edit pick slip " : "Pick slip ") + (s.no || s.name);
+    $("pkSubTitle").textContent = (pkSub.editing ? "Edit Pick Slip " : "Pick Slip ") + (s.no || s.name);
     $("pkSubMeta").textContent = [
       "Submitted by " + pkWho(first.by) + ", " + fmt(first.ts),
       s.of ? "edited by " + pkWho(e.by) + ", " + fmt(e.ts) : "",
@@ -2219,7 +2219,7 @@
     pkProbFor = p;
     pkProbAfter = renderPkSub;
     pkProbRow = j;
-    $("pkDlgTitle").textContent = "Problem with " + p.rows[j].n;
+    $("pkDlgTitle").textContent = "Problem With " + p.rows[j].n;
     $("pkForm").reset();
     $("pkDlg").showModal();
   });
@@ -2397,7 +2397,7 @@
       pkProbFor = p;
       pkProbAfter = renderPk;
       pkProbRow = j;
-      $("pkDlgTitle").textContent = "Problem with " + p.rows[j].n;
+      $("pkDlgTitle").textContent = "Problem With " + p.rows[j].n;
       $("pkForm").reset();
       $("pkDlg").showModal();
     }
@@ -2653,7 +2653,7 @@
   }
   function ewoTableHtml(list, ro) {
     return (
-      '<div class="tw"><table class="sumtbl"><thead><tr><th>Created</th><th>Item #</th><th>Description</th><th>From</th><th>Delivery location</th><th>How much</th><th>Requester</th><th></th>' +
+      '<div class="tw"><table class="sumtbl"><thead><tr><th>Created</th><th>Item #</th><th>Description</th><th>From</th><th>Delivery Location</th><th>How Much</th><th>Requester</th><th></th>' +
       "</tr></thead><tbody>" +
       list
         .map(function (e) {
@@ -3675,7 +3675,7 @@
   function openArea(id) {
     var a = id && findArea(id);
     spotEd = { area: id || null };
-    $("areaTitle").textContent = a ? "Edit button" : "Add button";
+    $("areaTitle").textContent = a ? "Edit Button" : "Add Button";
     $("areaForm").elements.nm.value = a ? a.name : "";
     var cur = (a && a.color) || "#6b7280";
     $("areaColors").innerHTML = DLCOL.map(function (c) {
@@ -3726,7 +3726,7 @@
       l = lId ? findLoc(a, lId) : null,
       f = $("spotForm").elements;
     spotEd = { a: aId, l: lId || null, pics: l ? l.pics.slice() : [], paths: l && l.folder ? l.paths.slice() : null };
-    $("spotTitle").textContent = l ? "Edit location" : "Add location to " + a.name;
+    $("spotTitle").textContent = l ? "Edit Location" : "Add Location To " + a.name;
     f.nm.value = l ? l.name : "";
     f.notes.value = l ? l.notes : "";
     $("spotFile").value = "";
@@ -3987,7 +3987,7 @@
         : null,
       f = $("ctForm").elements;
     ctEdit = id || null;
-    $("ctDlgTitle").textContent = c ? "Edit contact" : "Add contact";
+    $("ctDlgTitle").textContent = c ? "Edit Contact" : "Add Contact";
     f.nm.value = c ? c.name : "";
     f.dept.value = c ? c.dept : "";
     f.ph.value = c ? c.phone : "";
@@ -4075,10 +4075,10 @@
     mgOpt = -1, // -1: none picked yet; the rail then opens the last section (mgLast)
     mgLast = 0, // last Manage section open other than Analytics: where leaving Analytics goes
     MGOPTS = [
-      "Add/Edit user",
-      "View delivery manifests",
+      "Add/Edit User",
+      "View Delivery Manifests",
       "Templates",
-      "Picks and Put Away",
+      "Picks And Put Away",
       "Inspection Sheets",
       "Analytics",
       "Greens Management",
@@ -4761,7 +4761,7 @@
         return r.by === me && r.res;
       });
     $("pfNotes").innerHTML =
-      "<h3>Resolved problems</h3>" +
+      "<h3>Resolved Problems</h3>" +
       (mine.length
         ? "<ul>" +
           mine
@@ -4875,7 +4875,7 @@
         "</tbody></table></div>";
     } else if (pfWorkSel === 6) {
       box.innerHTML =
-        '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Master sheet</th><th>QR codes</th><th></th></tr></thead><tbody>' +
+        '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Master Sheet</th><th>QR Codes</th><th></th></tr></thead><tbody>' +
         l
           .map(function (e) {
             return (
@@ -4890,7 +4890,7 @@
       box.innerHTML = ewoTableHtml(l, true);
     } else if (pfWorkSel === 2) {
       box.innerHTML =
-        '<div class="tw"><table class="sumtbl"><thead><tr><th>Pick slip</th><th>Lines</th><th>Submitted</th><th></th></tr></thead><tbody>' +
+        '<div class="tw"><table class="sumtbl"><thead><tr><th>Pick Slip</th><th>Lines</th><th>Submitted</th><th></th></tr></thead><tbody>' +
         l
           .map(function (e) {
             var s = e.pick;
@@ -5039,7 +5039,7 @@
     document.documentElement.style.setProperty("--tab", "#f5b335");
     var b = $("lgBody"),
       r = curRec();
-    $("lgH").textContent = sess && r ? "Your account" : "Log in";
+    $("lgH").textContent = sess && r ? "Your Account" : "Log In";
     $("lgP").textContent = sess && r ? "You're signed in on this device." : "Sign in with your email and password.";
     if (sess && r) {
       b.innerHTML =
@@ -5059,7 +5059,7 @@
         (profOf(sess.email).bio
           ? '<div class="lgbio">' + esc(profOf(sess.email).bio) + "</div>"
           : "") +
-        '</div><div class="lgcan"><h3>What you can do</h3><ul>' +
+        '</div><div class="lgcan"><h3>What You Can Do</h3><ul>' +
         PERMS.map(function (k) {
           var y = can(k[0]);
           return (
@@ -5173,7 +5173,7 @@
     var nm = myName(),
       h = new Date().getHours(),
       l = hmItems();
-    $("hmH").textContent = (h < 12 ? "Good morning, " : h < 17 ? "Good afternoon, " : "Good evening, ") + nm + ".";
+    $("hmH").textContent = (h < 12 ? "Good Morning, " : h < 17 ? "Good Afternoon, " : "Good Evening, ") + nm + ".";
     $("hmProf").innerHTML = avatarHtml(sess.email, sess.name) + '<span class="pl">' + esc(nm) + "</span>";
     $("hmProf").title = "Your profile";
     hmSet($("hmNav"), l
@@ -5213,7 +5213,7 @@
     });
     var h = r
       ? hmScene(r[0]) + "<h2>" + esc(r[1]) + "</h2><p>" + esc(r[2]) + '</p><button type="button" class="primary" data-hm="' + r[0] + '">Open ' + esc(r[1]) + "</button>"
-      : hmScene(8) + "<h2>What's each section for?</h2><p>Point at a section in the top row to see what it does, then select it to open it.</p>";
+      : hmScene(8) + "<h2>What's Each Section For?</h2><p>Point at a section in the top row to see what it does, then select it to open it.</p>";
     if (!anim) {
       // A redraw (sync, rename) leaves a card that's already showing, or mid-slide, alone.
       if (c._h !== h && !c.classList.contains("out")) c.innerHTML = c._h = h;
@@ -5728,7 +5728,7 @@
       "</small></header>" +
       (rows.length
         ? '<div class="tw"><table class="sumtbl"><thead><tr>' +
-          (probs ? "<th>Pick slip</th><th>Item #</th><th>Dept</th><th>Problem</th><th>Submitted</th>" : "<th>Pick slip</th><th>Submitted by</th><th>Submitted</th><th>Lines</th><th>Departments</th>") +
+          (probs ? "<th>Pick Slip</th><th>Item #</th><th>Dept</th><th>Problem</th><th>Submitted</th>" : "<th>Pick Slip</th><th>Submitted By</th><th>Submitted</th><th>Lines</th><th>Departments</th>") +
           "<th></th></tr></thead><tbody>" +
           rows
             .map(function (x) {
@@ -5836,7 +5836,7 @@
       anIc('<path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/>') +
       '</button></div><header class="anhead"><div class="antitle"><button type="button" class="anback" data-ango="exit">' +
       anIc('<path d="M15 18l-6-6 6-6"/>') +
-      'Back to Manage</button><h3>Who orders what</h3><p>' +
+      'Back to Manage</button><h3>Who Orders What</h3><p>' +
       anIc('<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>') +
       "Granite City Works, Storeroom · " +
       (feed ? "All pick lists" : esc(per)) +
@@ -5876,7 +5876,7 @@
           '">' +
           anIc(anFold ? '<path d="m6 9 6 6 6-6"/>' : '<path d="m18 15-6-6-6 6"/>') +
           '</button></div>' +
-          '<div class="anpair"><section class="ancard"><h4>Top 10 departments</h4>' +
+          '<div class="anpair"><section class="ancard"><h4>Top 10 Departments</h4>' +
           anList(
             a.deps,
             "var(--acc1)",
@@ -5886,7 +5886,7 @@
             }),
             "No pick lists were submitted in " + esc(per) + "."
           ) +
-          '</section><section class="ancard"><h4>Top 10 items they order</h4>' +
+          '</section><section class="ancard"><h4>Top 10 Items They Order</h4>' +
           anList(
             a.items,
             "var(--acc2)",
@@ -5902,7 +5902,7 @@
           '</div><aside class="anright">' +
           (anFold
             ? ""
-            : '<section class="ancard"><header class="anbar"><h4>At a glance</h4><button type="button" data-ango="opt:3">' +
+            : '<section class="ancard"><header class="anbar"><h4>At A Glance</h4><button type="button" data-ango="opt:3">' +
           anIc('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>') +
           'View pick lists</button></header><dl class="anrows">' +
           anRow("Period", esc(per)) +
@@ -5936,15 +5936,15 @@
           "Download spreadsheet</button>" +
           '<section class="anside2"><h4>' +
           anIc('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>') +
-          "Link to this site</h4><p>Share the storeroom site. Analytics opens from Manage.</p>" +
+          "Link To This Site</h4><p>Share the storeroom site. Analytics opens from Manage.</p>" +
           anCopy("link", location.origin + location.pathname, "Link to this site") +
           '</section><section class="anside2"><h4>' +
           anIc('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>') +
-          "Paste into a spreadsheet</h4><p>Copies both top 10 lists as columns you can paste into Excel.</p>" +
+          "Paste Into A Spreadsheet</h4><p>Copies both top 10 lists as columns you can paste into Excel.</p>" +
           anCopy("tsv", anTsv(a), "Both top 10 lists, ready to paste") +
           '</section><section class="anside2"><h4>' +
           anIc('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>') +
-          "Busiest department contact</h4><p>" +
+          "Busiest Department Contact</h4><p>" +
           (top
             ? ct
               ? esc(ct.name) + " in Important Contacts, for Dept " + esc(top[0]) + "."
@@ -6897,7 +6897,7 @@
     return t;
   }
   function tpCloudHtml() {
-    var h = '<h3 class="fdsec">In the cloud</h3>';
+    var h = '<h3 class="fdsec">In The Cloud</h3>';
     if (!cloudOn()) return h + '<p class="fdnote">Sign in to see the templates stored in the cloud.</p>';
     h +=
       '<div class="tpbar"><span class="m">' +
@@ -6937,7 +6937,7 @@
   }
   function renderTemplates() {
     var box = $("tpList"),
-      cloud = tpCloudHtml() + '<h3 class="fdsec">Saved on this device only</h3>';
+      cloud = tpCloudHtml() + '<h3 class="fdsec">Saved On This Device Only</h3>';
     if (!st.tpl.length) {
       box.innerHTML =
         cloud +
@@ -6946,7 +6946,7 @@
     }
     box.innerHTML =
       cloud +
-      '<div class="tw" style="margin-top:14px;border:1px solid var(--line);border-radius:10px"><table class="sumtbl"><thead><tr><th>Template (PDF)</th><th>Guide for</th><th>Size</th><th>Uploaded</th><th></th></tr></thead><tbody>' +
+      '<div class="tw" style="margin-top:14px;border:1px solid var(--line);border-radius:10px"><table class="sumtbl"><thead><tr><th>Template (PDF)</th><th>Guide For</th><th>Size</th><th>Uploaded</th><th></th></tr></thead><tbody>' +
       st.tpl
         .slice()
         .reverse()
@@ -7106,9 +7106,9 @@
         return b.ts - a.ts; // newest first
       });
       return (
-        '<div class="gruse"><h4>Use a count sheet for ' + esc(site) + "</h4><p>Pick the count sheet to take quantities from. You'll see every change before anything is saved.</p>" +
+        '<div class="gruse"><h4>Use A Count Sheet For ' + esc(site) + "</h4><p>Pick the count sheet to take quantities from. You'll see every change before anything is saved.</p>" +
         (l.length
-          ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Count sheet</th><th>Counted by</th><th>Items</th><th>Saved</th><th></th></tr></thead><tbody>' +
+          ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Count Sheet</th><th>Counted By</th><th>Items</th><th>Saved</th><th></th></tr></thead><tbody>' +
             l
               .map(function (x) {
                 return (
@@ -7128,7 +7128,7 @@
         return r.now !== r.nw;
       }).length;
     return (
-      '<div class="gruse"><h4>Changes to ' + esc(site) + "</h4><p>From the " + esc(e.gr.site) + " count sheet saved " + dvWhen(e.ts) + " by " + esc(whoName(e.by)) + ". " +
+      '<div class="gruse"><h4>Changes To ' + esc(site) + "</h4><p>From the " + esc(e.gr.site) + " count sheet saved " + dvWhen(e.ts) + " by " + esc(whoName(e.by)) + ". " +
       (ch ? ch + (ch === 1 ? " quantity changes." : " quantities change.") + " Items not on this sheet keep their quantity." : "Every quantity already matches this count sheet.") +
       '</p><div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Item #</th><th>Now</th><th>New</th><th>Change</th></tr></thead><tbody>' +
       rows
@@ -7365,7 +7365,7 @@
     if (!l.length)
       return '<div class="empty">' + (done ? "No finished transfers yet." : "No transfers waiting. Select Transfer, then Transfer later, to save one here.") + "</div>";
     return (
-      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Transfer</th><th>Items</th><th>' + (done ? "Approved by</th><th>Approved" : "Saved by</th><th>Saved") + "</th><th></th></tr></thead><tbody>" +
+      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Transfer</th><th>Items</th><th>' + (done ? "Approved By</th><th>Approved" : "Saved By</th><th>Saved") + "</th><th></th></tr></thead><tbody>" +
       l
         .map(function (x) {
           var g = x.e.gt,
@@ -7681,7 +7681,7 @@
         return b.ts - a.ts;
       });
     var chg = ev.length
-      ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What changed</th><th>Pieces</th><th>By</th><th>When</th></tr></thead><tbody>' +
+      ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What Changed</th><th>Pieces</th><th>By</th><th>When</th></tr></thead><tbody>' +
         ev
           .slice(0, 8)
           .map(function (v) {
@@ -7691,8 +7691,8 @@
         "</tbody></table></div>"
       : '<div class="empty">No counts or transfers yet.</div>';
     return (
-      grSec("c", "All locations", all + (all === 1 ? " piece" : " pieces"), "What each location has now. Select one to see it by size and count it.", '<div class="grlocs">' + cards + "</div>" + mat) +
-      grSec("x", "Recent changes", ev.length > 8 ? "last 8 of " + ev.length : ev.length, "Counts and transfers at every location, newest first. View count sheets has the full list.", chg)
+      grSec("c", "All Locations", all + (all === 1 ? " piece" : " pieces"), "What each location has now. Select one to see it by size and count it.", '<div class="grlocs">' + cards + "</div>" + mat) +
+      grSec("x", "Recent Changes", ev.length > 8 ? "last 8 of " + ev.length : ev.length, "Counts and transfers at every location, newest first. View count sheets has the full list.", chg)
     );
   }
   var grAllG = "Pants";
@@ -7724,9 +7724,9 @@
           ? grCodesHtml()
           : grView === "sheets"
           ? grSec("x", "Transferable", grXfers().filter(function (x) { return !x.e.gt.done; }).length + " waiting", "Transfers saved for later. Review one to approve it.", grXHtml()) +
-            grSec("x", "Finished transfers", grXfers().filter(function (x) { return x.e.gt.done; }).length + " done", "Approved transfers, newest first. They count toward stock at both locations until a newer count. Delete a wrong one to take it out.", grXHtml(true)) +
-            grSec("c", "Count sheets", grSheets().length + " saved", "Finished counts for each location.", grSheetsHtml(grSheets().reverse(), false)) +
-            grSec("c", "New Hire's sheets", grNhs().length + " saved", "Greens given to new hires, newest first. Their pieces came out of Main Warehouse.", grNhHtml()) +
+            grSec("x", "Finished Transfers", grXfers().filter(function (x) { return x.e.gt.done; }).length + " done", "Approved transfers, newest first. They count toward stock at both locations until a newer count. Delete a wrong one to take it out.", grXHtml(true)) +
+            grSec("c", "Count Sheets", grSheets().length + " saved", "Finished counts for each location.", grSheetsHtml(grSheets().reverse(), false)) +
+            grSec("c", "New Hire's Sheets", grNhs().length + " saved", "Greens given to new hires, newest first. Their pieces came out of Main Warehouse.", grNhHtml()) +
             grDelHtml()
           : '<div class="grhead"><h3>' +
             esc(grView) +
@@ -7734,7 +7734,7 @@
             (grUse ? grUseHtml(grView) : grStockHtml(grView) + grPopHtml(grView));
     var sl = grSavedL();
     $("grLater").hidden = !!c || !sl.length;
-    $("grLater").innerHTML = c || !sl.length ? "" : grSec("c", "Saved for later", sl.length + " saved", "Counts you saved to finish later. Select Continue to pick up where you left off.", grLaterHtml(sl));
+    $("grLater").innerHTML = c || !sl.length ? "" : grSec("c", "Saved For Later", sl.length + " saved", "Counts you saved to finish later. Select Continue to pick up where you left off.", grLaterHtml(sl));
     $("grNew").hidden = $("grXBtn").hidden = $("grNewMore").hidden = !!c;
     $("grNh").hidden = !(c && c.nh);
     if (!c) return;
@@ -7745,7 +7745,7 @@
       q = function (a) {
         return $("grCount").querySelector('[data-gr="' + a + '"]');
       };
-    $("grCountH").textContent = c.nh ? "New Hire's: sizes come out of " + c.site : c.to ? "Transfer from " + c.site + " to " + c.to : (c.edit ? "Edit counts: " : "Greens count: ") + c.site;
+    $("grCountH").textContent = c.nh ? "New Hire's: Sizes Come Out Of " + c.site : c.to ? "Transfer From " + c.site + " To " + c.to : (c.edit ? "Edit Counts: " : "Greens Count: ") + c.site;
     $("grCountN").textContent = c.nh
       ? c.nh.length + (c.nh.length === 1 ? " new hire, " : " new hires, ") + tot + (tot === 1 ? " piece" : " pieces")
       : c.order.length + (c.order.length === 1 ? " item, " : " items, ") + tot + (c.to ? " total" : " counted");
@@ -7760,7 +7760,7 @@
     q("codes").setAttribute("aria-expanded", grTapOn);
     $("grPick").hidden = !grTapOn;
     $("grPick").innerHTML = grTapOn ? grCodesHtml(c) : "";
-    $("grList").innerHTML = (c.nh ? '<h4 class="grnhfor">Sizes for ' + esc(t.n) + "</h4>" : "") + (t.order.length
+    $("grList").innerHTML = (c.nh ? '<h4 class="grnhfor">Sizes For ' + esc(t.n) + "</h4>" : "") + (t.order.length
       ? '<table class="pktab grtab"><thead><tr><th>Item #</th><th>Count</th><th></th></tr></thead><tbody>' +
         t.order
           .slice()
@@ -8259,7 +8259,7 @@
       "Deleted",
       all > 3 ? "last 3 of " + all : all + " deleted",
       "The most recently deleted count sheets and transfers. They no longer count toward stock.",
-      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What</th><th>Items</th><th>Deleted by</th><th>Deleted</th><th></th></tr></thead><tbody>' +
+      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What</th><th>Items</th><th>Deleted By</th><th>Deleted</th><th></th></tr></thead><tbody>' +
         rows.join("") +
         "</tbody></table></div>"
     );
@@ -8310,7 +8310,7 @@
       return c.counts[n] > 0;
     }))
       return toast("Scan at least one barcode first.");
-    $("grAskH").textContent = "Update the quantities at " + c.site + "?";
+    $("grAskH").textContent = "Update The Quantities At " + c.site + "?";
     $("grAskDlg").showModal();
   }
   $("grAskDlg").addEventListener("click", function (e) {
@@ -8408,7 +8408,7 @@
       return '<div class="empty">' + (mine ? "You haven't made a Green Count yet." : "No count sheets yet. Select Create greens count to make one.") + "</div>";
     return (
       '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Location</th>' +
-      (mine ? "" : "<th>Counted by</th>") +
+      (mine ? "" : "<th>Counted By</th>") +
       "<th>Items</th><th>Saved</th><th></th></tr></thead><tbody>" +
       l
         .map(function (e) {
@@ -8541,7 +8541,7 @@
       tot += g.counts[n];
       (gs[z[0]] = gs[z[0]] || []).push({ n: n, z: z });
     });
-    $("grShowH").textContent = "Count sheet: " + g.site;
+    $("grShowH").textContent = "Count Sheet: " + g.site;
     $("grShowP").textContent =
       "Counted by " + whoName(e.by) + ", saved " + dvWhen(e.ts) + ". " + g.order.length + (g.order.length === 1 ? " item, " : " items, ") + tot + " counted." +
       (g.noQty ? " The quantities at " + g.site + " weren't updated from this sheet." : "") +
@@ -10600,7 +10600,7 @@
       h +
       bar +
       '<div class="tw" style="margin-top:14px;border:1px solid var(--line);border-radius:10px"><table class="sumtbl"><thead><tr><th>PDF</th>' +
-      (anySub ? "<th>Sub-folder</th>" : "") +
+      (anySub ? "<th>Sub-Folder</th>" : "") +
       "<th>Size</th><th>Modified</th><th></th></tr></thead><tbody>" +
       fdFiles
         .map(function (f, i) {
@@ -11077,8 +11077,8 @@
   // Summary: what each person did on the day, one tinted section per job (Pick lists, Put aways, Deliveries, Greens).
   // Each record: { by, ts, c: [cells] }; c[0] names it, the rest fill that section's columns.
   var SUM_SECS = [
-    { k: "pk", t: "Pick lists", one: "pick list", many: "pick lists", cols: ["Pick list", "Lines", "Picked", "Problems"], none: "No pick lists were submitted on this day." },
-    { k: "pa", t: "Put aways", one: "put away", many: "put aways", cols: ["Put away"], none: "No put aways on this day. Put Away isn't set up yet, so none are recorded." },
+    { k: "pk", t: "Pick Lists", one: "pick list", many: "pick lists", cols: ["Pick List", "Lines", "Picked", "Problems"], none: "No pick lists were submitted on this day." },
+    { k: "pa", t: "Put Aways", one: "put away", many: "put aways", cols: ["Put Away"], none: "No put aways on this day. Put Away isn't set up yet, so none are recorded." },
     { k: "dv", t: "Deliveries", one: "trip", many: "trips", cols: ["Trip", "Receipts", "Boxes", "Status"], none: "No delivery trips were started on this day." },
     { k: "gn", t: "Greens", one: "move", many: "moves", cols: ["What", "Items", "Total"], none: "No Greens counts or transfers on this day." },
   ];
@@ -11978,13 +11978,13 @@
     camLastCode = "",
     camLastAt = 0;
   var DV_OPTS = [
-    { k: "new", t: "Create new manifest", s: "Start a new trip and scan each QR code as you load.", ic: '<path d="M12 5v14M5 12h14"/>' },
-    { k: "edit", t: "Edit manifest", s: "Continue a trip that is loading or out for delivery.", ic: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>' },
-    { k: "past", t: "View past manifests", s: "Look up or print trips that were submitted.", ic: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>' },
-    { k: "submit", t: "Submit manifest", s: "Send a fully delivered trip to Manage.", ic: '<path d="M5 12l5 5L20 7"/>' },
+    { k: "new", t: "Create New Manifest", s: "Start a new trip and scan each QR code as you load.", ic: '<path d="M12 5v14M5 12h14"/>' },
+    { k: "edit", t: "Edit Manifest", s: "Continue a trip that is loading or out for delivery.", ic: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>' },
+    { k: "past", t: "View Past Manifests", s: "Look up or print trips that were submitted.", ic: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>' },
+    { k: "submit", t: "Submit Manifest", s: "Send a fully delivered trip to Manage.", ic: '<path d="M5 12l5 5L20 7"/>' },
     {
       k: "ms",
-      t: "Create master sheet",
+      t: "Create Master Sheet",
       s: "Scan QR codes onto one sheet you can view and print from your profile.",
       ic: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-3"/>',
     },
@@ -12103,7 +12103,7 @@
     if (!list.length)
       return '<div class="empty dvempty">' + empty + '<br><button class="primary" data-dv="new">Create new manifest</button></div>';
     return (
-      '<div class="tw dvtw"><table class="sumtbl"><thead><tr><th>Trip</th><th>Status</th><th>Receipts</th><th>Last change</th><th></th></tr></thead><tbody>' +
+      '<div class="tw dvtw"><table class="sumtbl"><thead><tr><th>Trip</th><th>Status</th><th>Receipts</th><th>Last Change</th><th></th></tr></thead><tbody>' +
       list
         .map(function (m) {
           var left = dvLeft(m).length,
@@ -12399,7 +12399,7 @@
             .map(function (g) {
               return (
                 '<section class="dvgrp"><h4><span>' +
-                (g.dept ? "Dept " + esc(g.dept) : left.some(function (l) { return String(l.dept || "").trim(); }) ? "No department" : "Receipts") +
+                (g.dept ? "Dept " + esc(g.dept) : left.some(function (l) { return String(l.dept || "").trim(); }) ? "No Department" : "Receipts") +
                 "</span><small>" +
                 g.lines.length +
                 (g.lines.length === 1 ? " receipt · " : " receipts · ") +
@@ -12831,7 +12831,7 @@
   function msHtml() {
     var d = st.msDraft || [];
     return (
-      '<h3 class="dvh">Create master sheet</h3><p class="dvp">Scan each QR code to add it to the sheet. Select Finish and submit when you\'re done.</p>' +
+      '<h3 class="dvh">Create Master Sheet</h3><p class="dvp">Scan each QR code to add it to the sheet. Select Finish and submit when you\'re done.</p>' +
       dvScanBar("Scan a QR code, or type one and press Enter") +
       (d.length
         ? '<div class="mssheet">' + d.map(msCard).join("") + "</div>"
@@ -12888,7 +12888,7 @@
         ".bar{margin:16px 0}.bar button{min-height:44px;padding:0 20px;font:inherit;font-weight:700;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
         ".mssheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}.msqr{margin:0;padding:8px;text-align:center;border:1px solid #ccc;break-inside:avoid}" +
         ".msqr svg{display:block;width:100%;max-width:160px;margin:0 auto}.msqr b{display:block;font-size:15px}.msqr small{display:block;color:#555}" +
-        "@media print{body{margin:0}.bar{display:none}.mssheet{grid-template-columns:repeat(4,1fr)}}</style><h1>Master sheet</h1><p>" +
+        "@media print{body{margin:0}.bar{display:none}.mssheet{grid-template-columns:repeat(4,1fr)}}</style><h1>Master Sheet</h1><p>" +
         esc(whoName(e.by)) + ", " + dvWhen(e.ts) + ", " + c.length + (c.length === 1 ? " QR code" : " QR codes") +
         "</p><div class='bar'><button onclick='print()'>Print</button></div><div class='mssheet'>" +
         c.map(function (r) {

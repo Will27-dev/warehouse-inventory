@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-JB9STMnr4MjEzdAgnz+vWdnKlkuspc1gT9qyLQZBKh0=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-j6+ypuJzgNG9JsF5uLnitlMun1KsRN+MN22/JQJsX4k=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
-    <title>Warehouse inventory</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-JB9STMnr4MjEzdAgnz+vWdnKlkuspc1gT9qyLQZBKh0=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-vD5AKLpkVoaRizdbH+K++XbXavEGbKvl45hhvWLy3XM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -5246,7 +5246,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       <footer class="ldlegal"><a href="terms.html">Terms of service</a><a href="cookies.html">Cookie policy</a></footer>
       <dialog id="ldDlg" class="lddlg" aria-labelledby="ldDlgH">
         <form class="lgcard ldform" id="ldForm">
-          <h2 id="ldDlgH">Log in</h2>
+          <h2 id="ldDlgH">Log In</h2>
           <p class="ldhint">Use the email and password your manager set up for you.</p>
           <label>Email<input name="em" type="email" required autocomplete="username" /></label>
           <label>Password<input name="pw" type="password" required autocomplete="current-password" /></label>
@@ -5271,7 +5271,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       <div class="hmbody">
         <div class="hmleft">
           <svg class="hmrack" viewBox="0 30 640 340" aria-hidden="true"><g fill="none" class="sv-ink-s" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".28"><path d="M40 40V362M52 40V362M220 40V362M232 40V362M400 40V362M412 40V362M580 40V362M592 40V362"/><path d="M46 48V356M226 48V356M406 48V356M586 48V356" stroke-dasharray="2 9"/><path d="M52 60L40 90M52 120L40 150M232 60L220 90M232 120L220 150M412 60L400 90M412 120L400 150M592 60L580 90M592 120L580 150"/><path d="M60 130h150v8H60zM240 130h150v8H240zM420 130h150v8H420zM60 240h150v8H60zM420 240h150v8H420zM60 346h150v8H60zM240 346h150v8H240z"/><path d="M66 82h64v48H66zM98 82v16M136 96h54v34h-54zM163 96v12M246 70h48v60h-48zM270 70v16M300 90h80v40h-80zM340 90v14M430 98h40v32h-40zM450 98v10M476 76h86v54h-86zM519 76v18M66 196h70v44H66zM101 196v14M142 210h60v30h-60zM172 210v10M432 186h56v54h-56zM460 186v16M494 204h66v36h-66zM527 204v12M68 300h52v46H68zM94 300v14M126 292h76v54h-76zM164 292v16M250 306h60v40h-60zM280 306v12M316 296h66v50h-66zM349 296v14"/></g><path class="sv-acc-s" stroke-width="3" stroke-linecap="round" opacity=".45" d="M52 140H220M232 140H400M412 140H580M52 250H220M232 250H400M412 250H580M52 356H580"/></svg>
-          <h1 id="hmH">Welcome back.</h1>
+          <h1 id="hmH">Welcome Back.</h1>
           <p class="hmsub">Pick a section to get started.</p>
           <div class="hmgrid" id="hmGrid"></div>
           <h2 class="hmsh">Shortcuts</h2>
@@ -5290,7 +5290,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       <div class="gpage">
         <div class="ghead">
           <div>
-            <h1 id="gH">Find an item</h1>
+            <h1 id="gH">Find An Item</h1>
             <p>Search by item number, description or locator to see where it's stored.</p>
           </div>
           <span class="gn" id="gN"></span>
@@ -5319,8 +5319,8 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
           </div>
           <div>
             <b role="heading" aria-level="1"
-              ><button class="homebtn" id="homeBtn" title="Home">Warehouse inventory</button></b
-            ><span>Location look-up</span>
+              ><button class="homebtn" id="homeBtn" title="Home">Warehouse Inventory</button></b
+            ><span>Location Look-Up</span>
           </div>
         </div>
         <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="sideMenu" aria-label="Menu">
@@ -5472,7 +5472,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
           <section class="panel" id="loginPanel" hidden>
             <div class="head">
               <div>
-                <h2 id="lgH">Log in</h2>
+                <h2 id="lgH">Log In</h2>
                 <p id="lgP">Sign in with your email and password.</p>
               </div>
             </div>
@@ -5542,7 +5542,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
                     /></label>
                     <label>Access<select name="role"></select></label>
                     <fieldset class="mgnp">
-                      <legend>Starting permissions</legend>
+                      <legend>Starting Permissions</legend>
                       <div id="mgNewPerms"></div>
                     </fieldset>
                     <div class="mgact"><button class="primary" id="mgAdd">Add user</button></div>
@@ -5594,7 +5594,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
               <div id="mgOpt3" hidden><div class="mgpad" id="mgMaterial"></div></div>
               <div id="mgOpt4" hidden>
                 <div class="mgpad">
-                  <h3 class="fdsec">Finished inspection sheets</h3>
+                  <h3 class="fdsec">Finished Inspection Sheets</h3>
                   <div id="mgFinished"></div>
                   <details class="mgdet fdfold">
                     <summary><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="who"><b>Templates in the cloud</b><small>The blank forms people fill in</small></span><span class="cnt" id="fdCount"></span></summary>
@@ -5664,9 +5664,9 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
                   <tr>
                     <th>Name</th>
                     <th>Department</th>
-                    <th>Phone number</th>
+                    <th>Phone Number</th>
                     <th>Extension</th>
-                    <th>Fax number</th>
+                    <th>Fax Number</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -5679,7 +5679,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
           </section>
           <section class="panel" id="solPanel" hidden>
             <div class="solhero">
-              <h2>What problem do you need help with?</h2>
+              <h2>What Problem Do You Need Help With?</h2>
               <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input id="solQ" type="search" placeholder="Search solutions" autocomplete="off" aria-label="Search solutions" /></label>
             </div>
             <div class="solbody">
@@ -5692,7 +5692,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
                 <div id="solList" aria-live="polite"></div>
               </div>
               <aside class="soladd" id="solAdd" hidden>
-                <h3>Add a quick solution</h3>
+                <h3>Add A Quick Solution</h3>
                 <form id="solForm" novalidate>
                   <label>Topic<select name="tag"></select></label>
                   <label>Problem<input name="t" maxlength="120" placeholder="What goes wrong" /></label>
@@ -5801,7 +5801,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
                   <tr>
                     <th>Item #</th>
                     <th>Description</th>
-                    <th>Sub-tab</th>
+                    <th>Sub-Tab</th>
                     <th>Locator</th>
                     <th>Quantity</th>
                   </tr>
@@ -5872,7 +5872,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
           <section class="panel" id="sumPanel" hidden>
             <div class="head">
               <div>
-                <h2>Daily summary</h2>
+                <h2>Daily Summary</h2>
                 <p>
                   Each person's pick lists, put aways, deliveries and Greens moves on a chosen day.
                 </p>
@@ -5887,8 +5887,8 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
           <footer class="millfoot"></footer>
         </main>
         <aside class="rail" id="rail" aria-label="Recent activity and tips" hidden>
-          <section class="railcard"><h2>Recent activity</h2><ul id="railAct"></ul></section>
-          <section class="railcard railtips"><h2>Tips for this page</h2><ul id="railTips"></ul></section>
+          <section class="railcard"><h2>Recent Activity</h2><ul id="railAct"></ul></section>
+          <section class="railcard railtips"><h2>Tips For This Page</h2><ul id="railTips"></ul></section>
           <svg class="railrack" viewBox="0 0 220 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" class="sv-ink-s" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><path d="M20 10V354M30 10V354M190 10V354M200 10V354M18 10h14M188 10h14"/><path d="M25 18V348M195 18V348" stroke-dasharray="2 9"/><path d="M30 30L20 60M30 90L20 120M30 150L20 180M30 210L20 240M30 270L20 300M200 30L190 60M200 90L190 120M200 150L190 180M200 210L190 240M200 270L190 300"/><path d="M40 110h140v8H40zM40 226h140v8H40zM40 342h140v8H40z"/><path d="M46 62h60v48H46zM76 62v14M112 76h62v34h-62zM143 76v12M48 170h78v56H48zM87 170v16M132 188h44v38h-44zM154 188v12M46 292h52v50H46zM72 292v14M104 280h72v62h-72zM140 280v18"/><path d="M0 356H220"/></g><path class="sv-acc-s" stroke-width="3" stroke-linecap="round" opacity=".55" d="M30 120H190M30 236H190M30 352H190"/></svg>
         </aside>
       </div>
@@ -5896,7 +5896,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 
     <dialog id="xferDlg">
       <form method="dialog" id="xferForm">
-        <h2>Subinventory transfer</h2>
+        <h2>Subinventory Transfer</h2>
         <div class="xlabel">Items and quantities</div>
         <div class="xitems" id="xItems"></div>
         <div class="xlabel">Transfer to</div>
@@ -5979,7 +5979,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="spotDlg">
       <form method="dialog" id="spotForm">
-        <h2 id="spotTitle">Add location</h2>
+        <h2 id="spotTitle">Add Location</h2>
         <label>Name<input name="nm" required maxlength="80" autocomplete="off" /></label>
         <label>Pictures<input type="file" id="spotFile" accept="image/*" multiple /></label>
         <div class="thumbs" id="spotThumbs"></div>
@@ -6002,7 +6002,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="areaDlg">
       <form method="dialog" id="areaForm">
-        <h2 id="areaTitle">Add button</h2>
+        <h2 id="areaTitle">Add Button</h2>
         <label>Name<input name="nm" required maxlength="40" autocomplete="off" /></label>
         <div class="xlabel">Outline color</div>
         <div class="swatches" id="areaColors"></div>
@@ -6016,7 +6016,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     <dialog id="imgDlg" class="imgdlg" aria-label="Picture"><img id="imgBig" alt="" /></dialog>
     <dialog id="ctDlg">
       <form method="dialog" id="ctForm">
-        <h2 id="ctDlgTitle">Add contact</h2>
+        <h2 id="ctDlgTitle">Add Contact</h2>
         <label>Name<input name="nm" required maxlength="80" autocomplete="off" /></label>
         <label>Department<input name="dept" maxlength="80" autocomplete="off" /></label>
         <div class="two">
@@ -6040,7 +6040,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       <form method="dialog" id="profForm">
         <button type="button" class="pfbell" id="pfBell" aria-label="Notifications" aria-expanded="false" aria-controls="pfNotes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="pfbadge" id="pfBadge" hidden></span></button>
         <div class="pfnotes" id="pfNotes" hidden></div>
-        <h2>Your profile</h2>
+        <h2>Your Profile</h2>
         <div class="pftop">
           <div class="pfleft">
             <div class="pfpic" id="pfPic"></div>
@@ -6068,7 +6068,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
           </div>
         </div>
         <div class="pfday">
-          <h3>Your work</h3>
+          <h3>Your Work</h3>
           <div class="pfdays" id="pfDays" role="group" aria-label="Which day"
             ><button type="button" data-pfday="t" aria-pressed="true">Today</button
             ><button type="button" data-pfday="y" aria-pressed="false">Yesterday</button
@@ -6102,7 +6102,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="slipDlg">
       <form method="dialog" id="slipForm" novalidate>
-        <h2>Create a solution slip</h2>
+        <h2>Create A Solution Slip</h2>
         <p class="aphint">Work from top to bottom. People find it under its topic, in All Problems &amp; Solutions, and by its hashtags.</p>
         <label>Topic<select name="tag"></select></label>
         <label>Hashtags (up to 4)<input name="hs" autocomplete="off" placeholder="forklift battery dock2" /></label>
@@ -6134,7 +6134,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="apDlg">
       <form method="dialog" id="apForm">
-        <h2>App problems?</h2>
+        <h2>App Problems?</h2>
         <p class="aphint">Tell Admin what went wrong: what you tapped, what you expected, and what happened instead.</p>
         <label>What happened<textarea name="msg" rows="6" maxlength="1000" placeholder="Example: On Pick List, Submit did nothing after I scanned the last item."></textarea></label>
         <p class="mgmsg" id="apMsg" role="alert"></p>
@@ -6146,7 +6146,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="userDlg">
       <form method="dialog" id="userForm">
-        <h2>Edit user</h2>
+        <h2>Edit User</h2>
         <label>Full name<input name="nm" maxlength="80" autocomplete="off" /></label>
         <label
           >Email (user name)<input
@@ -6174,7 +6174,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="qtDlg">
       <form method="dialog" id="qtForm">
-        <h2 id="qtTitle">Type the question text</h2>
+        <h2 id="qtTitle">Type The Question Text</h2>
         <p class="m" id="qtHelp" style="color: var(--mute); font-size: 13px"></p>
         <textarea name="t" aria-labelledby="qtTitle" rows="14" style="width: 100%; font: inherit"></textarea>
         <p class="mgmsg" id="qtMsg" role="alert"></p>
@@ -6205,7 +6205,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="tplDlg">
       <form method="dialog" id="tplForm">
-        <h2>Edit template</h2>
+        <h2>Edit Template</h2>
         <label>Name<input name="nm" required maxlength="120" autocomplete="off" /></label>
         <label
           >Guide for (optional)<input
@@ -6222,7 +6222,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="camDlg" class="camdlg">
       <div class="pdfhead">
-        <h2>Scan QR code</h2>
+        <h2>Scan QR Code</h2>
         <span class="sp"></span><button type="button" class="primary" id="camClose">Done</button>
       </div>
       <div class="camwrap"><video id="camVideo" playsinline muted></video><i class="camframe"></i><i class="camhold" aria-hidden="true"></i></div>
@@ -6232,7 +6232,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     <div class="toast" id="toast" role="status" hidden></div>
     <dialog id="subDlg">
       <form method="dialog" id="subForm">
-        <h2 id="subTitle">Add sub-tab</h2>
+        <h2 id="subTitle">Add Sub-Tab</h2>
         <label>Name<input name="nm" required maxlength="40" /></label>
         <label>Locator prefix<input name="p" list="prefList" required autocomplete="off" /></label>
         <datalist id="prefList"></datalist>
@@ -6246,7 +6246,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="namesDlg">
       <form method="dialog" id="namesForm">
-        <h2>Edit tab names</h2>
+        <h2>Edit Tab Names</h2>
         <p class="hint" id="namesNote"></p>
         <div id="namesFields"></div>
         <div class="actions">
@@ -6269,7 +6269,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       </form>
     </dialog>
     <dialog id="grDlg" aria-labelledby="grDlgH">
-      <h2 id="grDlgH">Create greens count</h2>
+      <h2 id="grDlgH">Create Greens Count</h2>
       <p>Pick the location you're counting.</p>
       <div class="grsites" id="grSites">
         <button type="button" data-site="Main Warehouse">Main Warehouse</button
@@ -6290,7 +6290,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       </form>
     </dialog>
     <dialog id="grAskDlg" aria-labelledby="grAskH">
-      <h2 id="grAskH">Update the quantities?</h2>
+      <h2 id="grAskH">Update The Quantities?</h2>
       <p>Update quantities makes this count the location's current quantities. Save sheet only keeps it under View count sheets, and you can use it later with Use count sheet for updated Qty.</p>
       <div class="actions"
         ><button type="button" data-grask="back">Keep counting</button><button type="button" data-grask="save">Save sheet only</button
@@ -6298,7 +6298,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       >
     </dialog>
     <dialog id="grZeroDlg" aria-labelledby="grZeroH">
-      <h2 id="grZeroH">Apply zero quantity to items you didn't scan?</h2>
+      <h2 id="grZeroH">Apply Zero Quantity To Items You Didn't Scan?</h2>
       <p id="grZeroP"></p>
       <ul id="grZeroL"></ul>
       <div class="actions"
@@ -6307,7 +6307,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       >
     </dialog>
     <dialog id="grShowDlg" class="grshow" aria-labelledby="grShowH">
-      <h2 id="grShowH">Count sheet</h2>
+      <h2 id="grShowH">Count Sheet</h2>
       <p id="grShowP"></p>
       <div id="grShowB"></div>
       <div class="actions"
@@ -6324,7 +6324,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       <div class="actions"><span class="sp"></span><button type="button" id="grXX">Cancel</button><button type="button" class="primary" id="grXGo">Start scanning</button></div>
     </dialog>
     <dialog id="pkOkDlg" aria-labelledby="pkOkTitle">
-      <h2 id="pkOkTitle">Submit pick list?</h2>
+      <h2 id="pkOkTitle">Submit Pick List?</h2>
       <div id="pkOkBody"></div>
       <div class="actions">
         <span class="sp"></span><button type="button" id="pkOkBack">Go back</button
@@ -6332,7 +6332,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       </div>
     </dialog>
     <dialog id="pkSubDlg" class="pksubdlg" aria-labelledby="pkSubTitle">
-      <h2 id="pkSubTitle">Pick list</h2>
+      <h2 id="pkSubTitle">Pick List</h2>
       <p class="pkmeta" id="pkSubMeta"></p>
       <div id="pkSubBody"></div>
       <div class="actions">
@@ -6344,7 +6344,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
     </dialog>
     <dialog id="dlg">
       <form method="dialog" id="form">
-        <h2 id="dlgTitle">Add item</h2>
+        <h2 id="dlgTitle">Add Item</h2>
         <label>Item number<input name="n" required /></label>
         <label>Description<textarea name="d" rows="3" required></textarea></label>
         <div class="two" id="locPick">
@@ -45906,7 +45906,7 @@ var ZXING_Z = [
   }
   function openSub(g) {
     subG = g;
-    $("subTitle").textContent = "Add sub-tab to " + gname(g);
+    $("subTitle").textContent = "Add Sub-Tab To " + gname(g);
     var c = {};
     items.forEach(function (i) {
       var s = i.l.split(".");
@@ -46151,7 +46151,7 @@ var ZXING_Z = [
       })
       .slice(-100)
       .reverse();
-    $("histH").textContent = "History of " + it.n;
+    $("histH").textContent = "History Of " + it.n;
     $("histSub").textContent = String(it.d).slice(0, 120);
     $("histList").innerHTML = list.length
       ? list
@@ -46916,8 +46916,8 @@ var ZXING_Z = [
     if (!p.rows.length)
       return '<p class="pknote">No pick lines were found. This reader knows the USS Pick Slip Report layout; check that this PDF is one.</p>';
     return (
-      '<table class="pktab"><thead><tr><th>Item #</th><th>Allocated</th><th>UOM</th><th>Deliver to</th>' +
-      "<th>Picked</th><th>On hand (slip)</th><th>On hand now</th><th>Left after pick</th><th>Check</th></tr></thead><tbody>" +
+      '<table class="pktab"><thead><tr><th>Item #</th><th>Allocated</th><th>UOM</th><th>Deliver To</th>' +
+      "<th>Picked</th><th>On Hand (Slip)</th><th>On Hand Now</th><th>Left After Pick</th><th>Check</th></tr></thead><tbody>" +
       p.rows
         .map(function (r, j) {
           var now = "now" in r ? r.now : pkNow(r),
@@ -47111,7 +47111,7 @@ var ZXING_Z = [
         ".</p>";
     if (off.length && !can("qty"))
       h += "<p>You can't change quantities, so picked amounts won't come off. Ask a manager for that permission.</p>";
-    $("pkOkTitle").textContent = "Submit " + (no ? "pick slip " + no : p.name) + "?";
+    $("pkOkTitle").textContent = "Submit " + (no ? "Pick Slip " + no : p.name) + "?";
     $("pkOkBody").innerHTML = h + "<p class=\"m\">It's sent to the cloud and can't be changed after.</p>";
     $("pkOkGo").textContent = bad.length ? "Submit anyway" : "Submit";
     pkOkFor = p;
@@ -47226,7 +47226,7 @@ var ZXING_Z = [
       fmt = function (ts) {
         return new Date(ts).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       };
-    $("pkSubTitle").textContent = (pkSub.editing ? "Edit pick slip " : "Pick slip ") + (s.no || s.name);
+    $("pkSubTitle").textContent = (pkSub.editing ? "Edit Pick Slip " : "Pick Slip ") + (s.no || s.name);
     $("pkSubMeta").textContent = [
       "Submitted by " + pkWho(first.by) + ", " + fmt(first.ts),
       s.of ? "edited by " + pkWho(e.by) + ", " + fmt(e.ts) : "",
@@ -47298,7 +47298,7 @@ var ZXING_Z = [
     pkProbFor = p;
     pkProbAfter = renderPkSub;
     pkProbRow = j;
-    $("pkDlgTitle").textContent = "Problem with " + p.rows[j].n;
+    $("pkDlgTitle").textContent = "Problem With " + p.rows[j].n;
     $("pkForm").reset();
     $("pkDlg").showModal();
   });
@@ -47476,7 +47476,7 @@ var ZXING_Z = [
       pkProbFor = p;
       pkProbAfter = renderPk;
       pkProbRow = j;
-      $("pkDlgTitle").textContent = "Problem with " + p.rows[j].n;
+      $("pkDlgTitle").textContent = "Problem With " + p.rows[j].n;
       $("pkForm").reset();
       $("pkDlg").showModal();
     }
@@ -47732,7 +47732,7 @@ var ZXING_Z = [
   }
   function ewoTableHtml(list, ro) {
     return (
-      '<div class="tw"><table class="sumtbl"><thead><tr><th>Created</th><th>Item #</th><th>Description</th><th>From</th><th>Delivery location</th><th>How much</th><th>Requester</th><th></th>' +
+      '<div class="tw"><table class="sumtbl"><thead><tr><th>Created</th><th>Item #</th><th>Description</th><th>From</th><th>Delivery Location</th><th>How Much</th><th>Requester</th><th></th>' +
       "</tr></thead><tbody>" +
       list
         .map(function (e) {
@@ -48754,7 +48754,7 @@ var ZXING_Z = [
   function openArea(id) {
     var a = id && findArea(id);
     spotEd = { area: id || null };
-    $("areaTitle").textContent = a ? "Edit button" : "Add button";
+    $("areaTitle").textContent = a ? "Edit Button" : "Add Button";
     $("areaForm").elements.nm.value = a ? a.name : "";
     var cur = (a && a.color) || "#6b7280";
     $("areaColors").innerHTML = DLCOL.map(function (c) {
@@ -48805,7 +48805,7 @@ var ZXING_Z = [
       l = lId ? findLoc(a, lId) : null,
       f = $("spotForm").elements;
     spotEd = { a: aId, l: lId || null, pics: l ? l.pics.slice() : [], paths: l && l.folder ? l.paths.slice() : null };
-    $("spotTitle").textContent = l ? "Edit location" : "Add location to " + a.name;
+    $("spotTitle").textContent = l ? "Edit Location" : "Add Location To " + a.name;
     f.nm.value = l ? l.name : "";
     f.notes.value = l ? l.notes : "";
     $("spotFile").value = "";
@@ -49066,7 +49066,7 @@ var ZXING_Z = [
         : null,
       f = $("ctForm").elements;
     ctEdit = id || null;
-    $("ctDlgTitle").textContent = c ? "Edit contact" : "Add contact";
+    $("ctDlgTitle").textContent = c ? "Edit Contact" : "Add Contact";
     f.nm.value = c ? c.name : "";
     f.dept.value = c ? c.dept : "";
     f.ph.value = c ? c.phone : "";
@@ -49154,10 +49154,10 @@ var ZXING_Z = [
     mgOpt = -1, // -1: none picked yet; the rail then opens the last section (mgLast)
     mgLast = 0, // last Manage section open other than Analytics: where leaving Analytics goes
     MGOPTS = [
-      "Add/Edit user",
-      "View delivery manifests",
+      "Add/Edit User",
+      "View Delivery Manifests",
       "Templates",
-      "Picks and Put Away",
+      "Picks And Put Away",
       "Inspection Sheets",
       "Analytics",
       "Greens Management",
@@ -49840,7 +49840,7 @@ var ZXING_Z = [
         return r.by === me && r.res;
       });
     $("pfNotes").innerHTML =
-      "<h3>Resolved problems</h3>" +
+      "<h3>Resolved Problems</h3>" +
       (mine.length
         ? "<ul>" +
           mine
@@ -49954,7 +49954,7 @@ var ZXING_Z = [
         "</tbody></table></div>";
     } else if (pfWorkSel === 6) {
       box.innerHTML =
-        '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Master sheet</th><th>QR codes</th><th></th></tr></thead><tbody>' +
+        '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Master Sheet</th><th>QR Codes</th><th></th></tr></thead><tbody>' +
         l
           .map(function (e) {
             return (
@@ -49969,7 +49969,7 @@ var ZXING_Z = [
       box.innerHTML = ewoTableHtml(l, true);
     } else if (pfWorkSel === 2) {
       box.innerHTML =
-        '<div class="tw"><table class="sumtbl"><thead><tr><th>Pick slip</th><th>Lines</th><th>Submitted</th><th></th></tr></thead><tbody>' +
+        '<div class="tw"><table class="sumtbl"><thead><tr><th>Pick Slip</th><th>Lines</th><th>Submitted</th><th></th></tr></thead><tbody>' +
         l
           .map(function (e) {
             var s = e.pick;
@@ -50118,7 +50118,7 @@ var ZXING_Z = [
     document.documentElement.style.setProperty("--tab", "#f5b335");
     var b = $("lgBody"),
       r = curRec();
-    $("lgH").textContent = sess && r ? "Your account" : "Log in";
+    $("lgH").textContent = sess && r ? "Your Account" : "Log In";
     $("lgP").textContent = sess && r ? "You're signed in on this device." : "Sign in with your email and password.";
     if (sess && r) {
       b.innerHTML =
@@ -50138,7 +50138,7 @@ var ZXING_Z = [
         (profOf(sess.email).bio
           ? '<div class="lgbio">' + esc(profOf(sess.email).bio) + "</div>"
           : "") +
-        '</div><div class="lgcan"><h3>What you can do</h3><ul>' +
+        '</div><div class="lgcan"><h3>What You Can Do</h3><ul>' +
         PERMS.map(function (k) {
           var y = can(k[0]);
           return (
@@ -50252,7 +50252,7 @@ var ZXING_Z = [
     var nm = myName(),
       h = new Date().getHours(),
       l = hmItems();
-    $("hmH").textContent = (h < 12 ? "Good morning, " : h < 17 ? "Good afternoon, " : "Good evening, ") + nm + ".";
+    $("hmH").textContent = (h < 12 ? "Good Morning, " : h < 17 ? "Good Afternoon, " : "Good Evening, ") + nm + ".";
     $("hmProf").innerHTML = avatarHtml(sess.email, sess.name) + '<span class="pl">' + esc(nm) + "</span>";
     $("hmProf").title = "Your profile";
     hmSet($("hmNav"), l
@@ -50292,7 +50292,7 @@ var ZXING_Z = [
     });
     var h = r
       ? hmScene(r[0]) + "<h2>" + esc(r[1]) + "</h2><p>" + esc(r[2]) + '</p><button type="button" class="primary" data-hm="' + r[0] + '">Open ' + esc(r[1]) + "</button>"
-      : hmScene(8) + "<h2>What's each section for?</h2><p>Point at a section in the top row to see what it does, then select it to open it.</p>";
+      : hmScene(8) + "<h2>What's Each Section For?</h2><p>Point at a section in the top row to see what it does, then select it to open it.</p>";
     if (!anim) {
       // A redraw (sync, rename) leaves a card that's already showing, or mid-slide, alone.
       if (c._h !== h && !c.classList.contains("out")) c.innerHTML = c._h = h;
@@ -50807,7 +50807,7 @@ var ZXING_Z = [
       "</small></header>" +
       (rows.length
         ? '<div class="tw"><table class="sumtbl"><thead><tr>' +
-          (probs ? "<th>Pick slip</th><th>Item #</th><th>Dept</th><th>Problem</th><th>Submitted</th>" : "<th>Pick slip</th><th>Submitted by</th><th>Submitted</th><th>Lines</th><th>Departments</th>") +
+          (probs ? "<th>Pick Slip</th><th>Item #</th><th>Dept</th><th>Problem</th><th>Submitted</th>" : "<th>Pick Slip</th><th>Submitted By</th><th>Submitted</th><th>Lines</th><th>Departments</th>") +
           "<th></th></tr></thead><tbody>" +
           rows
             .map(function (x) {
@@ -50915,7 +50915,7 @@ var ZXING_Z = [
       anIc('<path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/>') +
       '</button></div><header class="anhead"><div class="antitle"><button type="button" class="anback" data-ango="exit">' +
       anIc('<path d="M15 18l-6-6 6-6"/>') +
-      'Back to Manage</button><h3>Who orders what</h3><p>' +
+      'Back to Manage</button><h3>Who Orders What</h3><p>' +
       anIc('<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>') +
       "Granite City Works, Storeroom · " +
       (feed ? "All pick lists" : esc(per)) +
@@ -50955,7 +50955,7 @@ var ZXING_Z = [
           '">' +
           anIc(anFold ? '<path d="m6 9 6 6 6-6"/>' : '<path d="m18 15-6-6-6 6"/>') +
           '</button></div>' +
-          '<div class="anpair"><section class="ancard"><h4>Top 10 departments</h4>' +
+          '<div class="anpair"><section class="ancard"><h4>Top 10 Departments</h4>' +
           anList(
             a.deps,
             "var(--acc1)",
@@ -50965,7 +50965,7 @@ var ZXING_Z = [
             }),
             "No pick lists were submitted in " + esc(per) + "."
           ) +
-          '</section><section class="ancard"><h4>Top 10 items they order</h4>' +
+          '</section><section class="ancard"><h4>Top 10 Items They Order</h4>' +
           anList(
             a.items,
             "var(--acc2)",
@@ -50981,7 +50981,7 @@ var ZXING_Z = [
           '</div><aside class="anright">' +
           (anFold
             ? ""
-            : '<section class="ancard"><header class="anbar"><h4>At a glance</h4><button type="button" data-ango="opt:3">' +
+            : '<section class="ancard"><header class="anbar"><h4>At A Glance</h4><button type="button" data-ango="opt:3">' +
           anIc('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>') +
           'View pick lists</button></header><dl class="anrows">' +
           anRow("Period", esc(per)) +
@@ -51015,15 +51015,15 @@ var ZXING_Z = [
           "Download spreadsheet</button>" +
           '<section class="anside2"><h4>' +
           anIc('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>') +
-          "Link to this site</h4><p>Share the storeroom site. Analytics opens from Manage.</p>" +
+          "Link To This Site</h4><p>Share the storeroom site. Analytics opens from Manage.</p>" +
           anCopy("link", location.origin + location.pathname, "Link to this site") +
           '</section><section class="anside2"><h4>' +
           anIc('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>') +
-          "Paste into a spreadsheet</h4><p>Copies both top 10 lists as columns you can paste into Excel.</p>" +
+          "Paste Into A Spreadsheet</h4><p>Copies both top 10 lists as columns you can paste into Excel.</p>" +
           anCopy("tsv", anTsv(a), "Both top 10 lists, ready to paste") +
           '</section><section class="anside2"><h4>' +
           anIc('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>') +
-          "Busiest department contact</h4><p>" +
+          "Busiest Department Contact</h4><p>" +
           (top
             ? ct
               ? esc(ct.name) + " in Important Contacts, for Dept " + esc(top[0]) + "."
@@ -51976,7 +51976,7 @@ var ZXING_Z = [
     return t;
   }
   function tpCloudHtml() {
-    var h = '<h3 class="fdsec">In the cloud</h3>';
+    var h = '<h3 class="fdsec">In The Cloud</h3>';
     if (!cloudOn()) return h + '<p class="fdnote">Sign in to see the templates stored in the cloud.</p>';
     h +=
       '<div class="tpbar"><span class="m">' +
@@ -52016,7 +52016,7 @@ var ZXING_Z = [
   }
   function renderTemplates() {
     var box = $("tpList"),
-      cloud = tpCloudHtml() + '<h3 class="fdsec">Saved on this device only</h3>';
+      cloud = tpCloudHtml() + '<h3 class="fdsec">Saved On This Device Only</h3>';
     if (!st.tpl.length) {
       box.innerHTML =
         cloud +
@@ -52025,7 +52025,7 @@ var ZXING_Z = [
     }
     box.innerHTML =
       cloud +
-      '<div class="tw" style="margin-top:14px;border:1px solid var(--line);border-radius:10px"><table class="sumtbl"><thead><tr><th>Template (PDF)</th><th>Guide for</th><th>Size</th><th>Uploaded</th><th></th></tr></thead><tbody>' +
+      '<div class="tw" style="margin-top:14px;border:1px solid var(--line);border-radius:10px"><table class="sumtbl"><thead><tr><th>Template (PDF)</th><th>Guide For</th><th>Size</th><th>Uploaded</th><th></th></tr></thead><tbody>' +
       st.tpl
         .slice()
         .reverse()
@@ -52185,9 +52185,9 @@ var ZXING_Z = [
         return b.ts - a.ts; // newest first
       });
       return (
-        '<div class="gruse"><h4>Use a count sheet for ' + esc(site) + "</h4><p>Pick the count sheet to take quantities from. You'll see every change before anything is saved.</p>" +
+        '<div class="gruse"><h4>Use A Count Sheet For ' + esc(site) + "</h4><p>Pick the count sheet to take quantities from. You'll see every change before anything is saved.</p>" +
         (l.length
-          ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Count sheet</th><th>Counted by</th><th>Items</th><th>Saved</th><th></th></tr></thead><tbody>' +
+          ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Count Sheet</th><th>Counted By</th><th>Items</th><th>Saved</th><th></th></tr></thead><tbody>' +
             l
               .map(function (x) {
                 return (
@@ -52207,7 +52207,7 @@ var ZXING_Z = [
         return r.now !== r.nw;
       }).length;
     return (
-      '<div class="gruse"><h4>Changes to ' + esc(site) + "</h4><p>From the " + esc(e.gr.site) + " count sheet saved " + dvWhen(e.ts) + " by " + esc(whoName(e.by)) + ". " +
+      '<div class="gruse"><h4>Changes To ' + esc(site) + "</h4><p>From the " + esc(e.gr.site) + " count sheet saved " + dvWhen(e.ts) + " by " + esc(whoName(e.by)) + ". " +
       (ch ? ch + (ch === 1 ? " quantity changes." : " quantities change.") + " Items not on this sheet keep their quantity." : "Every quantity already matches this count sheet.") +
       '</p><div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Item #</th><th>Now</th><th>New</th><th>Change</th></tr></thead><tbody>' +
       rows
@@ -52444,7 +52444,7 @@ var ZXING_Z = [
     if (!l.length)
       return '<div class="empty">' + (done ? "No finished transfers yet." : "No transfers waiting. Select Transfer, then Transfer later, to save one here.") + "</div>";
     return (
-      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Transfer</th><th>Items</th><th>' + (done ? "Approved by</th><th>Approved" : "Saved by</th><th>Saved") + "</th><th></th></tr></thead><tbody>" +
+      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Transfer</th><th>Items</th><th>' + (done ? "Approved By</th><th>Approved" : "Saved By</th><th>Saved") + "</th><th></th></tr></thead><tbody>" +
       l
         .map(function (x) {
           var g = x.e.gt,
@@ -52760,7 +52760,7 @@ var ZXING_Z = [
         return b.ts - a.ts;
       });
     var chg = ev.length
-      ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What changed</th><th>Pieces</th><th>By</th><th>When</th></tr></thead><tbody>' +
+      ? '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What Changed</th><th>Pieces</th><th>By</th><th>When</th></tr></thead><tbody>' +
         ev
           .slice(0, 8)
           .map(function (v) {
@@ -52770,8 +52770,8 @@ var ZXING_Z = [
         "</tbody></table></div>"
       : '<div class="empty">No counts or transfers yet.</div>';
     return (
-      grSec("c", "All locations", all + (all === 1 ? " piece" : " pieces"), "What each location has now. Select one to see it by size and count it.", '<div class="grlocs">' + cards + "</div>" + mat) +
-      grSec("x", "Recent changes", ev.length > 8 ? "last 8 of " + ev.length : ev.length, "Counts and transfers at every location, newest first. View count sheets has the full list.", chg)
+      grSec("c", "All Locations", all + (all === 1 ? " piece" : " pieces"), "What each location has now. Select one to see it by size and count it.", '<div class="grlocs">' + cards + "</div>" + mat) +
+      grSec("x", "Recent Changes", ev.length > 8 ? "last 8 of " + ev.length : ev.length, "Counts and transfers at every location, newest first. View count sheets has the full list.", chg)
     );
   }
   var grAllG = "Pants";
@@ -52803,9 +52803,9 @@ var ZXING_Z = [
           ? grCodesHtml()
           : grView === "sheets"
           ? grSec("x", "Transferable", grXfers().filter(function (x) { return !x.e.gt.done; }).length + " waiting", "Transfers saved for later. Review one to approve it.", grXHtml()) +
-            grSec("x", "Finished transfers", grXfers().filter(function (x) { return x.e.gt.done; }).length + " done", "Approved transfers, newest first. They count toward stock at both locations until a newer count. Delete a wrong one to take it out.", grXHtml(true)) +
-            grSec("c", "Count sheets", grSheets().length + " saved", "Finished counts for each location.", grSheetsHtml(grSheets().reverse(), false)) +
-            grSec("c", "New Hire's sheets", grNhs().length + " saved", "Greens given to new hires, newest first. Their pieces came out of Main Warehouse.", grNhHtml()) +
+            grSec("x", "Finished Transfers", grXfers().filter(function (x) { return x.e.gt.done; }).length + " done", "Approved transfers, newest first. They count toward stock at both locations until a newer count. Delete a wrong one to take it out.", grXHtml(true)) +
+            grSec("c", "Count Sheets", grSheets().length + " saved", "Finished counts for each location.", grSheetsHtml(grSheets().reverse(), false)) +
+            grSec("c", "New Hire's Sheets", grNhs().length + " saved", "Greens given to new hires, newest first. Their pieces came out of Main Warehouse.", grNhHtml()) +
             grDelHtml()
           : '<div class="grhead"><h3>' +
             esc(grView) +
@@ -52813,7 +52813,7 @@ var ZXING_Z = [
             (grUse ? grUseHtml(grView) : grStockHtml(grView) + grPopHtml(grView));
     var sl = grSavedL();
     $("grLater").hidden = !!c || !sl.length;
-    $("grLater").innerHTML = c || !sl.length ? "" : grSec("c", "Saved for later", sl.length + " saved", "Counts you saved to finish later. Select Continue to pick up where you left off.", grLaterHtml(sl));
+    $("grLater").innerHTML = c || !sl.length ? "" : grSec("c", "Saved For Later", sl.length + " saved", "Counts you saved to finish later. Select Continue to pick up where you left off.", grLaterHtml(sl));
     $("grNew").hidden = $("grXBtn").hidden = $("grNewMore").hidden = !!c;
     $("grNh").hidden = !(c && c.nh);
     if (!c) return;
@@ -52824,7 +52824,7 @@ var ZXING_Z = [
       q = function (a) {
         return $("grCount").querySelector('[data-gr="' + a + '"]');
       };
-    $("grCountH").textContent = c.nh ? "New Hire's: sizes come out of " + c.site : c.to ? "Transfer from " + c.site + " to " + c.to : (c.edit ? "Edit counts: " : "Greens count: ") + c.site;
+    $("grCountH").textContent = c.nh ? "New Hire's: Sizes Come Out Of " + c.site : c.to ? "Transfer From " + c.site + " To " + c.to : (c.edit ? "Edit Counts: " : "Greens Count: ") + c.site;
     $("grCountN").textContent = c.nh
       ? c.nh.length + (c.nh.length === 1 ? " new hire, " : " new hires, ") + tot + (tot === 1 ? " piece" : " pieces")
       : c.order.length + (c.order.length === 1 ? " item, " : " items, ") + tot + (c.to ? " total" : " counted");
@@ -52839,7 +52839,7 @@ var ZXING_Z = [
     q("codes").setAttribute("aria-expanded", grTapOn);
     $("grPick").hidden = !grTapOn;
     $("grPick").innerHTML = grTapOn ? grCodesHtml(c) : "";
-    $("grList").innerHTML = (c.nh ? '<h4 class="grnhfor">Sizes for ' + esc(t.n) + "</h4>" : "") + (t.order.length
+    $("grList").innerHTML = (c.nh ? '<h4 class="grnhfor">Sizes For ' + esc(t.n) + "</h4>" : "") + (t.order.length
       ? '<table class="pktab grtab"><thead><tr><th>Item #</th><th>Count</th><th></th></tr></thead><tbody>' +
         t.order
           .slice()
@@ -53338,7 +53338,7 @@ var ZXING_Z = [
       "Deleted",
       all > 3 ? "last 3 of " + all : all + " deleted",
       "The most recently deleted count sheets and transfers. They no longer count toward stock.",
-      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What</th><th>Items</th><th>Deleted by</th><th>Deleted</th><th></th></tr></thead><tbody>' +
+      '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What</th><th>Items</th><th>Deleted By</th><th>Deleted</th><th></th></tr></thead><tbody>' +
         rows.join("") +
         "</tbody></table></div>"
     );
@@ -53389,7 +53389,7 @@ var ZXING_Z = [
       return c.counts[n] > 0;
     }))
       return toast("Scan at least one barcode first.");
-    $("grAskH").textContent = "Update the quantities at " + c.site + "?";
+    $("grAskH").textContent = "Update The Quantities At " + c.site + "?";
     $("grAskDlg").showModal();
   }
   $("grAskDlg").addEventListener("click", function (e) {
@@ -53487,7 +53487,7 @@ var ZXING_Z = [
       return '<div class="empty">' + (mine ? "You haven't made a Green Count yet." : "No count sheets yet. Select Create greens count to make one.") + "</div>";
     return (
       '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Location</th>' +
-      (mine ? "" : "<th>Counted by</th>") +
+      (mine ? "" : "<th>Counted By</th>") +
       "<th>Items</th><th>Saved</th><th></th></tr></thead><tbody>" +
       l
         .map(function (e) {
@@ -53620,7 +53620,7 @@ var ZXING_Z = [
       tot += g.counts[n];
       (gs[z[0]] = gs[z[0]] || []).push({ n: n, z: z });
     });
-    $("grShowH").textContent = "Count sheet: " + g.site;
+    $("grShowH").textContent = "Count Sheet: " + g.site;
     $("grShowP").textContent =
       "Counted by " + whoName(e.by) + ", saved " + dvWhen(e.ts) + ". " + g.order.length + (g.order.length === 1 ? " item, " : " items, ") + tot + " counted." +
       (g.noQty ? " The quantities at " + g.site + " weren't updated from this sheet." : "") +
@@ -55679,7 +55679,7 @@ var ZXING_Z = [
       h +
       bar +
       '<div class="tw" style="margin-top:14px;border:1px solid var(--line);border-radius:10px"><table class="sumtbl"><thead><tr><th>PDF</th>' +
-      (anySub ? "<th>Sub-folder</th>" : "") +
+      (anySub ? "<th>Sub-Folder</th>" : "") +
       "<th>Size</th><th>Modified</th><th></th></tr></thead><tbody>" +
       fdFiles
         .map(function (f, i) {
@@ -56156,8 +56156,8 @@ var ZXING_Z = [
   // Summary: what each person did on the day, one tinted section per job (Pick lists, Put aways, Deliveries, Greens).
   // Each record: { by, ts, c: [cells] }; c[0] names it, the rest fill that section's columns.
   var SUM_SECS = [
-    { k: "pk", t: "Pick lists", one: "pick list", many: "pick lists", cols: ["Pick list", "Lines", "Picked", "Problems"], none: "No pick lists were submitted on this day." },
-    { k: "pa", t: "Put aways", one: "put away", many: "put aways", cols: ["Put away"], none: "No put aways on this day. Put Away isn't set up yet, so none are recorded." },
+    { k: "pk", t: "Pick Lists", one: "pick list", many: "pick lists", cols: ["Pick List", "Lines", "Picked", "Problems"], none: "No pick lists were submitted on this day." },
+    { k: "pa", t: "Put Aways", one: "put away", many: "put aways", cols: ["Put Away"], none: "No put aways on this day. Put Away isn't set up yet, so none are recorded." },
     { k: "dv", t: "Deliveries", one: "trip", many: "trips", cols: ["Trip", "Receipts", "Boxes", "Status"], none: "No delivery trips were started on this day." },
     { k: "gn", t: "Greens", one: "move", many: "moves", cols: ["What", "Items", "Total"], none: "No Greens counts or transfers on this day." },
   ];
@@ -57057,13 +57057,13 @@ var ZXING_Z = [
     camLastCode = "",
     camLastAt = 0;
   var DV_OPTS = [
-    { k: "new", t: "Create new manifest", s: "Start a new trip and scan each QR code as you load.", ic: '<path d="M12 5v14M5 12h14"/>' },
-    { k: "edit", t: "Edit manifest", s: "Continue a trip that is loading or out for delivery.", ic: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>' },
-    { k: "past", t: "View past manifests", s: "Look up or print trips that were submitted.", ic: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>' },
-    { k: "submit", t: "Submit manifest", s: "Send a fully delivered trip to Manage.", ic: '<path d="M5 12l5 5L20 7"/>' },
+    { k: "new", t: "Create New Manifest", s: "Start a new trip and scan each QR code as you load.", ic: '<path d="M12 5v14M5 12h14"/>' },
+    { k: "edit", t: "Edit Manifest", s: "Continue a trip that is loading or out for delivery.", ic: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>' },
+    { k: "past", t: "View Past Manifests", s: "Look up or print trips that were submitted.", ic: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>' },
+    { k: "submit", t: "Submit Manifest", s: "Send a fully delivered trip to Manage.", ic: '<path d="M5 12l5 5L20 7"/>' },
     {
       k: "ms",
-      t: "Create master sheet",
+      t: "Create Master Sheet",
       s: "Scan QR codes onto one sheet you can view and print from your profile.",
       ic: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-3"/>',
     },
@@ -57182,7 +57182,7 @@ var ZXING_Z = [
     if (!list.length)
       return '<div class="empty dvempty">' + empty + '<br><button class="primary" data-dv="new">Create new manifest</button></div>';
     return (
-      '<div class="tw dvtw"><table class="sumtbl"><thead><tr><th>Trip</th><th>Status</th><th>Receipts</th><th>Last change</th><th></th></tr></thead><tbody>' +
+      '<div class="tw dvtw"><table class="sumtbl"><thead><tr><th>Trip</th><th>Status</th><th>Receipts</th><th>Last Change</th><th></th></tr></thead><tbody>' +
       list
         .map(function (m) {
           var left = dvLeft(m).length,
@@ -57478,7 +57478,7 @@ var ZXING_Z = [
             .map(function (g) {
               return (
                 '<section class="dvgrp"><h4><span>' +
-                (g.dept ? "Dept " + esc(g.dept) : left.some(function (l) { return String(l.dept || "").trim(); }) ? "No department" : "Receipts") +
+                (g.dept ? "Dept " + esc(g.dept) : left.some(function (l) { return String(l.dept || "").trim(); }) ? "No Department" : "Receipts") +
                 "</span><small>" +
                 g.lines.length +
                 (g.lines.length === 1 ? " receipt · " : " receipts · ") +
@@ -57910,7 +57910,7 @@ var ZXING_Z = [
   function msHtml() {
     var d = st.msDraft || [];
     return (
-      '<h3 class="dvh">Create master sheet</h3><p class="dvp">Scan each QR code to add it to the sheet. Select Finish and submit when you\'re done.</p>' +
+      '<h3 class="dvh">Create Master Sheet</h3><p class="dvp">Scan each QR code to add it to the sheet. Select Finish and submit when you\'re done.</p>' +
       dvScanBar("Scan a QR code, or type one and press Enter") +
       (d.length
         ? '<div class="mssheet">' + d.map(msCard).join("") + "</div>"
@@ -57967,7 +57967,7 @@ var ZXING_Z = [
         ".bar{margin:16px 0}.bar button{min-height:44px;padding:0 20px;font:inherit;font-weight:700;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
         ".mssheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}.msqr{margin:0;padding:8px;text-align:center;border:1px solid #ccc;break-inside:avoid}" +
         ".msqr svg{display:block;width:100%;max-width:160px;margin:0 auto}.msqr b{display:block;font-size:15px}.msqr small{display:block;color:#555}" +
-        "@media print{body{margin:0}.bar{display:none}.mssheet{grid-template-columns:repeat(4,1fr)}}</style><h1>Master sheet</h1><p>" +
+        "@media print{body{margin:0}.bar{display:none}.mssheet{grid-template-columns:repeat(4,1fr)}}</style><h1>Master Sheet</h1><p>" +
         esc(whoName(e.by)) + ", " + dvWhen(e.ts) + ", " + c.length + (c.length === 1 ? " QR code" : " QR codes") +
         "</p><div class='bar'><button onclick='print()'>Print</button></div><div class='mssheet'>" +
         c.map(function (r) {
