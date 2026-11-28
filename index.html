@@ -14,7 +14,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261129z" />
+    <link rel="stylesheet" href="css/styles.css?v=20261130d" />
     <script src="js/theme.js"></script>
   </head>
   <body>
@@ -432,11 +432,14 @@
                     ><button class="mbtn" aria-pressed="false" id="grCodesBtn">Barcodes and sizes</button
                     ><span class="gracts"
                       ><button type="button" class="grnew grx" id="grXBtn">Transfer</button
-                      ><button type="button" class="primary grnew" id="grNew">Create greens count</button></span
+                      ><span class="grsplit"><button type="button" class="primary grnew" id="grNew">Create greens count</button
+                      ><button type="button" class="primary grnew grmore" id="grNewMore" aria-label="More ways to create a greens sheet" aria-haspopup="true" aria-expanded="false" aria-controls="grNewMenu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button
+                      ><span class="grmenu" id="grNewMenu" hidden><button type="button" id="grNH">New Hire's</button></span></span></span
                     >
                   </div>
                   <div id="grCount" hidden>
                     <div class="grhead"><h3 id="grCountH"></h3><span id="grCountN"></span></div>
+                    <div class="grnh" id="grNh" hidden></div>
                     <div class="dvscan">
                       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg><input id="grScan" autocomplete="off" placeholder="Scan a barcode, or type an item # and press Enter" aria-label="Scan a barcode, or type an item # and press Enter" /></label
                       ><button type="button" class="primary" data-gr="add">Enter</button
@@ -1092,6 +1095,16 @@
       <div class="actions"><span class="sp"></span><button type="button" id="grDlgX">Cancel</button></div>
     </dialog>
     <div class="grtip" id="grTip" role="tooltip" hidden></div>
+    <dialog id="grNhDlg" aria-labelledby="grNhH">
+      <form id="grNhForm" novalidate>
+        <h2 id="grNhH">New Hire's</h2>
+        <p id="grNhP">Sizes you give new hires come out of Main Warehouse when you select Done.</p>
+        <label id="grNhStep1">How many new hires?<input type="number" id="grNhN" min="1" max="40" inputmode="numeric" /></label>
+        <div class="grnhnames" id="grNhNames" hidden></div>
+        <p class="grxerr" id="grNhErr" role="alert" hidden></p>
+        <div class="actions"><span class="sp"></span><button type="button" id="grNhX">Cancel</button><button type="submit" class="primary" id="grNhGo">Next</button></div>
+      </form>
+    </dialog>
     <dialog id="grAskDlg" aria-labelledby="grAskH">
       <h2 id="grAskH">Update the quantities?</h2>
       <p>Update quantities makes this count the location's current quantities. Save sheet only keeps it under View count sheets, and you can use it later with Use count sheet for updated Qty.</p>
@@ -1189,6 +1202,6 @@
     <!-- items-data.js has its own version tag: change it only when the item data changes,
          so app updates don't re-download 5.2 MB. The PDF and barcode readers load on first use. -->
     <script src="js/data/items-data.js?v=data-20261123"></script>
-    <script src="js/app.js?v=20261129z"></script>
+    <script src="js/app.js?v=20261130d"></script>
   </body>
 </html>

@@ -7078,6 +7078,12 @@
             q[n] = Math.max(0, (q[n] || 0) + sg * g.counts[n]); // runs out at 0, never negative
           });
       });
+    grNhs().forEach(function (e) {
+      if (e.gn.site === site && (!last || e.ts > last.ts))
+        e.gn.order.forEach(function (n) {
+          q[n] = Math.max(0, (q[n] || 0) - e.gn.counts[n]);
+        });
+    });
     return { q: q, last: last };
   }
   // Use count sheet for updated Qty: grUse = { k } while picking (k "") or previewing sheet k for the location shown.
@@ -7198,7 +7204,7 @@
     var c = st.grCount,
       row = e.target.closest(".grqin") && e.target.closest("[data-code]");
     if (!c || !row) return;
-    c.counts[row.dataset.code] = Math.max(0, Math.floor(+e.target.value || 0));
+    grTgt(c).counts[row.dataset.code] = Math.max(0, Math.floor(+e.target.value || 0));
     save();
     renderGr();
   });
@@ -7666,6 +7672,11 @@
           return { ts: x.e.ts, by: x.e.by, what: (t.done ? "Transfer " : "Transfer waiting: ") + t.from + " to " + t.to, n: grSum(t.counts) };
         })
       )
+      .concat(
+        grNhs().map(function (e) {
+          return { ts: e.ts, by: e.by, what: "New Hire's from " + e.gn.site, n: grSum(e.gn.counts) };
+        })
+      )
       .sort(function (a, b) {
         return b.ts - a.ts;
       });
@@ -7715,6 +7726,7 @@
           ? grSec("x", "Transferable", grXfers().filter(function (x) { return !x.e.gt.done; }).length + " waiting", "Transfers saved for later. Review one to approve it.", grXHtml()) +
             grSec("x", "Finished transfers", grXfers().filter(function (x) { return x.e.gt.done; }).length + " done", "Approved transfers, newest first. They count toward stock at both locations until a newer count. Delete a wrong one to take it out.", grXHtml(true)) +
             grSec("c", "Count sheets", grSheets().length + " saved", "Finished counts for each location.", grSheetsHtml(grSheets().reverse(), false)) +
+            grSec("c", "New Hire's sheets", grNhs().length + " saved", "Greens given to new hires, newest first. Their pieces came out of Main Warehouse.", grNhHtml()) +
             grDelHtml()
           : '<div class="grhead"><h3>' +
             esc(grView) +
@@ -7723,18 +7735,23 @@
     var sl = grSavedL();
     $("grLater").hidden = !!c || !sl.length;
     $("grLater").innerHTML = c || !sl.length ? "" : grSec("c", "Saved for later", sl.length + " saved", "Counts you saved to finish later. Select Continue to pick up where you left off.", grLaterHtml(sl));
-    $("grNew").hidden = $("grXBtn").hidden = !!c;
+    $("grNew").hidden = $("grXBtn").hidden = $("grNewMore").hidden = !!c;
+    $("grNh").hidden = !(c && c.nh);
     if (!c) return;
-    var tot = c.order.reduce(function (s, k) {
+    var t = grTgt(c),
+      tot = c.nh ? grNhTot(c.nh) : c.order.reduce(function (s, k) {
         return s + c.counts[k];
       }, 0),
       q = function (a) {
         return $("grCount").querySelector('[data-gr="' + a + '"]');
       };
-    $("grCountH").textContent = c.to ? "Transfer from " + c.site + " to " + c.to : (c.edit ? "Edit counts: " : "Greens count: ") + c.site;
-    $("grCountN").textContent = c.order.length + (c.order.length === 1 ? " item, " : " items, ") + tot + (c.to ? " total" : " counted");
-    q("cancel").textContent = c.of ? "Close without saving" : c.to ? "Cancel transfer" : c.edit ? "Cancel edit" : "Cancel count";
-    q("later").hidden = !c.to && !!c.edit;
+    $("grCountH").textContent = c.nh ? "New Hire's: sizes come out of " + c.site : c.to ? "Transfer from " + c.site + " to " + c.to : (c.edit ? "Edit counts: " : "Greens count: ") + c.site;
+    $("grCountN").textContent = c.nh
+      ? c.nh.length + (c.nh.length === 1 ? " new hire, " : " new hires, ") + tot + (tot === 1 ? " piece" : " pieces")
+      : c.order.length + (c.order.length === 1 ? " item, " : " items, ") + tot + (c.to ? " total" : " counted");
+    if (c.nh) $("grNh").innerHTML = grNhCols(c.nh, c.sel);
+    q("cancel").textContent = c.nh ? "Cancel sheet" : c.of ? "Close without saving" : c.to ? "Cancel transfer" : c.edit ? "Cancel edit" : "Cancel count";
+    q("later").hidden = !!c.nh || (!c.to && !!c.edit);
     q("later").textContent = c.to ? "Transfer later" : "Save for later";
     q("done").textContent = c.of ? "Approve transfer" : c.to ? "Transfer now" : c.edit ? "Save counts" : "Done";
     $("grFlash").innerHTML = grMsg;
@@ -7743,9 +7760,9 @@
     q("codes").setAttribute("aria-expanded", grTapOn);
     $("grPick").hidden = !grTapOn;
     $("grPick").innerHTML = grTapOn ? grCodesHtml(c) : "";
-    $("grList").innerHTML = c.order.length
+    $("grList").innerHTML = (c.nh ? '<h4 class="grnhfor">Sizes for ' + esc(t.n) + "</h4>" : "") + (t.order.length
       ? '<table class="pktab grtab"><thead><tr><th>Item #</th><th>Count</th><th></th></tr></thead><tbody>' +
-        c.order
+        t.order
           .slice()
           .reverse()
           .map(function (k) {
@@ -7758,7 +7775,7 @@
               "</b>" +
               (z[0] === "Other" ? "" : ' <span class="grsz">' + z[0] + " " + esc(z[1]) + "</span>") +
               '</td><td data-l="Count"><span class="qty"><button type="button" data-grq="-1" aria-label="One less">−</button><input class="grqin" type="number" min="0" inputmode="numeric" value="' +
-              c.counts[k] +
+              t.counts[k] +
               '" aria-label="Count for ' +
               esc(k) +
               '" /><button type="button" data-grq="1" aria-label="One more">+</button></span></td><td><button type="button" data-grrm>Remove</button></td></tr>'
@@ -7766,18 +7783,193 @@
           })
           .join("") +
         "</tbody></table>"
-      : '<p class="pknote">Nothing counted yet. Select Scan barcode, or type an item # above.</p>';
+      : '<p class="pknote">' + (c.nh ? "Nothing yet. Scan or tap each size " + esc(t.n) + " gets." : "Nothing counted yet. Select Scan barcode, or type an item # above.") + "</p>");
   }
+  /* ---------- New Hire's: greens handed to new hires, taken out of Main Warehouse ----------
+     st.grCount.nh: [{ n: name, g: "A" | "B", counts, order }], sel: the name scans go to.
+     Done saves an activity entry .gn = { site, people, counts, order }; grStock subtracts it like a transfer out. */
+  function grTgt(c) {
+    return c.nh ? c.nh[c.sel] : c;
+  }
+  function grNhTot(l) {
+    return l.reduce(function (s, p) {
+      return s + grSum(p.counts);
+    }, 0);
+  }
+  function grNhs() {
+    var gone = grGone();
+    return (st.audit || []).filter(function (e) {
+      return e.gn && !gone[e.k];
+    });
+  }
+  // Two columns, Group A and Group B; sel is the name being filled in (none on a saved sheet).
+  function grNhCols(l, sel) {
+    return ["A", "B"]
+      .map(function (g) {
+        var ppl = l
+          .map(function (p, i) {
+            return { p: p, i: i };
+          })
+          .filter(function (x) {
+            return x.p.g === g;
+          });
+        return (
+          '<section class="grnhcol"><h4>Group ' + g + " <span>" + ppl.length + "</span></h4>" +
+          (ppl.length
+            ? ppl
+                .map(function (x) {
+                  var got = x.p.order.filter(function (n) {
+                      return x.p.counts[n] > 0;
+                    }),
+                    body = got.length
+                      ? "<ul>" + got.map(function (n) {
+                          var z = grSize(n);
+                          return "<li>" + (z[0] === "Other" ? esc(n) : z[0] + " " + esc(z[1])) + (x.p.counts[n] > 1 ? " <b>×" + x.p.counts[n] + "</b>" : "") + "</li>";
+                        }).join("") + "</ul>"
+                      : "<small>Nothing yet</small>";
+                  return sel == null
+                    ? '<div class="grnhp"><b>' + esc(x.p.n) + "</b>" + body + "</div>"
+                    : '<button type="button" class="grnhp" data-grnh="' + x.i + '" aria-pressed="' + (x.i === sel) + '"><b>' + esc(x.p.n) + "</b>" + body + "</button>";
+                })
+                .join("")
+            : "<p class=\"pknote\">No one in this group.</p>") +
+          "</section>"
+        );
+      })
+      .join("");
+  }
+  function grNhHtml() {
+    var l = grNhs().reverse();
+    if (!l.length) return '<div class="empty">No New Hire\'s sheets yet. Select the arrow on Create greens count, then New Hire\'s.</div>';
+    return l
+      .map(function (e) {
+        var tot = grSum(e.gn.counts);
+        return (
+          '<details class="grnhsheet"><summary><b>' + dvWhen(e.ts) + "</b><span>" + e.gn.people.length + (e.gn.people.length === 1 ? " new hire, " : " new hires, ") +
+          tot + (tot === 1 ? " piece" : " pieces") + " by " + esc(whoName(e.by)) + "</span></summary>" +
+          '<div class="grnh">' + grNhCols(e.gn.people) + "</div>" +
+          (can("grdel") ? '<div class="grubtns"><button type="button" class="danger" data-grdel="' + esc(e.k) + '">Delete sheet</button></div>' : "") +
+          "</details>"
+        );
+      })
+      .join("");
+  }
+  function grNhSave(c) {
+    var tot = grNhTot(c.nh);
+    if (!tot) return toast("Scan at least one size first.");
+    if (!confirm("Finish the New Hire's sheet? " + tot + (tot === 1 ? " piece comes" : " pieces come") + " out of " + c.site + ".")) return;
+    var counts = {},
+      people = c.nh.map(function (p) {
+        var order = p.order.filter(function (n) {
+            return p.counts[n] > 0;
+          }),
+          pc = {};
+        order.forEach(function (n) {
+          pc[n] = p.counts[n];
+          counts[n] = (counts[n] || 0) + p.counts[n];
+        });
+        return { n: p.n, g: p.g, counts: pc, order: order };
+      });
+    audit("Greens", "New Hire's sheet: " + tot + (tot === 1 ? " piece" : " pieces") + " to " + people.length + (people.length === 1 ? " new hire" : " new hires") + " from " + c.site);
+    st.audit[st.audit.length - 1].gn = { site: c.site, people: people, counts: counts, order: Object.keys(counts) };
+    st.grCount = null;
+    grMsg = "";
+    grPick($("grSheetsBtn"));
+    save();
+    toast("Saved under View count sheets, New Hire's sheets.");
+  }
+  // The arrow beside Create greens count opens a small menu with New Hire's.
+  function grMenu(on) {
+    $("grNewMenu").hidden = !on;
+    $("grNewMore").setAttribute("aria-expanded", on);
+  }
+  $("grNewMore").onclick = function () {
+    grMenu($("grNewMenu").hidden);
+    if (!$("grNewMenu").hidden) $("grNH").focus();
+  };
+  document.addEventListener("click", function (e) {
+    if (!$("grNewMenu").hidden && !e.target.closest(".grsplit")) grMenu(false);
+  });
+  $("grNewMenu").addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    grMenu(false);
+    $("grNewMore").focus();
+  });
+  var grNhStep = 1;
+  $("grNH").onclick = function () {
+    grMenu(false);
+    grNhStep = 1;
+    $("grNhN").value = "";
+    $("grNhStep1").hidden = false;
+    $("grNhNames").hidden = true;
+    $("grNhP").textContent = "Sizes you give new hires come out of Main Warehouse when you select Done.";
+    $("grNhGo").textContent = "Next";
+    $("grNhErr").hidden = true;
+    $("grNhDlg").showModal();
+    $("grNhN").focus();
+  };
+  $("grNhX").onclick = function () {
+    $("grNhDlg").close();
+  };
+  $("grNhForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = "";
+    if (grNhStep === 1) {
+      var n = Math.floor(+$("grNhN").value);
+      if (!(n >= 1 && n <= 40)) err = "Type how many new hires, from 1 to 40.";
+      else {
+        // First half start in Group A, the rest in Group B; change any of them before starting.
+        $("grNhNames").innerHTML = Array.from({ length: n }, function (x, i) {
+          var a = i < Math.ceil(n / 2);
+          return (
+            '<div class="grnhrow"><label>New hire ' + (i + 1) + '<input name="nm" maxlength="60" autocomplete="off" placeholder="First and last name" /></label>' +
+            '<div class="grnhg" role="radiogroup" aria-label="Group for new hire ' + (i + 1) + '">' +
+            '<label><input type="radio" name="g' + i + '" value="A"' + (a ? " checked" : "") + " />Group A</label>" +
+            '<label><input type="radio" name="g' + i + '" value="B"' + (a ? "" : " checked") + " />Group B</label></div></div>"
+          );
+        }).join("");
+        grNhStep = 2;
+        $("grNhStep1").hidden = true;
+        $("grNhNames").hidden = false;
+        $("grNhP").textContent = "Type each new hire's name and pick their group.";
+        $("grNhGo").textContent = "Start sheet";
+        $("grNhNames").querySelector("input").focus();
+      }
+    } else {
+      var rows = [].slice.call($("grNhNames").querySelectorAll(".grnhrow")),
+        nh = rows.map(function (r, i) {
+          return { n: r.querySelector('[name="nm"]').value.trim(), g: r.querySelector('[name="g' + i + '"]:checked').value, counts: {}, order: [] };
+        });
+      if (
+        nh.some(function (p) {
+          return !p.n;
+        })
+      )
+        err = "Type a name for each new hire.";
+      else {
+        $("grNhDlg").close();
+        st.grCount = { site: "Main Warehouse", nh: nh, sel: 0, ts: Date.now(), counts: {}, order: [] };
+        grMsg = "Scanning for <b>" + esc(nh[0].n) + "</b>. Select another name to switch.";
+        save();
+        renderGr();
+      }
+    }
+    $("grNhErr").textContent = err;
+    $("grNhErr").hidden = !err;
+  });
   function grAdd(raw) {
     var c = st.grCount,
       code = String(raw || "").trim();
     if (!c || !code) return "";
-    if (!(code in c.counts)) {
-      c.counts[code] = 0;
-      c.order.push(code);
+    var t = grTgt(c);
+    if (!(code in t.counts)) {
+      t.counts[code] = 0;
+      t.order.push(code);
     }
-    c.counts[code]++;
-    grMsg = (c.to ? "Added <b>" : "Counted <b>") + esc(code) + "</b> (now " + c.counts[code] + ").";
+    t.counts[code]++;
+    grMsg = c.nh
+      ? "Gave <b>" + esc(t.n) + "</b> " + esc(code) + " (now " + t.counts[code] + ")."
+      : (c.to ? "Added <b>" : "Counted <b>") + esc(code) + "</b> (now " + t.counts[code] + ").";
     dvBeep();
     save();
     renderGr();
@@ -7811,8 +8003,14 @@
     if (!c || !b) return;
     var row = b.closest("[data-code]"),
       k = row && row.dataset.code,
-      act = b.dataset.gr;
-    if (act === "add") {
+      act = b.dataset.gr,
+      t = grTgt(c);
+    if (b.dataset.grnh) {
+      c.sel = +b.dataset.grnh;
+      grMsg = "Scanning for <b>" + esc(grTgt(c).n) + "</b>.";
+      save();
+      renderGr();
+    } else if (act === "add") {
       grAdd($("grScan").value);
       $("grScan").value = "";
     } else if (act === "cam") camOpen(grAdd, true);
@@ -7826,21 +8024,21 @@
       if (again) again.focus({ preventScroll: true });
     }
     else if (act === "cancel") {
-      if (!c.of && c.order.length && !confirm("Cancel the " + (c.to ? "transfer" : c.site + " count") + "? The " + c.order.length + " scanned items are thrown away."))
+      if (c.nh ? grNhTot(c.nh) && !confirm("Cancel the New Hire's sheet? Everything scanned on it is thrown away.") : !c.of && c.order.length && !confirm("Cancel the " + (c.to ? "transfer" : c.site + " count") + "? The " + c.order.length + " scanned items are thrown away."))
         return;
       st.grCount = null;
       grMsg = "";
       save();
       renderGr();
-    } else if (act === "done") c.to ? grXSave(c, true) : c.edit ? grDone(c, true) : grAsk(c);
+    } else if (act === "done") c.nh ? grNhSave(c) : c.to ? grXSave(c, true) : c.edit ? grDone(c, true) : grAsk(c);
     else if (act === "later") c.to ? grXSave(c, false) : grLater(c);
     else if (k && b.dataset.grq) {
-      c.counts[k] = Math.max(0, c.counts[k] + +b.dataset.grq);
+      t.counts[k] = Math.max(0, t.counts[k] + +b.dataset.grq);
       save();
       renderGr();
     } else if (k && "grrm" in b.dataset) {
-      delete c.counts[k];
-      c.order = c.order.filter(function (x) {
+      delete t.counts[k];
+      t.order = t.order.filter(function (x) {
         return x !== k;
       });
       save();
@@ -7998,8 +8196,14 @@
         grXfers().find(function (y) {
           return y.k === k;
         }),
+      nhs = !sh && !x &&
+        grNhs().find(function (e) {
+          return e.k === k;
+        }),
       what = sh
         ? "the " + sh.gr.site + " count sheet from " + dvWhen(sh.ts)
+        : nhs
+        ? "the New Hire's sheet from " + dvWhen(nhs.ts) + " (its pieces go back into " + nhs.gn.site + ")"
         : x
         ? "the transfer from " + x.e.gt.from + " to " + x.e.gt.to + (x.e.gt.done ? " approved " : " saved ") + dvWhen(x.e.ts)
         : "";

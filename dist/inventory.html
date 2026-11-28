@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-JB9STMnr4MjEzdAgnz+vWdnKlkuspc1gT9qyLQZBKh0=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-E8YZY+VgqYWpW+ybleqw+zhwOLhJQHRSXTT5ndl+Vf0=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-JB9STMnr4MjEzdAgnz+vWdnKlkuspc1gT9qyLQZBKh0=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-0kFeabDI+5jUCULAGJab/12Q9xq7WyO9aUaSbkhEAsw=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4162,7 +4162,7 @@ dialog .grsites button { min-height: 52px; justify-content: flex-start; text-ali
 #grSheets > .sumsec { padding-left: 0; padding-right: 0; }
 .grxerr { margin: 0; color: var(--warn); font-weight: 700; }
 .grsz { margin-left: 8px; color: var(--mute); font-size: 14px; }
-#grSheets td.act button.danger { color: var(--warn); box-shadow: inset 0 0 0 2px var(--warn); }
+#grSheets td.act button.danger, .grnhsheet button.danger { color: var(--warn); box-shadow: inset 0 0 0 2px var(--warn); }
 /* Most popular sizes: pie + ranked list (the list is the legend). Hues validated on --panel in both themes. */
 :root { --pie1: #2a78d6; --pie2: #eb6834; --pie3: #1baf7a; --pie4: #eda100; --pie0: #9aa5b4; }
 html.dark { --pie1: #3987e5; --pie2: #d95926; --pie3: #199e70; --pie4: #c98500; --pie0: #6b7a90; }
@@ -5146,6 +5146,47 @@ html.dark .pfj1 { --jc: #B69CF5; } html.dark .pfj2 { --jc: #EE6C2C; } html.dark 
   #profDlg .pfjh svg { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
   #profDlg .pfacts button:hover .pfjh svg { transform: rotate(-10deg) scale(1.15); }
 }
+
+/* ---- Greens: the arrow beside Create greens count opens New Hire's ---- */
+.grsplit { position: relative; display: inline-flex; }
+#grBtns .grsplit #grNew { border-radius: 999px 0 0 999px; padding-right: 16px; }
+#grBtns .grsplit .grmore { margin-left: 2px; min-width: 44px; padding: 0 14px; border-radius: 0 999px 999px 0; }
+.grmore svg { transition: transform .15s ease; }
+.grmore[aria-expanded="true"] svg { transform: rotate(180deg); }
+.grmenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 180px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--head); box-shadow: 0 10px 30px rgba(15, 22, 36, .18); }
+.grmenu[hidden] { display: none; }
+.grmenu button { width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.grmenu button:hover, .grmenu button:focus-visible { background: var(--sel); }
+@media (max-width: 560px) { .grsplit { flex: 1; } #grBtns .grsplit #grNew { flex: 1; } }
+/* New Hire's dialog: one row per name with its group */
+#grNhDlg { width: min(560px, 96vw); }
+#grNhStep1 input { margin-top: 6px; }
+.grnhnames { display: flex; flex-direction: column; gap: 12px; max-height: 52vh; overflow: auto; margin: 4px 0 8px; }
+.grnhrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; }
+.grnhrow > label { margin: 0; }
+.grnhg { display: flex; gap: 6px; }
+.grnhg label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: 0 12px; border: 2px solid var(--line); border-radius: 999px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.grnhg label:has(input:checked) { border-color: var(--acc1); background: var(--sel); }
+.grnhg input { accent-color: var(--acc1); }
+@media (max-width: 560px) { .grnhrow { grid-template-columns: minmax(0, 1fr); } }
+/* New Hire's sheet: two columns, Group A and Group B; tap a name, then scan its sizes */
+.grnh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 4px 0 14px; }
+.grnhcol h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--disp); font-size: 17px; }
+.grnhcol h4 span { padding: 1px 9px; border-radius: 999px; background: var(--panel); color: var(--mute); font-size: 13px; }
+.grnhp { display: block; width: 100%; margin: 0 0 8px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--head); color: var(--ink); font: inherit; text-align: left; }
+button.grnhp { min-height: 44px; cursor: pointer; }
+button.grnhp:hover { border-color: var(--acc1); }
+button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(--sel); box-shadow: 0 0 0 2px var(--acc1); }
+.grnhp > b { display: block; font-size: 15px; }
+.grnhp ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.grnhp small { color: var(--mute); }
+.grnhfor { margin: 6px 0 8px; font-family: var(--disp); font-size: 17px; }
+.grnhsheet { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--head); }
+.grnhsheet summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 10px 14px; cursor: pointer; }
+.grnhsheet summary span { color: var(--mute); font-size: 14px; }
+.grnhsheet .grnh, .grnhsheet .grubtns { padding: 0 14px 12px; margin: 0; }
+.grnhsheet button.danger { background: transparent; }
+.grnh[hidden], .grnhnames[hidden], #grNhStep1[hidden] { display: none; }
 </style>
     <script>
 /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
@@ -5576,11 +5617,14 @@ html.dark .pfj1 { --jc: #B69CF5; } html.dark .pfj2 { --jc: #EE6C2C; } html.dark 
                     ><button class="mbtn" aria-pressed="false" id="grCodesBtn">Barcodes and sizes</button
                     ><span class="gracts"
                       ><button type="button" class="grnew grx" id="grXBtn">Transfer</button
-                      ><button type="button" class="primary grnew" id="grNew">Create greens count</button></span
+                      ><span class="grsplit"><button type="button" class="primary grnew" id="grNew">Create greens count</button
+                      ><button type="button" class="primary grnew grmore" id="grNewMore" aria-label="More ways to create a greens sheet" aria-haspopup="true" aria-expanded="false" aria-controls="grNewMenu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button
+                      ><span class="grmenu" id="grNewMenu" hidden><button type="button" id="grNH">New Hire's</button></span></span></span
                     >
                   </div>
                   <div id="grCount" hidden>
                     <div class="grhead"><h3 id="grCountH"></h3><span id="grCountN"></span></div>
+                    <div class="grnh" id="grNh" hidden></div>
                     <div class="dvscan">
                       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg><input id="grScan" autocomplete="off" placeholder="Scan a barcode, or type an item # and press Enter" aria-label="Scan a barcode, or type an item # and press Enter" /></label
                       ><button type="button" class="primary" data-gr="add">Enter</button
@@ -6236,6 +6280,16 @@ html.dark .pfj1 { --jc: #B69CF5; } html.dark .pfj2 { --jc: #EE6C2C; } html.dark 
       <div class="actions"><span class="sp"></span><button type="button" id="grDlgX">Cancel</button></div>
     </dialog>
     <div class="grtip" id="grTip" role="tooltip" hidden></div>
+    <dialog id="grNhDlg" aria-labelledby="grNhH">
+      <form id="grNhForm" novalidate>
+        <h2 id="grNhH">New Hire's</h2>
+        <p id="grNhP">Sizes you give new hires come out of Main Warehouse when you select Done.</p>
+        <label id="grNhStep1">How many new hires?<input type="number" id="grNhN" min="1" max="40" inputmode="numeric" /></label>
+        <div class="grnhnames" id="grNhNames" hidden></div>
+        <p class="grxerr" id="grNhErr" role="alert" hidden></p>
+        <div class="actions"><span class="sp"></span><button type="button" id="grNhX">Cancel</button><button type="submit" class="primary" id="grNhGo">Next</button></div>
+      </form>
+    </dialog>
     <dialog id="grAskDlg" aria-labelledby="grAskH">
       <h2 id="grAskH">Update the quantities?</h2>
       <p>Update quantities makes this count the location's current quantities. Save sheet only keeps it under View count sheets, and you can use it later with Use count sheet for updated Qty.</p>
@@ -52104,6 +52158,12 @@ var ZXING_Z = [
             q[n] = Math.max(0, (q[n] || 0) + sg * g.counts[n]); // runs out at 0, never negative
           });
       });
+    grNhs().forEach(function (e) {
+      if (e.gn.site === site && (!last || e.ts > last.ts))
+        e.gn.order.forEach(function (n) {
+          q[n] = Math.max(0, (q[n] || 0) - e.gn.counts[n]);
+        });
+    });
     return { q: q, last: last };
   }
   // Use count sheet for updated Qty: grUse = { k } while picking (k "") or previewing sheet k for the location shown.
@@ -52224,7 +52284,7 @@ var ZXING_Z = [
     var c = st.grCount,
       row = e.target.closest(".grqin") && e.target.closest("[data-code]");
     if (!c || !row) return;
-    c.counts[row.dataset.code] = Math.max(0, Math.floor(+e.target.value || 0));
+    grTgt(c).counts[row.dataset.code] = Math.max(0, Math.floor(+e.target.value || 0));
     save();
     renderGr();
   });
@@ -52692,6 +52752,11 @@ var ZXING_Z = [
           return { ts: x.e.ts, by: x.e.by, what: (t.done ? "Transfer " : "Transfer waiting: ") + t.from + " to " + t.to, n: grSum(t.counts) };
         })
       )
+      .concat(
+        grNhs().map(function (e) {
+          return { ts: e.ts, by: e.by, what: "New Hire's from " + e.gn.site, n: grSum(e.gn.counts) };
+        })
+      )
       .sort(function (a, b) {
         return b.ts - a.ts;
       });
@@ -52741,6 +52806,7 @@ var ZXING_Z = [
           ? grSec("x", "Transferable", grXfers().filter(function (x) { return !x.e.gt.done; }).length + " waiting", "Transfers saved for later. Review one to approve it.", grXHtml()) +
             grSec("x", "Finished transfers", grXfers().filter(function (x) { return x.e.gt.done; }).length + " done", "Approved transfers, newest first. They count toward stock at both locations until a newer count. Delete a wrong one to take it out.", grXHtml(true)) +
             grSec("c", "Count sheets", grSheets().length + " saved", "Finished counts for each location.", grSheetsHtml(grSheets().reverse(), false)) +
+            grSec("c", "New Hire's sheets", grNhs().length + " saved", "Greens given to new hires, newest first. Their pieces came out of Main Warehouse.", grNhHtml()) +
             grDelHtml()
           : '<div class="grhead"><h3>' +
             esc(grView) +
@@ -52749,18 +52815,23 @@ var ZXING_Z = [
     var sl = grSavedL();
     $("grLater").hidden = !!c || !sl.length;
     $("grLater").innerHTML = c || !sl.length ? "" : grSec("c", "Saved for later", sl.length + " saved", "Counts you saved to finish later. Select Continue to pick up where you left off.", grLaterHtml(sl));
-    $("grNew").hidden = $("grXBtn").hidden = !!c;
+    $("grNew").hidden = $("grXBtn").hidden = $("grNewMore").hidden = !!c;
+    $("grNh").hidden = !(c && c.nh);
     if (!c) return;
-    var tot = c.order.reduce(function (s, k) {
+    var t = grTgt(c),
+      tot = c.nh ? grNhTot(c.nh) : c.order.reduce(function (s, k) {
         return s + c.counts[k];
       }, 0),
       q = function (a) {
         return $("grCount").querySelector('[data-gr="' + a + '"]');
       };
-    $("grCountH").textContent = c.to ? "Transfer from " + c.site + " to " + c.to : (c.edit ? "Edit counts: " : "Greens count: ") + c.site;
-    $("grCountN").textContent = c.order.length + (c.order.length === 1 ? " item, " : " items, ") + tot + (c.to ? " total" : " counted");
-    q("cancel").textContent = c.of ? "Close without saving" : c.to ? "Cancel transfer" : c.edit ? "Cancel edit" : "Cancel count";
-    q("later").hidden = !c.to && !!c.edit;
+    $("grCountH").textContent = c.nh ? "New Hire's: sizes come out of " + c.site : c.to ? "Transfer from " + c.site + " to " + c.to : (c.edit ? "Edit counts: " : "Greens count: ") + c.site;
+    $("grCountN").textContent = c.nh
+      ? c.nh.length + (c.nh.length === 1 ? " new hire, " : " new hires, ") + tot + (tot === 1 ? " piece" : " pieces")
+      : c.order.length + (c.order.length === 1 ? " item, " : " items, ") + tot + (c.to ? " total" : " counted");
+    if (c.nh) $("grNh").innerHTML = grNhCols(c.nh, c.sel);
+    q("cancel").textContent = c.nh ? "Cancel sheet" : c.of ? "Close without saving" : c.to ? "Cancel transfer" : c.edit ? "Cancel edit" : "Cancel count";
+    q("later").hidden = !!c.nh || (!c.to && !!c.edit);
     q("later").textContent = c.to ? "Transfer later" : "Save for later";
     q("done").textContent = c.of ? "Approve transfer" : c.to ? "Transfer now" : c.edit ? "Save counts" : "Done";
     $("grFlash").innerHTML = grMsg;
@@ -52769,9 +52840,9 @@ var ZXING_Z = [
     q("codes").setAttribute("aria-expanded", grTapOn);
     $("grPick").hidden = !grTapOn;
     $("grPick").innerHTML = grTapOn ? grCodesHtml(c) : "";
-    $("grList").innerHTML = c.order.length
+    $("grList").innerHTML = (c.nh ? '<h4 class="grnhfor">Sizes for ' + esc(t.n) + "</h4>" : "") + (t.order.length
       ? '<table class="pktab grtab"><thead><tr><th>Item #</th><th>Count</th><th></th></tr></thead><tbody>' +
-        c.order
+        t.order
           .slice()
           .reverse()
           .map(function (k) {
@@ -52784,7 +52855,7 @@ var ZXING_Z = [
               "</b>" +
               (z[0] === "Other" ? "" : ' <span class="grsz">' + z[0] + " " + esc(z[1]) + "</span>") +
               '</td><td data-l="Count"><span class="qty"><button type="button" data-grq="-1" aria-label="One less">−</button><input class="grqin" type="number" min="0" inputmode="numeric" value="' +
-              c.counts[k] +
+              t.counts[k] +
               '" aria-label="Count for ' +
               esc(k) +
               '" /><button type="button" data-grq="1" aria-label="One more">+</button></span></td><td><button type="button" data-grrm>Remove</button></td></tr>'
@@ -52792,18 +52863,193 @@ var ZXING_Z = [
           })
           .join("") +
         "</tbody></table>"
-      : '<p class="pknote">Nothing counted yet. Select Scan barcode, or type an item # above.</p>';
+      : '<p class="pknote">' + (c.nh ? "Nothing yet. Scan or tap each size " + esc(t.n) + " gets." : "Nothing counted yet. Select Scan barcode, or type an item # above.") + "</p>");
   }
+  /* ---------- New Hire's: greens handed to new hires, taken out of Main Warehouse ----------
+     st.grCount.nh: [{ n: name, g: "A" | "B", counts, order }], sel: the name scans go to.
+     Done saves an activity entry .gn = { site, people, counts, order }; grStock subtracts it like a transfer out. */
+  function grTgt(c) {
+    return c.nh ? c.nh[c.sel] : c;
+  }
+  function grNhTot(l) {
+    return l.reduce(function (s, p) {
+      return s + grSum(p.counts);
+    }, 0);
+  }
+  function grNhs() {
+    var gone = grGone();
+    return (st.audit || []).filter(function (e) {
+      return e.gn && !gone[e.k];
+    });
+  }
+  // Two columns, Group A and Group B; sel is the name being filled in (none on a saved sheet).
+  function grNhCols(l, sel) {
+    return ["A", "B"]
+      .map(function (g) {
+        var ppl = l
+          .map(function (p, i) {
+            return { p: p, i: i };
+          })
+          .filter(function (x) {
+            return x.p.g === g;
+          });
+        return (
+          '<section class="grnhcol"><h4>Group ' + g + " <span>" + ppl.length + "</span></h4>" +
+          (ppl.length
+            ? ppl
+                .map(function (x) {
+                  var got = x.p.order.filter(function (n) {
+                      return x.p.counts[n] > 0;
+                    }),
+                    body = got.length
+                      ? "<ul>" + got.map(function (n) {
+                          var z = grSize(n);
+                          return "<li>" + (z[0] === "Other" ? esc(n) : z[0] + " " + esc(z[1])) + (x.p.counts[n] > 1 ? " <b>×" + x.p.counts[n] + "</b>" : "") + "</li>";
+                        }).join("") + "</ul>"
+                      : "<small>Nothing yet</small>";
+                  return sel == null
+                    ? '<div class="grnhp"><b>' + esc(x.p.n) + "</b>" + body + "</div>"
+                    : '<button type="button" class="grnhp" data-grnh="' + x.i + '" aria-pressed="' + (x.i === sel) + '"><b>' + esc(x.p.n) + "</b>" + body + "</button>";
+                })
+                .join("")
+            : "<p class=\"pknote\">No one in this group.</p>") +
+          "</section>"
+        );
+      })
+      .join("");
+  }
+  function grNhHtml() {
+    var l = grNhs().reverse();
+    if (!l.length) return '<div class="empty">No New Hire\'s sheets yet. Select the arrow on Create greens count, then New Hire\'s.</div>';
+    return l
+      .map(function (e) {
+        var tot = grSum(e.gn.counts);
+        return (
+          '<details class="grnhsheet"><summary><b>' + dvWhen(e.ts) + "</b><span>" + e.gn.people.length + (e.gn.people.length === 1 ? " new hire, " : " new hires, ") +
+          tot + (tot === 1 ? " piece" : " pieces") + " by " + esc(whoName(e.by)) + "</span></summary>" +
+          '<div class="grnh">' + grNhCols(e.gn.people) + "</div>" +
+          (can("grdel") ? '<div class="grubtns"><button type="button" class="danger" data-grdel="' + esc(e.k) + '">Delete sheet</button></div>' : "") +
+          "</details>"
+        );
+      })
+      .join("");
+  }
+  function grNhSave(c) {
+    var tot = grNhTot(c.nh);
+    if (!tot) return toast("Scan at least one size first.");
+    if (!confirm("Finish the New Hire's sheet? " + tot + (tot === 1 ? " piece comes" : " pieces come") + " out of " + c.site + ".")) return;
+    var counts = {},
+      people = c.nh.map(function (p) {
+        var order = p.order.filter(function (n) {
+            return p.counts[n] > 0;
+          }),
+          pc = {};
+        order.forEach(function (n) {
+          pc[n] = p.counts[n];
+          counts[n] = (counts[n] || 0) + p.counts[n];
+        });
+        return { n: p.n, g: p.g, counts: pc, order: order };
+      });
+    audit("Greens", "New Hire's sheet: " + tot + (tot === 1 ? " piece" : " pieces") + " to " + people.length + (people.length === 1 ? " new hire" : " new hires") + " from " + c.site);
+    st.audit[st.audit.length - 1].gn = { site: c.site, people: people, counts: counts, order: Object.keys(counts) };
+    st.grCount = null;
+    grMsg = "";
+    grPick($("grSheetsBtn"));
+    save();
+    toast("Saved under View count sheets, New Hire's sheets.");
+  }
+  // The arrow beside Create greens count opens a small menu with New Hire's.
+  function grMenu(on) {
+    $("grNewMenu").hidden = !on;
+    $("grNewMore").setAttribute("aria-expanded", on);
+  }
+  $("grNewMore").onclick = function () {
+    grMenu($("grNewMenu").hidden);
+    if (!$("grNewMenu").hidden) $("grNH").focus();
+  };
+  document.addEventListener("click", function (e) {
+    if (!$("grNewMenu").hidden && !e.target.closest(".grsplit")) grMenu(false);
+  });
+  $("grNewMenu").addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    grMenu(false);
+    $("grNewMore").focus();
+  });
+  var grNhStep = 1;
+  $("grNH").onclick = function () {
+    grMenu(false);
+    grNhStep = 1;
+    $("grNhN").value = "";
+    $("grNhStep1").hidden = false;
+    $("grNhNames").hidden = true;
+    $("grNhP").textContent = "Sizes you give new hires come out of Main Warehouse when you select Done.";
+    $("grNhGo").textContent = "Next";
+    $("grNhErr").hidden = true;
+    $("grNhDlg").showModal();
+    $("grNhN").focus();
+  };
+  $("grNhX").onclick = function () {
+    $("grNhDlg").close();
+  };
+  $("grNhForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = "";
+    if (grNhStep === 1) {
+      var n = Math.floor(+$("grNhN").value);
+      if (!(n >= 1 && n <= 40)) err = "Type how many new hires, from 1 to 40.";
+      else {
+        // First half start in Group A, the rest in Group B; change any of them before starting.
+        $("grNhNames").innerHTML = Array.from({ length: n }, function (x, i) {
+          var a = i < Math.ceil(n / 2);
+          return (
+            '<div class="grnhrow"><label>New hire ' + (i + 1) + '<input name="nm" maxlength="60" autocomplete="off" placeholder="First and last name" /></label>' +
+            '<div class="grnhg" role="radiogroup" aria-label="Group for new hire ' + (i + 1) + '">' +
+            '<label><input type="radio" name="g' + i + '" value="A"' + (a ? " checked" : "") + " />Group A</label>" +
+            '<label><input type="radio" name="g' + i + '" value="B"' + (a ? "" : " checked") + " />Group B</label></div></div>"
+          );
+        }).join("");
+        grNhStep = 2;
+        $("grNhStep1").hidden = true;
+        $("grNhNames").hidden = false;
+        $("grNhP").textContent = "Type each new hire's name and pick their group.";
+        $("grNhGo").textContent = "Start sheet";
+        $("grNhNames").querySelector("input").focus();
+      }
+    } else {
+      var rows = [].slice.call($("grNhNames").querySelectorAll(".grnhrow")),
+        nh = rows.map(function (r, i) {
+          return { n: r.querySelector('[name="nm"]').value.trim(), g: r.querySelector('[name="g' + i + '"]:checked').value, counts: {}, order: [] };
+        });
+      if (
+        nh.some(function (p) {
+          return !p.n;
+        })
+      )
+        err = "Type a name for each new hire.";
+      else {
+        $("grNhDlg").close();
+        st.grCount = { site: "Main Warehouse", nh: nh, sel: 0, ts: Date.now(), counts: {}, order: [] };
+        grMsg = "Scanning for <b>" + esc(nh[0].n) + "</b>. Select another name to switch.";
+        save();
+        renderGr();
+      }
+    }
+    $("grNhErr").textContent = err;
+    $("grNhErr").hidden = !err;
+  });
   function grAdd(raw) {
     var c = st.grCount,
       code = String(raw || "").trim();
     if (!c || !code) return "";
-    if (!(code in c.counts)) {
-      c.counts[code] = 0;
-      c.order.push(code);
+    var t = grTgt(c);
+    if (!(code in t.counts)) {
+      t.counts[code] = 0;
+      t.order.push(code);
     }
-    c.counts[code]++;
-    grMsg = (c.to ? "Added <b>" : "Counted <b>") + esc(code) + "</b> (now " + c.counts[code] + ").";
+    t.counts[code]++;
+    grMsg = c.nh
+      ? "Gave <b>" + esc(t.n) + "</b> " + esc(code) + " (now " + t.counts[code] + ")."
+      : (c.to ? "Added <b>" : "Counted <b>") + esc(code) + "</b> (now " + t.counts[code] + ").";
     dvBeep();
     save();
     renderGr();
@@ -52837,8 +53083,14 @@ var ZXING_Z = [
     if (!c || !b) return;
     var row = b.closest("[data-code]"),
       k = row && row.dataset.code,
-      act = b.dataset.gr;
-    if (act === "add") {
+      act = b.dataset.gr,
+      t = grTgt(c);
+    if (b.dataset.grnh) {
+      c.sel = +b.dataset.grnh;
+      grMsg = "Scanning for <b>" + esc(grTgt(c).n) + "</b>.";
+      save();
+      renderGr();
+    } else if (act === "add") {
       grAdd($("grScan").value);
       $("grScan").value = "";
     } else if (act === "cam") camOpen(grAdd, true);
@@ -52852,21 +53104,21 @@ var ZXING_Z = [
       if (again) again.focus({ preventScroll: true });
     }
     else if (act === "cancel") {
-      if (!c.of && c.order.length && !confirm("Cancel the " + (c.to ? "transfer" : c.site + " count") + "? The " + c.order.length + " scanned items are thrown away."))
+      if (c.nh ? grNhTot(c.nh) && !confirm("Cancel the New Hire's sheet? Everything scanned on it is thrown away.") : !c.of && c.order.length && !confirm("Cancel the " + (c.to ? "transfer" : c.site + " count") + "? The " + c.order.length + " scanned items are thrown away."))
         return;
       st.grCount = null;
       grMsg = "";
       save();
       renderGr();
-    } else if (act === "done") c.to ? grXSave(c, true) : c.edit ? grDone(c, true) : grAsk(c);
+    } else if (act === "done") c.nh ? grNhSave(c) : c.to ? grXSave(c, true) : c.edit ? grDone(c, true) : grAsk(c);
     else if (act === "later") c.to ? grXSave(c, false) : grLater(c);
     else if (k && b.dataset.grq) {
-      c.counts[k] = Math.max(0, c.counts[k] + +b.dataset.grq);
+      t.counts[k] = Math.max(0, t.counts[k] + +b.dataset.grq);
       save();
       renderGr();
     } else if (k && "grrm" in b.dataset) {
-      delete c.counts[k];
-      c.order = c.order.filter(function (x) {
+      delete t.counts[k];
+      t.order = t.order.filter(function (x) {
         return x !== k;
       });
       save();
@@ -53024,8 +53276,14 @@ var ZXING_Z = [
         grXfers().find(function (y) {
           return y.k === k;
         }),
+      nhs = !sh && !x &&
+        grNhs().find(function (e) {
+          return e.k === k;
+        }),
       what = sh
         ? "the " + sh.gr.site + " count sheet from " + dvWhen(sh.ts)
+        : nhs
+        ? "the New Hire's sheet from " + dvWhen(nhs.ts) + " (its pieces go back into " + nhs.gn.site + ")"
         : x
         ? "the transfer from " + x.e.gt.from + " to " + x.e.gt.to + (x.e.gt.done ? " approved " : " saved ") + dvWhen(x.e.ts)
         : "";

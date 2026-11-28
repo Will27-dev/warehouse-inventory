@@ -4145,7 +4145,7 @@ dialog .grsites button { min-height: 52px; justify-content: flex-start; text-ali
 #grSheets > .sumsec { padding-left: 0; padding-right: 0; }
 .grxerr { margin: 0; color: var(--warn); font-weight: 700; }
 .grsz { margin-left: 8px; color: var(--mute); font-size: 14px; }
-#grSheets td.act button.danger { color: var(--warn); box-shadow: inset 0 0 0 2px var(--warn); }
+#grSheets td.act button.danger, .grnhsheet button.danger { color: var(--warn); box-shadow: inset 0 0 0 2px var(--warn); }
 /* Most popular sizes: pie + ranked list (the list is the legend). Hues validated on --panel in both themes. */
 :root { --pie1: #2a78d6; --pie2: #eb6834; --pie3: #1baf7a; --pie4: #eda100; --pie0: #9aa5b4; }
 html.dark { --pie1: #3987e5; --pie2: #d95926; --pie3: #199e70; --pie4: #c98500; --pie0: #6b7a90; }
@@ -5129,3 +5129,44 @@ html.dark .pfj1 { --jc: #B69CF5; } html.dark .pfj2 { --jc: #EE6C2C; } html.dark 
   #profDlg .pfjh svg { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
   #profDlg .pfacts button:hover .pfjh svg { transform: rotate(-10deg) scale(1.15); }
 }
+
+/* ---- Greens: the arrow beside Create greens count opens New Hire's ---- */
+.grsplit { position: relative; display: inline-flex; }
+#grBtns .grsplit #grNew { border-radius: 999px 0 0 999px; padding-right: 16px; }
+#grBtns .grsplit .grmore { margin-left: 2px; min-width: 44px; padding: 0 14px; border-radius: 0 999px 999px 0; }
+.grmore svg { transition: transform .15s ease; }
+.grmore[aria-expanded="true"] svg { transform: rotate(180deg); }
+.grmenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 180px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--head); box-shadow: 0 10px 30px rgba(15, 22, 36, .18); }
+.grmenu[hidden] { display: none; }
+.grmenu button { width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.grmenu button:hover, .grmenu button:focus-visible { background: var(--sel); }
+@media (max-width: 560px) { .grsplit { flex: 1; } #grBtns .grsplit #grNew { flex: 1; } }
+/* New Hire's dialog: one row per name with its group */
+#grNhDlg { width: min(560px, 96vw); }
+#grNhStep1 input { margin-top: 6px; }
+.grnhnames { display: flex; flex-direction: column; gap: 12px; max-height: 52vh; overflow: auto; margin: 4px 0 8px; }
+.grnhrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; }
+.grnhrow > label { margin: 0; }
+.grnhg { display: flex; gap: 6px; }
+.grnhg label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: 0 12px; border: 2px solid var(--line); border-radius: 999px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.grnhg label:has(input:checked) { border-color: var(--acc1); background: var(--sel); }
+.grnhg input { accent-color: var(--acc1); }
+@media (max-width: 560px) { .grnhrow { grid-template-columns: minmax(0, 1fr); } }
+/* New Hire's sheet: two columns, Group A and Group B; tap a name, then scan its sizes */
+.grnh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 4px 0 14px; }
+.grnhcol h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--disp); font-size: 17px; }
+.grnhcol h4 span { padding: 1px 9px; border-radius: 999px; background: var(--panel); color: var(--mute); font-size: 13px; }
+.grnhp { display: block; width: 100%; margin: 0 0 8px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--head); color: var(--ink); font: inherit; text-align: left; }
+button.grnhp { min-height: 44px; cursor: pointer; }
+button.grnhp:hover { border-color: var(--acc1); }
+button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(--sel); box-shadow: 0 0 0 2px var(--acc1); }
+.grnhp > b { display: block; font-size: 15px; }
+.grnhp ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.grnhp small { color: var(--mute); }
+.grnhfor { margin: 6px 0 8px; font-family: var(--disp); font-size: 17px; }
+.grnhsheet { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--head); }
+.grnhsheet summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 10px 14px; cursor: pointer; }
+.grnhsheet summary span { color: var(--mute); font-size: 14px; }
+.grnhsheet .grnh, .grnhsheet .grubtns { padding: 0 14px 12px; margin: 0; }
+.grnhsheet button.danger { background: transparent; }
+.grnh[hidden], .grnhnames[hidden], #grNhStep1[hidden] { display: none; }
