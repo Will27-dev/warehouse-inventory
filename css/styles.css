@@ -3797,8 +3797,8 @@ h1, h2, h3, h4, .brand b, .topnav button, dialog h2, .stat b, .pkname { font-fam
 #q:focus, .search input:focus, #dvScan:focus, #grScan:focus { background: var(--panel); box-shadow: inset 0 0 0 2px var(--acc1); }
 #q::placeholder, .search input::placeholder, #dvScan::placeholder, #grScan::placeholder { color: var(--mute); }
 .search svg, .search kbd { color: var(--mute); border-color: var(--line); }
-.bar button, .dvscan button, .mgcact button, #grSheets td.act button, #grBtns .grx { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.bar button:hover, .dvscan button:hover, .mgcact button:hover, #grSheets td.act button:hover, #grBtns .grx:hover { background: var(--panel); }
+.bar button, .dvscan button, .mgcact button, #grSheets td.act button, .grnhsheet .grubtns button, #grBtns .grx { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.bar button:hover, .dvscan button:hover, .mgcact button:hover, #grSheets td.act button:hover, .grnhsheet .grubtns button:hover, #grBtns .grx:hover { background: var(--panel); }
 .primary, .bar .primary, .bar button.primary, .dvscan button.primary, .mgcact button.primary { background: var(--acc1); color: var(--on-acc); border-color: var(--acc1); box-shadow: none; }
 .primary:hover, .bar .primary:hover, .bar button.primary:hover, .dvscan button.primary:hover, .mgcact button.primary:hover { background: var(--acc1-hover); border-color: var(--acc1-hover); color: var(--on-acc); }
 
@@ -5168,5 +5168,4 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 .grnhsheet summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 10px 14px; cursor: pointer; }
 .grnhsheet summary span { color: var(--mute); font-size: 14px; }
 .grnhsheet .grnh, .grnhsheet .grubtns { padding: 0 14px 12px; margin: 0; }
-.grnhsheet button.danger { background: transparent; }
 .grnh[hidden], .grnhnames[hidden], #grNhStep1[hidden] { display: none; }

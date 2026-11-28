@@ -7848,12 +7848,100 @@
           '<details class="grnhsheet"><summary><b>' + dvWhen(e.ts) + "</b><span>" + e.gn.people.length + (e.gn.people.length === 1 ? " new hire, " : " new hires, ") +
           tot + (tot === 1 ? " piece" : " pieces") + " by " + esc(whoName(e.by)) + "</span></summary>" +
           '<div class="grnh">' + grNhCols(e.gn.people) + "</div>" +
-          (can("grdel") ? '<div class="grubtns"><button type="button" class="danger" data-grdel="' + esc(e.k) + '">Delete sheet</button></div>' : "") +
-          "</details>"
+          '<div class="grubtns"><button type="button" data-grnhpdf="' + esc(e.k) + '">View PDF</button>' +
+          (can("grdel") ? '<button type="button" class="danger" data-grdel="' + esc(e.k) + '">Delete sheet</button>' : "") +
+          "</div></details>"
         );
       })
       .join("");
   }
+  // A New Hire's sheet as a 2-page PDF to view and print: page 1 is Group A, page 2 is Group B, each with just the date, names and sizes.
+  async function grNhPdf(e) {
+    var W = 1224, // US Letter at 2 px per point
+      H = 1584,
+      M = 96,
+      F = "px Helvetica, Arial, sans-serif",
+      day = new Date(e.ts).toLocaleDateString([], { month: "long", day: "numeric", year: "numeric" }),
+      imgs = [];
+    function fit(x, t, w) {
+      if (x.measureText(t).width <= w) return t;
+      while (t && x.measureText(t + "…").width > w) t = t.slice(0, -1);
+      return t + "…";
+    }
+    for (var gi = 0; gi < 2; gi++) {
+      var g = gi ? "B" : "A",
+        ppl = e.gn.people.filter(function (p) {
+          return p.g === g;
+        }),
+        rows = ppl.map(function (p) {
+          return {
+            n: p.n,
+            l: p.order.map(function (k) {
+              var z = grSize(k);
+              return (z[0] === "Other" ? k : z[0] + " " + z[1]) + (p.counts[k] > 1 ? "  ×" + p.counts[k] : "");
+            }),
+          };
+        }),
+        cv = document.createElement("canvas"),
+        x = cv.getContext("2d"),
+        top = M + 130,
+        fs = 30,
+        lh,
+        need;
+      cv.width = W;
+      cv.height = H;
+      x.fillStyle = "#fff";
+      x.fillRect(0, 0, W, H);
+      x.textBaseline = "top";
+      x.fillStyle = "#111";
+      x.font = "bold 48" + F;
+      x.fillText("Group " + g, M, M);
+      x.font = "28" + F;
+      x.fillStyle = "#333";
+      x.fillText(day, M, M + 70);
+      // shortcut: shrinks the type to fit one page (20 names a group fit at the smallest size), never adds a 3rd page.
+      do {
+        lh = Math.round(fs * 1.3);
+        need = rows.reduce(function (s, r) {
+          return s + Math.max(1, r.l.length) * lh + 24;
+        }, 0);
+      } while (need > H - M - top - 20 && (fs -= 2) > 16);
+      x.fillStyle = "#111";
+      x.fillRect(M, top, W - 2 * M, 3);
+      var y = top + 14;
+      if (!rows.length) {
+        x.font = "28" + F;
+        x.fillStyle = "#555";
+        x.fillText("No one in this group.", M, y + 12);
+      }
+      rows.forEach(function (r) {
+        x.fillStyle = "#111";
+        x.font = "bold " + fs + F;
+        x.fillText(fit(x, r.n, 450), M, y + 12);
+        x.font = fs + F;
+        (r.l.length ? r.l : ["Nothing given"]).forEach(function (t, i) {
+          x.fillText(fit(x, t, W - 2 * M - 470), M + 470, y + 12 + i * lh);
+        });
+        y += Math.max(1, r.l.length) * lh + 24;
+        x.fillStyle = "#bbb";
+        x.fillRect(M, y - 2, W - 2 * M, 2);
+      });
+      var blob = await new Promise(function (ok) {
+        cv.toBlob(ok, "image/jpeg", 0.92);
+      });
+      imgs.push({ w: W, h: H, pw: 612, ph: 792, jpg: new Uint8Array(await blob.arrayBuffer()) });
+    }
+    return imgPdfBytes(imgs);
+  }
+  document.addEventListener("click", async function (ev) {
+    var b = ev.target.closest("button[data-grnhpdf]");
+    if (!b) return;
+    var e = grNhs().find(function (x) {
+      return x.k === b.dataset.grnhpdf;
+    });
+    if (!e) return toast("That sheet was deleted.");
+    tpShow(await grNhPdf(e), ("New Hire's greens - " + dvWhen(e.ts)).replace(/[\/\\:]/g, "-").replace(/[^\w\- .']/g, ""), false);
+  });
   function grNhSave(c) {
     var tot = grNhTot(c.nh);
     if (!tot) return toast("Scan at least one size first.");
