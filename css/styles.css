@@ -5103,3 +5103,20 @@ html.dark .grsprout { --g: #5FD68C; }
 .railtips li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 2px; background: var(--acc1); }
 .railtips li:first-child::before { top: 12px; }
 .railrack { flex: 0 1 33vh; min-height: 0; width: 100%; margin-top: auto; }
+
+/* ---- Profile: "Your work" tiles, one per job, for Today / Yesterday / All time. Select one to list only your records. ---- */
+.pfday { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.pfday h3 { margin: 0; font-family: var(--disp); font-size: 20px; }
+.pfdays { display: flex; gap: 8px; flex-wrap: wrap; }
+.pfdays button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--acc1); background: none; color: var(--acc1); font-weight: 700; }
+.pfdays button[aria-pressed="true"] { background: var(--acc1); color: var(--on-acc, #fff); }
+.pfj1 { --jc: #7C3AED; } .pfj2 { --jc: #C2410C; } .pfj3 { --jc: #1D4ED8; } .pfj4 { --jc: #0F766E; } .pfj5 { --jc: #15803D; } .pfj6 { --jc: #4A5A72; } .pfj7 { --jc: #B45309; }
+html.dark .pfj1 { --jc: #B69CF5; } html.dark .pfj2 { --jc: #EE6C2C; } html.dark .pfj3 { --jc: #7AA2F7; } html.dark .pfj4 { --jc: #4FD1C5; } html.dark .pfj5 { --jc: #5FD68C; } html.dark .pfj6 { --jc: #BFC5CF; } html.dark .pfj7 { --jc: #F2B35A; }
+#profDlg .pfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 0 0 14px; }
+#profDlg .pfacts button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; min-height: 116px; padding: 12px 14px; border: 1px solid var(--line); border-top: 5px solid var(--jc); border-radius: 16px; background: var(--head); color: var(--ink); text-align: left; font-weight: 400; box-shadow: none; }
+#profDlg .pfacts button:hover { box-shadow: 0 0 0 2px var(--jc); }
+#profDlg .pfacts button[aria-selected="true"] { background: var(--head); color: var(--ink); box-shadow: 0 0 0 3px var(--jc); }
+#profDlg .pfjh { display: flex; align-items: center; gap: 6px; color: var(--jc); font-weight: 700; font-size: 14px; line-height: 1.2; }
+#profDlg .pfjh svg { width: 18px; height: 18px; flex: none; }
+#profDlg .pfacts b { font-family: var(--disp); font-size: 34px; line-height: 1; margin-top: 6px; }
+#profDlg .pfacts small { color: var(--mute); font-size: 12px; }

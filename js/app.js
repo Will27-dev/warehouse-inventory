@@ -4309,6 +4309,7 @@
     $("pfCount").textContent = f.elements.bio.value.length + " / 500";
     pfShowPic();
     pfWorkSel = null;
+    pfDay = "t";
     renderPfWork();
     pfNotes(false);
     $("profileBtn").classList.add("on");
@@ -4805,27 +4806,44 @@
       });
     if (i === 7)
       return inspAll().filter(function (r) {
-        return r.by === me || can("inspall");
+        return r.by === me;
       });
     return null; // Put Away isn't built yet, so nobody has records there.
+  }
+  // Profile tiles: only this person's records, for Today, Yesterday or All time.
+  var pfDay = "t";
+  function pfIc(i) {
+    return i === 5 ? HM_ICON[6] : i === 7 ? HM_SIDE[3] : i === 6
+      ? '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4"/>'
+      : HM_ICON[i];
+  }
+  function pfDayList(i) {
+    var l = pfMine(i);
+    if (!l || pfDay === "a") return l;
+    var d = new Date();
+    if (pfDay === "y") d.setDate(d.getDate() - 1);
+    d = dayOf(d.getTime());
+    return l.filter(function (r) {
+      return dayOf(r.ts) === d;
+    });
   }
   function pfName(i) {
     return i === 5 ? "Green Count" : i === 6 ? "Master sheets" : i === 7 ? "Inspections" : oname(i);
   }
   function renderPfWork() {
+    [].forEach.call($("pfDays").children, function (b) {
+      b.setAttribute("aria-pressed", b.dataset.pfday === pfDay);
+    });
+    var when = pfDay === "t" ? "today" : pfDay === "y" ? "yesterday" : "yet";
     $("pfActs").innerHTML = [1, 2, 3, 4, 5, 6, 7]
       .map(function (i) {
-        var l = pfMine(i);
+        var l = pfDayList(i),
+          last = l && l.length && Math.max.apply(null, l.map(function (r) { return r.ts; }));
         return (
-          '<button type="button" role="tab" data-pfw="' +
-          i +
-          '" aria-selected="' +
-          (pfWorkSel === i) +
-          '">' +
-          esc(pfName(i)) +
-          '<span class="c">' +
-          (l ? l.length : "–") +
-          "</span></button>"
+          '<button type="button" role="tab" class="pfj' + i + '" data-pfw="' + i + '" aria-selected="' + (pfWorkSel === i) + '">' +
+          '<span class="pfjh">' + HM_SVG(pfIc(i)) + esc(pfName(i)) + "</span>" +
+          "<b>" + (l ? l.length : "–") + "</b>" +
+          "<small>" + (!l ? "Not set up yet" : !last ? "None " + when : "Last " + (pfDay === "a" ? dvWhen(last) : "at " + dvTime(last))) + "</small></button>"
         );
       })
       .join("");
@@ -4833,13 +4851,13 @@
     box.hidden = !pfWorkSel;
     if (!pfWorkSel) return;
     var name = esc(pfName(pfWorkSel)),
-      l = (pfMine(pfWorkSel) || []).slice().reverse();
+      l = (pfDayList(pfWorkSel) || []).slice().reverse();
     if (pfWorkSel === 3) {
       box.innerHTML = '<div class="empty">' + name + " isn't set up yet, so there's nothing to show.</div>";
     } else if (pfWorkSel === 5) {
       box.innerHTML = grSheetsHtml(l, true);
     } else if (!l.length) {
-      box.innerHTML = '<div class="empty">You have no ' + name + " records yet.</div>";
+      box.innerHTML = '<div class="empty">You have no ' + name + " records " + when + ".</div>";
     } else if (pfWorkSel === 7) {
       box.innerHTML =
         '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>Sheet</th><th>Date</th><th>Finished</th><th></th></tr></thead><tbody>' +
@@ -4924,6 +4942,12 @@
     if (!b) return;
     var i = +b.dataset.pfw;
     pfWorkSel = pfWorkSel === i ? null : i;
+    renderPfWork();
+  });
+  $("pfDays").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-pfday]");
+    if (!b) return;
+    pfDay = b.dataset.pfday;
     renderPfWork();
   });
   // "Open" on a trip jumps to it in the Delivery tab.

@@ -14,7 +14,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261129x" />
+    <link rel="stylesheet" href="css/styles.css?v=20261129y" />
     <script src="js/theme.js"></script>
   </head>
   <body>
@@ -878,9 +878,17 @@
                   placeholder="What people call you"
               /></label>
             </div>
-            <div class="pfacts" id="pfActs" role="tablist" aria-label="Your work"></div>
           </div>
         </div>
+        <div class="pfday">
+          <h3>Your work</h3>
+          <div class="pfdays" id="pfDays" role="group" aria-label="Which day"
+            ><button type="button" data-pfday="t" aria-pressed="true">Today</button
+            ><button type="button" data-pfday="y" aria-pressed="false">Yesterday</button
+            ><button type="button" data-pfday="a" aria-pressed="false">All time</button></div
+          >
+        </div>
+        <div class="pfacts" id="pfActs" role="tablist" aria-label="Your work"></div>
         <div class="pfwork" id="pfWork" role="tabpanel" hidden></div>
         <label class="pfbio"
           >Bio<textarea
@@ -1181,6 +1189,6 @@
     <!-- items-data.js has its own version tag: change it only when the item data changes,
          so app updates don't re-download 5.2 MB. The PDF and barcode readers load on first use. -->
     <script src="js/data/items-data.js?v=data-20261123"></script>
-    <script src="js/app.js?v=20261129x"></script>
+    <script src="js/app.js?v=20261129y"></script>
   </body>
 </html>
