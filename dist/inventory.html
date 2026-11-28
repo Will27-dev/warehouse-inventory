@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
+         data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-JB9STMnr4MjEzdAgnz+vWdnKlkuspc1gT9qyLQZBKh0=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-F3AW6dSJToosFKSbj2LmLV72A7OBUmB/2M5W2ifupT0=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -5119,17 +5122,18 @@ html.dark .grsprout { --g: #5FD68C; }
 .railrack { flex: 0 1 33vh; min-height: 0; width: 100%; margin-top: auto; }
 </style>
     <script>
-      /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
-      (function () {
-        try {
-          var s = JSON.parse(localStorage.getItem("wh-session") || "null"),
-            d = s && JSON.parse(localStorage.getItem("wh-lookup-v2") || "null"),
-            p = d && d.profiles && d.profiles[s.email];
-          // Signed out: this device's own setting, from the switch on the first screen.
-          if (s ? p && p.dark : localStorage.getItem("wh-dark") === "1") document.documentElement.classList.add("dark");
-        } catch (e) {}
-      })();
-    </script>
+/* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem("wh-session") || "null"),
+      d = s && JSON.parse(localStorage.getItem("wh-lookup-v2") || "null"),
+      p = d && d.profiles && d.profiles[s.email];
+    // Signed out: this device's own setting, from the switch on the first screen.
+    if (s ? p && p.dark : localStorage.getItem("wh-dark") === "1") document.documentElement.classList.add("dark");
+  } catch (e) {}
+})();
+
+</script>
   </head>
   <body>
     <!-- Landing: first screen for anyone not signed in on this device -->
@@ -45398,6 +45402,15 @@ var ZXING_Z = [
     ["Select Create new manifest to start a trip, then scan each box onto it.", "Select Done Loading once every box is on the truck.", "Select Submit manifest to send a fully delivered trip to Manage."],
     ["Choose a date, then select Create daily summary.", "It lists each person's pick lists, put aways, deliveries and Greens moves for that day.", "Pick an earlier date to look back at a past shift."],
     ["Select a location to see it by size and count it.", "Select Save for later to finish a count another time, then Continue to pick it up.", "Transfers saved for later wait under Transferable until someone approves them."],
+    // 7 onward: Manage, one set per section (7 + mgOpt).
+    ["Select Users to add people or change their access.", "Select Permissions to choose what each person is allowed to do.", "Tick Show hidden users to see people you've hidden from your lists."],
+    ["Choose a day to see every delivery created that day.", "Select a name to open their manifest.", "Trips sent with Submit manifest on the Delivery page show up here."],
+    ["Select Upload PDF, or drag PDF files onto the page.", "PDFs up to 30 MB are saved to the cloud, so every device can use them.", "Uploaded forms can be used as inspection sheet templates."],
+    ["Choose a day to see submitted pick lists and stock changes.", "See who added, removed or moved stock on that day.", "Select a name to see their last 7 days."],
+    ["Finished inspection sheets are listed newest first.", "Templates in the cloud are the blank forms people fill in.", "Select View or Download PDF on a finished sheet."],
+    ["See the top 10 departments that order on pick lists.", "See the top 10 items they order.", "Compare this month with last month."],
+    ["Select a location to see it by size and count it.", "Select Create greens count to count a location.", "Select Transfer to move greens between locations."],
+    ["Problems show here when someone uses App problems? in the left menu.", "Add a note if you like, then tick Resolved.", "The person who reported it sees the note under the bell on their profile."],
   ];
   function renderRail(k) {
     $("rail").hidden = !(k >= 0 && RAIL_TIPS[k]);
@@ -45487,7 +45500,7 @@ var ZXING_Z = [
     if (!$("solPanel").hidden) renderSol();
     if (tp === 5) renderSummary();
     if (onEwos) renderEwosPage();
-    renderRail(onSide || onMg ? -1 : onInv ? 0 : tp);
+    renderRail(onSide ? -1 : onMg ? 7 + mgOpt : onInv ? 0 : tp);
     if (!onInv) return;
     var list = m.list,
       vis = list.slice(0, shown);
@@ -51289,6 +51302,7 @@ var ZXING_Z = [
     mgOpt = +b.dataset.opt;
     $("mgBody").dataset.dir = "fwd";
     renderManage();
+    renderRail(7 + mgOpt);
   });
 
   var mgShowHid = false,

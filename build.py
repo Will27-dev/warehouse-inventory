@@ -17,6 +17,12 @@ html = re.sub(r'<script\s+src="([^"]+)"\s*></script>',
 # Images under img/ (the logo and tab icon) go in as data URIs.
 import base64
 html = re.sub(r'(src|href)="(img/[^"]+\.svg)"', lambda m: '%s="data:image/svg+xml;base64,%s"' % (m.group(1), base64.b64encode(read(m.group(2)).encode()).decode()), html)
+# Every script is inline here, so the security policy allows exactly these scripts by their hash.
+import hashlib
+hashes = " ".join("'sha256-%s'" % base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
+                  for s in re.findall(r"<script>(.*?)</script>", html, re.S))
+assert html.count("script-src 'self' blob:") == 1, "CSP meta missing from index.html"
+html = html.replace("script-src 'self' blob:", "script-src 'self' blob: " + hashes, 1)
 os.makedirs(os.path.join(root, "dist"), exist_ok=True)
 open(os.path.join(root, "dist", "inventory.html"), "w", encoding="utf8").write(html)
 print("wrote dist/inventory.html", len(html), "bytes")

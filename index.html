@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
+         data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse inventory</title>
     <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,19 +14,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261129v" />
-    <script>
-      /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
-      (function () {
-        try {
-          var s = JSON.parse(localStorage.getItem("wh-session") || "null"),
-            d = s && JSON.parse(localStorage.getItem("wh-lookup-v2") || "null"),
-            p = d && d.profiles && d.profiles[s.email];
-          // Signed out: this device's own setting, from the switch on the first screen.
-          if (s ? p && p.dark : localStorage.getItem("wh-dark") === "1") document.documentElement.classList.add("dark");
-        } catch (e) {}
-      })();
-    </script>
+    <link rel="stylesheet" href="css/styles.css?v=20261129x" />
+    <script src="js/theme.js"></script>
   </head>
   <body>
     <!-- Landing: first screen for anyone not signed in on this device -->
@@ -1189,6 +1181,6 @@
     <!-- items-data.js has its own version tag: change it only when the item data changes,
          so app updates don't re-download 5.2 MB. The PDF and barcode readers load on first use. -->
     <script src="js/data/items-data.js?v=data-20261123"></script>
-    <script src="js/app.js?v=20261129v"></script>
+    <script src="js/app.js?v=20261129x"></script>
   </body>
 </html>
