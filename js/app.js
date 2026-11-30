@@ -11085,7 +11085,7 @@
     if (st.audit.length > 2000) {
       var cut = st.audit.length - 2000;
       st.audit = st.audit.filter(function (e, i) {
-        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
+        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
       });
     }
   }
@@ -11626,7 +11626,8 @@
   }
   async function cloudPullData(snap) {
     var changed = false,
-      at = snap._at || "1970-01-01T00:00:00Z",
+      // _gn: read everything once more, to bring back New Hire's sheets an older version dropped from a long log.
+      at = (snap._gn && snap._at) || "1970-01-01T00:00:00Z",
       maxAt = at,
       loc = {};
     COLLS.forEach(function (c) {
@@ -11654,6 +11655,7 @@
       if (rows.length < 1000) break;
     }
     snap._at = maxAt;
+    snap._gn = 1;
     snapPut(snap);
     return changed;
   }
