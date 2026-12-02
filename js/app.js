@@ -245,6 +245,48 @@
   function rebuildTabs() {
     TABS = BASE_TABS.concat(st.custom);
   }
+  /* Tab setup (added sub-tabs, master and sub-tab names) is shared through the activity log:
+     a change by someone with the "tabs" permission saves a copy as .tabs, and every device
+     shows the newest copy. shortcut: last change wins; two people editing tabs within one sync
+     (about 30 s) keep only the later edit. */
+  function tabsShare(text) {
+    if (!can("tabs")) return;
+    var nm = {};
+    Object.keys(st.names).forEach(function (k) {
+      if (/^[tg]\d/.test(k)) nm[k] = st.names[k];
+    });
+    var t = JSON.stringify({ custom: st.custom, names: nm }),
+      last = null;
+    st.audit.forEach(function (e) {
+      if (e.tabs && (!last || e.ts > last.ts)) last = e;
+    });
+    if (last && JSON.stringify(last.tabs) === t) return; // nothing changed (Save with the same names)
+    audit("Tabs", text);
+    var e = st.audit[st.audit.length - 1];
+    e.tabs = JSON.parse(t);
+    st.tabsAt = e.ts;
+  }
+  // Show the newest shared tab setup if it is newer than what this device has. True when it changed.
+  function tabsIn() {
+    var last = null;
+    st.audit.forEach(function (e) {
+      if (e.tabs && (!last || e.ts > last.ts)) last = e;
+    });
+    if (!last || last.ts <= (st.tabsAt || 0)) return false;
+    var t = JSON.parse(JSON.stringify(last.tabs));
+    st.tabsAt = last.ts;
+    st.custom = t.custom || [];
+    Object.keys(st.names).forEach(function (k) {
+      if (/^[tg]\d/.test(k)) delete st.names[k];
+    });
+    Object.assign(st.names, t.names);
+    st.custom.forEach(function (c) {
+      if (c.id >= st.nextId) st.nextId = c.id + 1; // a sub-tab added here next can't reuse a shared id
+    });
+    rebuildTabs();
+    if (st.sel.charAt(0) === "t" && tabIdx(+st.sel.slice(1)) < 0) st.sel = "t0";
+    return true;
+  }
   /* =====================================================================
      Saved data: load and save (browser storage)
      ===================================================================== */
@@ -906,11 +948,11 @@
       c: PALETTE[st.custom.length % PALETTE.length],
       g: subG,
     });
-    audit("Tabs", "Added sub-tab “" + name + "” (" + p + ") to " + gname(subG));
     st.open["g" + subG] = true;
     st.sel = "t" + id;
     shown = PAGE;
     rebuildTabs();
+    tabsShare("Added sub-tab “" + name + "” (" + p + ") to " + gname(subG));
     rebuild();
     save();
     render();
@@ -1023,6 +1065,7 @@
       rebuild();
       if (st.sel.charAt(0) === "t" && tabIdx(+st.sel.slice(1)) < 0) st.sel = "t0";
     }
+    tabsShare("Changed tab names");
     save();
     render();
   });
@@ -1036,6 +1079,7 @@
       .forEach(function (inp) {
         delete st.names[inp.dataset.key];
       });
+    tabsShare("Reset tab names");
     save();
     $("namesDlg").close();
     render();
@@ -11085,7 +11129,7 @@
     if (st.audit.length > 2000) {
       var cut = st.audit.length - 2000;
       st.audit = st.audit.filter(function (e, i) {
-        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
+        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
       });
     }
   }
@@ -11782,6 +11826,18 @@
         await cloudPullProfiles();
         if (grDraftIn()) changed = true;
         if (await cloudPullData(snap)) changed = true;
+        if (tabsIn()) changed = true;
+        else if (
+          !st.audit.some(function (e) {
+            return e.tabs;
+          }) &&
+          (st.custom.length || Object.keys(st.names).some(function (k) {
+            return /^[tg]\d/.test(k);
+          }))
+        ) {
+          tabsShare("Shared this device's tabs"); // first time: the cloud has no tab setup yet
+          save();
+        }
         if (await cloudPullTrips()) changed = true;
         cloudLastPull = Date.now();
       }

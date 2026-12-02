@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-DD5F3qvDgxV8pvfFWFejz/rdChRjCThqiNPACM0zvjc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-UNgxjl8wcGddYxl50r0FXSw4gkfAbZLhE2k3YHCqMQ4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15791,6 +15791,48 @@ var ZXING_Z = [
   function rebuildTabs() {
     TABS = BASE_TABS.concat(st.custom);
   }
+  /* Tab setup (added sub-tabs, master and sub-tab names) is shared through the activity log:
+     a change by someone with the "tabs" permission saves a copy as .tabs, and every device
+     shows the newest copy. shortcut: last change wins; two people editing tabs within one sync
+     (about 30 s) keep only the later edit. */
+  function tabsShare(text) {
+    if (!can("tabs")) return;
+    var nm = {};
+    Object.keys(st.names).forEach(function (k) {
+      if (/^[tg]\d/.test(k)) nm[k] = st.names[k];
+    });
+    var t = JSON.stringify({ custom: st.custom, names: nm }),
+      last = null;
+    st.audit.forEach(function (e) {
+      if (e.tabs && (!last || e.ts > last.ts)) last = e;
+    });
+    if (last && JSON.stringify(last.tabs) === t) return; // nothing changed (Save with the same names)
+    audit("Tabs", text);
+    var e = st.audit[st.audit.length - 1];
+    e.tabs = JSON.parse(t);
+    st.tabsAt = e.ts;
+  }
+  // Show the newest shared tab setup if it is newer than what this device has. True when it changed.
+  function tabsIn() {
+    var last = null;
+    st.audit.forEach(function (e) {
+      if (e.tabs && (!last || e.ts > last.ts)) last = e;
+    });
+    if (!last || last.ts <= (st.tabsAt || 0)) return false;
+    var t = JSON.parse(JSON.stringify(last.tabs));
+    st.tabsAt = last.ts;
+    st.custom = t.custom || [];
+    Object.keys(st.names).forEach(function (k) {
+      if (/^[tg]\d/.test(k)) delete st.names[k];
+    });
+    Object.assign(st.names, t.names);
+    st.custom.forEach(function (c) {
+      if (c.id >= st.nextId) st.nextId = c.id + 1; // a sub-tab added here next can't reuse a shared id
+    });
+    rebuildTabs();
+    if (st.sel.charAt(0) === "t" && tabIdx(+st.sel.slice(1)) < 0) st.sel = "t0";
+    return true;
+  }
   /* =====================================================================
      Saved data: load and save (browser storage)
      ===================================================================== */
@@ -16452,11 +16494,11 @@ var ZXING_Z = [
       c: PALETTE[st.custom.length % PALETTE.length],
       g: subG,
     });
-    audit("Tabs", "Added sub-tab “" + name + "” (" + p + ") to " + gname(subG));
     st.open["g" + subG] = true;
     st.sel = "t" + id;
     shown = PAGE;
     rebuildTabs();
+    tabsShare("Added sub-tab “" + name + "” (" + p + ") to " + gname(subG));
     rebuild();
     save();
     render();
@@ -16569,6 +16611,7 @@ var ZXING_Z = [
       rebuild();
       if (st.sel.charAt(0) === "t" && tabIdx(+st.sel.slice(1)) < 0) st.sel = "t0";
     }
+    tabsShare("Changed tab names");
     save();
     render();
   });
@@ -16582,6 +16625,7 @@ var ZXING_Z = [
       .forEach(function (inp) {
         delete st.names[inp.dataset.key];
       });
+    tabsShare("Reset tab names");
     save();
     $("namesDlg").close();
     render();
@@ -26631,7 +26675,7 @@ var ZXING_Z = [
     if (st.audit.length > 2000) {
       var cut = st.audit.length - 2000;
       st.audit = st.audit.filter(function (e, i) {
-        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
+        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
       });
     }
   }
@@ -27328,6 +27372,18 @@ var ZXING_Z = [
         await cloudPullProfiles();
         if (grDraftIn()) changed = true;
         if (await cloudPullData(snap)) changed = true;
+        if (tabsIn()) changed = true;
+        else if (
+          !st.audit.some(function (e) {
+            return e.tabs;
+          }) &&
+          (st.custom.length || Object.keys(st.names).some(function (k) {
+            return /^[tg]\d/.test(k);
+          }))
+        ) {
+          tabsShare("Shared this device's tabs"); // first time: the cloud has no tab setup yet
+          save();
+        }
         if (await cloudPullTrips()) changed = true;
         cloudLastPull = Date.now();
       }
