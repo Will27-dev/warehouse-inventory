@@ -2988,7 +2988,7 @@
   }
   function ewoTableHtml(list, ro) {
     return (
-      '<div class="tw"><table class="sumtbl"><thead><tr><th>Created</th><th>Item #</th><th>Description</th><th>From</th><th>Delivery Location</th><th>How Much</th><th>Requester</th><th></th>' +
+      '<div class="tw"><table class="sumtbl ewolog"><thead><tr><th>Created</th><th>Item #</th><th>Description</th><th>From</th><th>Delivery Location</th><th>How Much</th><th>Requester</th><th></th>' +
       "</tr></thead><tbody>" +
       list
         .map(function (e) {
@@ -3029,14 +3029,22 @@
       "</tbody></table></div>"
     );
   }
+  // The newest 5 EWOs; the arrow button under the list shows 5 more each time.
+  var ewoLogN = 5;
   function renderEwoLog() {
-    var box = $("ewoLog");
-    if (!st.ewos.length) {
+    var box = $("ewoLog"),
+      all = st.ewos.length;
+    if (!all) {
       box.innerHTML = "";
       return;
     }
     box.innerHTML =
-      '<div class="sumsec">EWOs created</div>' + ewoTableHtml(st.ewos.slice().reverse());
+      '<div class="sumsec">EWOs created</div>' +
+      ewoTableHtml(st.ewos.slice(-ewoLogN).reverse()) +
+      (all > ewoLogN
+        ? '<div class="more ewomore"><span>Showing ' + ewoLogN + " of " + all + '</span><button type="button" id="ewoMore">Show ' + Math.min(5, all - ewoLogN) +
+          ' more<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>'
+        : "");
   }
   function renderEwosPage() {
     document.documentElement.style.setProperty("--tab", "#d92d20");
@@ -3046,6 +3054,11 @@
       : '<div class="empty">No EWOs yet. Create one from the EWO section by selecting an item and choosing Create EWO.</div>';
   }
   $("ewoLog").addEventListener("click", function (e) {
+    if (e.target.closest("#ewoMore")) {
+      ewoLogN += 5;
+      renderEwoLog();
+      return;
+    }
     var b = e.target.closest("button[data-edit]");
     if (b) openEwoEdit(b.dataset.edit);
   });
@@ -3113,6 +3126,7 @@
     EWO_MORE.forEach(function (k) {
       f[k].value = "";
     });
+    f.att.value = ewoAtt(curEmail()); // the person making the EWO, changeable
     ewoCur = { n: it.n, u: it.u, ts: Date.now() };
     $("ewoAvail").textContent = fmtQ(av) + " " + it.u + " available at this location.";
     $("ewoDlg").showModal();
@@ -3165,7 +3179,7 @@
   }
   /* GCW.EWO (Manage → Templates): the EWO written on the paper form, shown beside the form while it's
      made or edited, and from View sheet in the EWO lists. Extra form fields the sheet has: */
-  var EWO_MORE = ["wo", "turn", "asset", "job", "why"],
+  var EWO_MORE = ["wo", "turn", "asset", "job", "why", "att", "mm"],
     // Writing lines on the upright scan, in pt: [left x, right x, line y].
     // shortcut: fits this one scan of the form; re-measure if the template is rescanned.
     EWO_MAP = {
@@ -3184,6 +3198,8 @@
       loc: [418, 607, 234],
       asset: [26, 171, 374],
       job: [187, 710, 376],
+      att: [114, 280, 556], // Warehouse Use Only box: Whse Attendant #
+      mm: [362, 500, 557], // MM Manager
     },
     EWO_WHY = [null, [175, 405], [311, 405], [549, 405], [170, 427], [462, 428]], // reason code box centers
     ewoTplP = null,
@@ -3206,10 +3222,16 @@
   // An EWO record (or the form's values shaped like one) as the text for each line of the sheet.
   function ewoVals(e) {
     var v = { sub: [e.master, e.sub].filter(function (x) { return x && x !== "–"; }).join(" / "), dt: new Date(e.ts).toLocaleDateString("en-US"), req: e.req, mgr: e.mgr, q: e.q > 0 ? fmtQ(+e.q) : "" };
-    ["to", "ext", "badge", "n", "u", "loc", "wo", "turn", "asset", "job", "why"].forEach(function (k) {
+    ["to", "ext", "badge", "n", "u", "loc", "wo", "turn", "asset", "job", "why", "mm"].forEach(function (k) {
       v[k] = e[k];
     });
+    v.att = e.att != null ? e.att : ewoAtt(e.by); // EWOs from before the field: whoever made them
     return v;
+  }
+  // A person's name for Whse Attendant; blank rather than an email address.
+  function ewoAtt(em) {
+    var n = em ? whoName(em) : "";
+    return n.indexOf("@") < 0 ? n : "";
   }
   function ewoFormRec() {
     var f = $("ewoForm").elements,

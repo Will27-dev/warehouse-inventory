@@ -14,7 +14,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261202b" />
+    <link rel="stylesheet" href="css/styles.css?v=20261202i" />
     <script src="js/theme.js"></script>
   </head>
   <body>
@@ -787,6 +787,10 @@
             <option value="5">5. Not a breakdown, WO or MO in system, but not approved</option>
           </select></label
         >
+        <div class="two">
+          <label>Warehouse attendant<input name="att" maxlength="80" autocomplete="off" /></label>
+          <label>MM manager<input name="mm" maxlength="80" autocomplete="off" /></label>
+        </div>
         </div>
         <figure class="ewosheet">
           <div class="ewoshead"><span>GCW.EWO</span><button type="button" id="ewoSheetBtn">View sheet</button></div>
@@ -1213,6 +1217,6 @@
          the page (async); app.js fills in the items when it arrives. The PDF and barcode readers
          load on first use. -->
     <script id="itemsData" src="js/data/items-data.js?v=data-20261128" async fetchpriority="low"></script>
-    <script src="js/app.js?v=20261202b" defer></script>
+    <script src="js/app.js?v=20261202i" defer></script>
   </body>
 </html>

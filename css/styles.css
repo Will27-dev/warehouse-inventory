@@ -4587,7 +4587,20 @@ html.dark .ldlegal a:hover, html.dark .lglegal a:hover, html.dark .ldnote a:hove
 .ewosheet { margin: 0; }
 .ewoshead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-weight: 700; }
 .ewosheet img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.ewosheet img[hidden] { display: none; }
 .sumtbl .act button + button { margin-left: 8px; }
+/* EWOs created: fits a computer screen without scrolling sideways (long text wraps, buttons stack). */
+@media (min-width: 900px) {
+  .ewolog { min-width: 0; }
+  .ewolog th, .ewolog td { padding-left: 8px; padding-right: 8px; }
+  .ewolog th:first-child, .ewolog td:first-child { padding-left: 16px; }
+  .ewolog td.loc { white-space: normal; overflow-wrap: anywhere; min-width: 150px; }
+  .ewolog .act button { display: block; width: 100%; }
+  .ewolog .act button + button { margin: 8px 0 0; }
+}
+.ewomore { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.ewomore span { color: var(--mute); }
+.ewomore button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 
 /* Home: the first screen after signing in. Floating top bar (sections + profile), greeting and
    shortcuts on the left, and a card in the middle describing the section you point at. */
