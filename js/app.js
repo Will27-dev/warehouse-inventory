@@ -459,7 +459,7 @@
     ["Search by item number, description or locator. Add more words to narrow the list.", "Turn on Low stock only to see what's running low.", "Select Transfer to move items between locations."],
     ["Type in the search bar, or choose a location from the menu, to list items.", "Select an item in the list first, then choose Create EWO.", "Add the requester and where the part goes, then print the GCW.EWO sheet."],
     ["Drop pick slip PDFs on the page, or select Choose PDFs.", "Work through the slip line by line, marking what's picked and flagging anything short.", "Pick slips stay only until you close or reload the page, so submit before you leave."],
-    ["Put Away is still being set up.", "To add new stock for now, go to Warehouse Item/Locations and select Add item.", "To move stock between locations, select Transfer on Warehouse Item/Locations."],
+    ["Drop Put Away Report PDFs on the page, or select Choose PDFs.", "A line with no location gets one here: pick a master tab, a sub-tab, then a location.", "Reports stay only until you close or reload the page, so put them away before you leave."],
     ["Select Create new manifest to start a trip, then scan each box onto it.", "Select Done Loading once every box is on the truck.", "Select Submit manifest to send a fully delivered trip to Manage."],
     ["Choose a date, then select Create daily summary.", "It lists each person's pick lists, put aways, deliveries and Greens moves for that day.", "Pick an earlier date to look back at a past shift."],
     ["Select a location to see it by size and count it.", "Select Save for later to finish a count another time, then Continue to pick it up.", "Transfers saved for later wait under Transferable until someone approves them."],
@@ -524,9 +524,10 @@
     $("topPanel").hidden = !(((onSide && st.side === 3) || (tp >= 2 && tp <= 4)) && !onInsp && !onDv);
     $("solPanel").hidden = !(onSide && st.side === 4 && !onInsp);
     $("pkPdf").hidden = !(tp === 2 && !onSide);
-    $("topEmpty").hidden = !$("pkPdf").hidden;
-    $("topNote").hidden = !$("pkPdf").hidden;
+    $("paPdf").hidden = !(tp === 3 && !onSide);
+    $("topEmpty").hidden = $("topNote").hidden = !$("pkPdf").hidden || !$("paPdf").hidden;
     $("putConv").hidden = !(tp === 3 && !onSide);
+    renderPa();
     $("inspPanel").hidden = !onInsp;
     $("dvPanel").hidden = !onDv;
     $("contactsPanel").hidden = !(onSide && st.side === 1);
@@ -2565,6 +2566,283 @@
       });
     $("ewoMenu").innerHTML = h;
   }
+  /* ---------- Put Away: read a Put Away Report PDF ----------
+     Reports last for this visit only, like pick slips. Each line gives an item #, its allocated
+     qty and a location; a line with no location gets one picked here (master tab, sub-tab, location).
+     Put away adds the allocated qty at that location, like a transfer in. */
+  // shortcut: built without a sample report, so the reader is generic: item #s are 10-digit numbers in the
+  // same column as one the item list knows, Allocated is the number under a header with "Alloc" in it (else
+  // the first other number right of the item #), and the location is a CSGCW… locator on the row or just
+  // below it. Pin these to the real column positions (like pkParse) once a report is in hand.
+  var paReps = [];
+  async function paParse(doc) {
+    var rows = [],
+      known = {},
+      hdX = null,
+      num = /^\d[\d,]*(\.\d+)?$/;
+    items.forEach(function (i) {
+      if (!known[i.n]) known[i.n] = i;
+    });
+    for (var p = 1; p <= doc.numPages; p++) {
+      var its = (await (await doc.getPage(p)).getTextContent()).items
+          .filter(function (t) {
+            return t.str.trim();
+          })
+          .map(function (t) {
+            return { s: t.str.trim(), x: t.transform[4], y: t.transform[5] };
+          }),
+        hd = its.filter(function (t) {
+          return /alloc/i.test(t.s);
+        })[0],
+        col = its.filter(function (t) {
+          return /^\d{10}$/.test(t.s) && known[t.s];
+        })[0];
+      if (hd) hdX = hd.x;
+      its.forEach(function (a) {
+        if (!/^\d{10}$/.test(a.s) || (col && Math.abs(a.x - col.x) > 15)) return;
+        var nums = its.filter(function (t) {
+            return t !== a && Math.abs(t.y - a.y) <= 3 && num.test(t.s) && !/^\d{10}$/.test(t.s);
+          }),
+          q =
+            hdX != null
+              ? nums.sort(function (u, v) {
+                  return Math.abs(u.x - hdX) - Math.abs(v.x - hdX);
+                })[0]
+              : nums
+                  .filter(function (t) {
+                    return t.x > a.x;
+                  })
+                  .sort(function (u, v) {
+                    return u.x - v.x;
+                  })[0],
+          l = its
+            .filter(function (t) {
+              return /^CSGCW/i.test(t.s) && a.y - t.y >= -3 && a.y - t.y <= 12;
+            })
+            .sort(function (u, v) {
+              return v.y - u.y;
+            })[0],
+          loc = l ? l.s : "";
+        // A locator wrapped onto the next row ("…000." + "0FF.000…") joins back up.
+        if (l)
+          its
+            .filter(function (t) {
+              return Math.abs(t.x - l.x) <= 4 && l.y - t.y > 3 && l.y - t.y <= 12;
+            })
+            .sort(function (u, v) {
+              return v.y - u.y;
+            })
+            .forEach(function (t) {
+              if (loc.split(".").length < 7) loc += t.s;
+            });
+        var it = known[a.s];
+        rows.push({
+          n: a.s,
+          d: it ? it.d : "",
+          u: it ? it.u : "",
+          q: q ? parseFloat(q.s.replace(/,/g, "")) : 0,
+          loc: loc ? padP(normP(loc)) : "",
+          g: "",
+          t: "",
+          set: "",
+        });
+      });
+    }
+    return rows;
+  }
+  async function paLoad(rp) {
+    try {
+      var lib = await loadPdfJs(),
+        doc = await lib.getDocument({
+          data: new Uint8Array(await rp.file.arrayBuffer()),
+          useSystemFonts: true,
+          isEvalSupported: false,
+          verbosity: 0,
+          wasmUrl: WASM_BASE,
+        }).promise;
+      rp.rows = await paParse(doc);
+    } catch (x) {
+      rp.err = x.message || "This file could not be read.";
+    }
+    renderPa();
+  }
+  function paAddFiles(files) {
+    var pdfs = files.filter(function (f) {
+      return /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+    });
+    if (!pdfs.length) return toast("Pick a PDF file.");
+    pdfs.forEach(function (f) {
+      var rp = { name: f.name, file: f, rows: null };
+      paReps.push(rp);
+      paLoad(rp);
+    });
+    renderPa();
+  }
+  function paWhere(r) {
+    return r.loc || r.set;
+  }
+  // Where a line with no location goes: master tab, then sub-tab, then location (as in Transfer).
+  function paPickHtml(r, k, j) {
+    var id = k + "." + j,
+      h =
+        '<div class="papick"><select data-pag="' + id + '" aria-label="Master tab for item ' + esc(r.n) + '"><option value=""' + (r.g === "" ? " selected" : "") + " disabled>Master tab…</option>" +
+        GROUPS.map(function (G, g) {
+          return g;
+        })
+          .sort(function (a, b) {
+            return GROUPS[a].o - GROUPS[b].o;
+          })
+          .map(function (g) {
+            return '<option value="' + g + '"' + (r.g === g ? " selected" : "") + ">" + esc(gname(g)) + "</option>";
+          })
+          .join("") +
+        "</select>";
+    if (r.g !== "") {
+      var subs = TABS.map(function (t, i) {
+        return t.g === r.g ? '<option value="' + i + '"' + (r.t === i ? " selected" : "") + ">" + esc(tname(i)) + "</option>" : "";
+      }).join("");
+      h += subs
+        ? '<select data-pat="' + id + '" aria-label="Sub-tab for item ' + esc(r.n) + '"><option value=""' + (r.t === "" ? " selected" : "") + " disabled>Sub-tab…</option>" + subs + "</select>"
+        : '<span class="m">No sub-tabs yet. Add one from the sidebar.</span>';
+    }
+    if (r.t !== "") {
+      var gen = padP(TABS[r.t].p),
+        cnt = {};
+      items.forEach(function (it) {
+        if (it.t === r.t && it.l !== gen) cnt[it.l] = (cnt[it.l] || 0) + 1;
+      });
+      h +=
+        '<select data-pal="' + id + '" aria-label="Location for item ' + esc(r.n) + '"><option value="' + esc(gen) + '"' + (r.set === gen ? " selected" : "") + ">General location – " + esc(gen) + "</option>" +
+        Object.keys(cnt)
+          .sort()
+          .map(function (l) {
+            return '<option value="' + esc(l) + '"' + (r.set === l ? " selected" : "") + ">" + esc(l) + " (" + cnt[l] + (cnt[l] === 1 ? " item" : " items") + ")</option>";
+          })
+          .join("") +
+        "</select>";
+    }
+    return h + "</div>";
+  }
+  function paRepHtml(rp, k) {
+    var head =
+      '<div class="pahead"><h3>' + esc(rp.name) + "</h3>" +
+      (rp.sent ? "" : '<button type="button" data-parm="' + k + '">Remove</button>') + "</div>";
+    if (rp.err) return head + '<p class="pknote">' + esc(rp.err) + "</p>";
+    if (!rp.rows) return head + '<p class="pknote">Reading the report…</p>';
+    if (!rp.rows.length)
+      return head + '<p class="pknote">No item numbers were found in this PDF. Check that it is a Put Away Report.</p>';
+    var ready = rp.rows.filter(function (r) {
+      return r.d && paWhere(r) && r.q > 0;
+    }).length;
+    return (
+      head +
+      '<table class="pktab patab"><thead><tr><th>Item #</th><th>Description</th><th>Allocated</th><th>Location</th><th>Status</th></tr></thead><tbody>' +
+      rp.rows
+        .map(function (r, j) {
+          var s = !r.d ? "Not in item list" : !(r.q > 0) ? "No allocated qty" : rp.sent ? (r.done ? "Put away" : "Skipped") : paWhere(r) ? "Ready" : "Choose a location";
+          return (
+            '<tr><td data-l="Item #"><b>' + esc(r.n) + '</b></td><td data-l="Description" class="pad">' + esc(String(r.d || "–").slice(0, 80)) +
+            '</td><td data-l="Allocated">' + (r.q > 0 ? fmtQ(r.q) + " " + esc(r.u) : "–") +
+            '</td><td data-l="Location" class="pal">' +
+            (r.loc ? esc(r.loc) : rp.sent || !r.d ? esc(r.set || "–") : paPickHtml(r, k, j)) +
+            '</td><td data-l="Status"' + (s === "Ready" || s === "Put away" ? "" : ' class="pkoff"') + ">" + s + "</td></tr>"
+          );
+        })
+        .join("") +
+      "</tbody></table>" +
+      (rp.sent
+        ? '<p class="pknote">Put away ' + esc(dvWhen(rp.sent)) + ". You'll find it under Put Away in your profile.</p>"
+        : '<div class="pksub"><span class="m">' + ready + " of " + rp.rows.length + (rp.rows.length === 1 ? " line" : " lines") + ' ready</span><button type="button" class="primary" data-pago="' + k + '"' + (ready ? "" : " disabled") + ">Put away " + ready + (ready === 1 ? " line" : " lines") + "</button></div>")
+    );
+  }
+  function renderPa() {
+    if ($("paPdf").hidden) return;
+    $("paList").innerHTML = paReps
+      .map(function (rp, k) {
+        return '<section class="pacard">' + paRepHtml(rp, k) + "</section>";
+      })
+      .join("");
+  }
+  function paSend(k) {
+    var rp = paReps[k];
+    if (!rp || rp.sent) return;
+    if (!can("qty")) return deny("add or edit quantities");
+    var go = rp.rows.filter(function (r) {
+      return r.d && paWhere(r) && r.q > 0;
+    });
+    if (!confirm("Put away " + go.length + (go.length === 1 ? " line" : " lines") + " from " + rp.name + "?\n\nEach allocated qty is added at its location. Lines without a location are skipped.")) return;
+    var note = "Put away from " + rp.name;
+    go.forEach(function (r) {
+      var l = paWhere(r),
+        base = items.find(function (i) {
+          return i.n === r.n;
+        }),
+        tg = items.find(function (i) {
+          return i.n === r.n && i.l === l;
+        });
+      if (tg) adjustQty(tg.id, r.q, note);
+      else {
+        // Not at that location yet: a new record there, like a transfer to a new location.
+        var a = { id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: base.n, d: base.d, l: l, q: r4(r.q), u: base.u, notes: base.notes };
+        st.added.push(a);
+        logE(a, "add", r.q, { note: note });
+        rebuild();
+      }
+      r.done = 1;
+    });
+    audit("Put aways", rp.name + ": " + go.length + (go.length === 1 ? " line" : " lines") + " put away");
+    st.audit[st.audit.length - 1].pa = {
+      name: rp.name,
+      rows: rp.rows.map(function (r) {
+        return { n: r.n, q: r.q, u: r.u, l: paWhere(r) || "", done: r.done ? 1 : 0 };
+      }),
+    };
+    rp.sent = Date.now();
+    save();
+    render();
+    toast("Put away " + go.length + (go.length === 1 ? " line." : " lines."));
+  }
+  $("paAdd").onclick = function () {
+    pickFiles("application/pdf,.pdf", false, paAddFiles);
+  };
+  $("paDrop").addEventListener("dragover", function (e) {
+    e.preventDefault();
+    this.classList.add("over");
+  });
+  $("paDrop").addEventListener("dragleave", function () {
+    this.classList.remove("over");
+  });
+  $("paDrop").addEventListener("drop", function (e) {
+    e.preventDefault();
+    this.classList.remove("over");
+    paAddFiles([].slice.call(e.dataTransfer.files));
+  });
+  $("paList").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.parm) {
+      paReps.splice(+b.dataset.parm, 1);
+      renderPa();
+    } else if (b.dataset.pago) paSend(+b.dataset.pago);
+  });
+  $("paList").addEventListener("change", function (e) {
+    var s = e.target,
+      id = s.dataset.pag || s.dataset.pat || s.dataset.pal;
+    if (!id) return;
+    var r = paReps[+id.split(".")[0]].rows[+id.split(".")[1]];
+    if (s.dataset.pag) {
+      r.g = +s.value;
+      r.t = "";
+      r.set = "";
+    } else if (s.dataset.pat) {
+      r.t = +s.value;
+      r.set = padP(TABS[r.t].p); // the sub-tab's general location, until another is picked
+    } else r.set = s.value;
+    renderPa();
+    // The menus are redrawn: keep focus on the next one to fill in.
+    var nx = $("paList").querySelector("[data-" + (s.dataset.pag ? "pat" : "pal") + '="' + id + '"]');
+    if (nx) nx.focus();
+  });
   /* =====================================================================
      EWO (stock removal requests)
      ===================================================================== */
@@ -4865,7 +5143,11 @@
       return inspAll().filter(function (r) {
         return r.by === me;
       });
-    return null; // Put Away isn't built yet, so nobody has records there.
+    if (i === 3)
+      return (st.audit || []).filter(function (e) {
+        return e.pa && e.by === me;
+      });
+    return null;
   }
   // Profile tiles: only this person's records, for Today, Yesterday or All time.
   var pfDay = "t";
@@ -4909,9 +5191,7 @@
     if (!pfWorkSel) return;
     var name = esc(pfName(pfWorkSel)),
       l = (pfDayList(pfWorkSel) || []).slice().reverse();
-    if (pfWorkSel === 3) {
-      box.innerHTML = '<div class="empty">' + name + " isn't set up yet, so there's nothing to show.</div>";
-    } else if (pfWorkSel === 5) {
+    if (pfWorkSel === 5) {
       box.innerHTML = grSheetsHtml(l, true);
     } else if (!l.length) {
       box.innerHTML = '<div class="empty">You have no ' + name + " records " + when + ".</div>";
@@ -4940,6 +5220,18 @@
               '</td><td class="act"><button type="button" data-msview="' + esc(e.k) + '">View</button><button type="button" data-msview="' + esc(e.k) +
               '" data-msprint="1">Print</button></td></tr>'
             );
+          })
+          .join("") +
+        "</tbody></table></div>";
+    } else if (pfWorkSel === 3) {
+      box.innerHTML =
+        '<div class="tw"><table class="sumtbl"><thead><tr><th>Put Away Report</th><th>Lines</th><th>Submitted</th></tr></thead><tbody>' +
+        l
+          .map(function (e) {
+            var n = e.pa.rows.filter(function (r) {
+              return r.done;
+            }).length;
+            return '<tr><td class="cname">' + esc(e.pa.name) + '</td><td class="ph">' + n + " of " + e.pa.rows.length + "</td><td>" + dvWhen(e.ts) + "</td></tr>";
           })
           .join("") +
         "</tbody></table></div>";
@@ -11129,7 +11421,7 @@
     if (st.audit.length > 2000) {
       var cut = st.audit.length - 2000;
       st.audit = st.audit.filter(function (e, i) {
-        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
+        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.ms || e.pick || e.pa || e.issue || e.issueRes || e.sol;
       });
     }
   }
@@ -11137,7 +11429,7 @@
   // Each record: { by, ts, c: [cells] }; c[0] names it, the rest fill that section's columns.
   var SUM_SECS = [
     { k: "pk", t: "Pick Lists", one: "pick list", many: "pick lists", cols: ["Pick List", "Lines", "Picked", "Problems"], none: "No pick lists were submitted on this day." },
-    { k: "pa", t: "Put Aways", one: "put away", many: "put aways", cols: ["Put Away"], none: "No put aways on this day. Put Away isn't set up yet, so none are recorded." },
+    { k: "pa", t: "Put Aways", one: "put away", many: "put aways", cols: ["Put Away"], none: "No put aways on this day." },
     { k: "dv", t: "Deliveries", one: "trip", many: "trips", cols: ["Trip", "Receipts", "Boxes", "Status"], none: "No delivery trips were started on this day." },
     { k: "gn", t: "Greens", one: "move", many: "moves", cols: ["What", "Items", "Total"], none: "No Greens counts or transfers on this day." },
   ];

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-UNgxjl8wcGddYxl50r0FXSw4gkfAbZLhE2k3YHCqMQ4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-F5I4tdD20sJnQKruR1qJgrFQ6JoCNrBleiKiow8y+Mk=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3607,6 +3607,18 @@ body:not(.ontop):not(.onside):not(.onsum) #panel .scroll { max-height: none; }
   .pktab td { display: flex; flex-direction: column; gap: 2px; border: 0; padding: 0; }
   .pktab td::before { content: attr(data-l); color: var(--mute); font-size: 12px; }
 }
+/* Put Away: one card per report; a line with no location picks one with three menus. */
+.pacard { margin-top: 24px; }
+.pahead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.pahead h3 { flex: 1; margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.pahead button { min-height: 44px; padding: 0 16px; border-radius: 999px; background: transparent; color: var(--ink); border: 0; box-shadow: inset 0 0 0 2px var(--line); font: inherit; font-weight: 590; cursor: pointer; }
+.pahead button:hover { box-shadow: inset 0 0 0 2px var(--acc1); }
+.patab td.pad { color: var(--mute); }
+.papick { display: flex; flex-wrap: wrap; gap: 8px; }
+.papick select { min-height: 44px; max-width: 100%; }
+.pacard .pksub { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+.pacard .pksub .m { color: var(--mute); }
+@media (max-width: 640px) { .patab td.pal { grid-column: 1 / -1; } .papick select { flex: 1 1 100%; } }
 .pkpage { position: relative; }
 .pkpage canvas { display: block; }
 .pkmark { position: absolute; border: 2.5px solid #000; border-radius: 50%; pointer-events: none; }
@@ -5241,7 +5253,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       <section class="ldfeat" aria-label="What the storeroom app does">
         <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h2>Deliver</h2><p>Load a trip, scan each box, and mark every stop delivered.</p></div>
         <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M3 5l1.5 1.5L7 4M3 12l1.5 1.5L7 11M3 19l1.5 1.5L7 18"/></svg></span><h2>Pick</h2><p>Work a pick slip line by line and flag anything that's short.</p></div>
-        <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h2>Put Away</h2><p>Put new stock on the shelf and record where it went. Coming soon.</p></div>
+        <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h2>Put Away</h2><p>Upload a Put Away Report, then add each line's stock at its location.</p></div>
       </section>
       <footer class="ldlegal"><a href="terms.html">Terms of service</a><a href="cookies.html">Cookie policy</a></footer>
       <dialog id="ldDlg" class="lddlg" aria-labelledby="ldDlgH">
@@ -5423,6 +5435,15 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
               </div>
             </div>
             <div class="putconv" id="putConv" hidden><svg viewBox="30 160 580 162" aria-hidden="true"><defs><clipPath id="cvClip"><rect x="40" y="120" width="560" height="112"/></clipPath></defs><g clip-path="url(#cvClip)"><g class="cv-box"><rect class="cv-boxr" x="-70" y="182" width="50" height="50" rx="4"/><path class="sv-acc-s" d="M-45 182v18" stroke-width="5"/></g><g class="cv-box cv-b2"><rect class="cv-boxr" x="-64" y="194" width="40" height="38" rx="4"/><path class="sv-acc-s" d="M-44 194v14" stroke-width="5"/></g><g class="cv-box cv-b3"><rect class="cv-boxr" x="-80" y="170" width="62" height="62" rx="4"/><path class="sv-acc-s" d="M-49 170v20" stroke-width="5"/></g></g><rect class="cv-belt" x="40" y="232" width="560" height="28" rx="14"/><path class="cv-dash" d="M54 233.5H586" stroke-width="3" stroke-dasharray="10 14"/><g class="cv-roll"><circle cx="60" cy="246" r="7"/><path class="cv-spoke" d="M60 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="140" cy="246" r="7"/><path class="cv-spoke" d="M140 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="220" cy="246" r="7"/><path class="cv-spoke" d="M220 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="300" cy="246" r="7"/><path class="cv-spoke" d="M300 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="380" cy="246" r="7"/><path class="cv-spoke" d="M380 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="460" cy="246" r="7"/><path class="cv-spoke" d="M460 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="540" cy="246" r="7"/><path class="cv-spoke" d="M540 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="580" cy="246" r="7"/><path class="cv-spoke" d="M580 241v3" stroke-width="2"/></g><path class="cv-leg" d="M90 260l-14 54M550 260l14 54M60 316h60M520 316h60" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+            <div class="mgpad" id="paPdf" hidden>
+              <div class="pkdrop" id="paDrop">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+                <b>Add a Put Away Report</b>
+                <span class="m"><span class="pkdnd">Drop PDFs here, or choose them. </span>They stay until you close or reload the page.</span>
+                <button class="primary" id="paAdd">Choose PDFs</button>
+              </div>
+              <div id="paList"></div>
+            </div>
             <div class="empty" id="topEmpty">Nothing here yet.</div>
             <div class="mgpad" id="pkPdf" hidden>
               <div id="pkHome">
@@ -16005,7 +16026,7 @@ var ZXING_Z = [
     ["Search by item number, description or locator. Add more words to narrow the list.", "Turn on Low stock only to see what's running low.", "Select Transfer to move items between locations."],
     ["Type in the search bar, or choose a location from the menu, to list items.", "Select an item in the list first, then choose Create EWO.", "Add the requester and where the part goes, then print the GCW.EWO sheet."],
     ["Drop pick slip PDFs on the page, or select Choose PDFs.", "Work through the slip line by line, marking what's picked and flagging anything short.", "Pick slips stay only until you close or reload the page, so submit before you leave."],
-    ["Put Away is still being set up.", "To add new stock for now, go to Warehouse Item/Locations and select Add item.", "To move stock between locations, select Transfer on Warehouse Item/Locations."],
+    ["Drop Put Away Report PDFs on the page, or select Choose PDFs.", "A line with no location gets one here: pick a master tab, a sub-tab, then a location.", "Reports stay only until you close or reload the page, so put them away before you leave."],
     ["Select Create new manifest to start a trip, then scan each box onto it.", "Select Done Loading once every box is on the truck.", "Select Submit manifest to send a fully delivered trip to Manage."],
     ["Choose a date, then select Create daily summary.", "It lists each person's pick lists, put aways, deliveries and Greens moves for that day.", "Pick an earlier date to look back at a past shift."],
     ["Select a location to see it by size and count it.", "Select Save for later to finish a count another time, then Continue to pick it up.", "Transfers saved for later wait under Transferable until someone approves them."],
@@ -16070,9 +16091,10 @@ var ZXING_Z = [
     $("topPanel").hidden = !(((onSide && st.side === 3) || (tp >= 2 && tp <= 4)) && !onInsp && !onDv);
     $("solPanel").hidden = !(onSide && st.side === 4 && !onInsp);
     $("pkPdf").hidden = !(tp === 2 && !onSide);
-    $("topEmpty").hidden = !$("pkPdf").hidden;
-    $("topNote").hidden = !$("pkPdf").hidden;
+    $("paPdf").hidden = !(tp === 3 && !onSide);
+    $("topEmpty").hidden = $("topNote").hidden = !$("pkPdf").hidden || !$("paPdf").hidden;
     $("putConv").hidden = !(tp === 3 && !onSide);
+    renderPa();
     $("inspPanel").hidden = !onInsp;
     $("dvPanel").hidden = !onDv;
     $("contactsPanel").hidden = !(onSide && st.side === 1);
@@ -18111,6 +18133,283 @@ var ZXING_Z = [
       });
     $("ewoMenu").innerHTML = h;
   }
+  /* ---------- Put Away: read a Put Away Report PDF ----------
+     Reports last for this visit only, like pick slips. Each line gives an item #, its allocated
+     qty and a location; a line with no location gets one picked here (master tab, sub-tab, location).
+     Put away adds the allocated qty at that location, like a transfer in. */
+  // shortcut: built without a sample report, so the reader is generic: item #s are 10-digit numbers in the
+  // same column as one the item list knows, Allocated is the number under a header with "Alloc" in it (else
+  // the first other number right of the item #), and the location is a CSGCW… locator on the row or just
+  // below it. Pin these to the real column positions (like pkParse) once a report is in hand.
+  var paReps = [];
+  async function paParse(doc) {
+    var rows = [],
+      known = {},
+      hdX = null,
+      num = /^\d[\d,]*(\.\d+)?$/;
+    items.forEach(function (i) {
+      if (!known[i.n]) known[i.n] = i;
+    });
+    for (var p = 1; p <= doc.numPages; p++) {
+      var its = (await (await doc.getPage(p)).getTextContent()).items
+          .filter(function (t) {
+            return t.str.trim();
+          })
+          .map(function (t) {
+            return { s: t.str.trim(), x: t.transform[4], y: t.transform[5] };
+          }),
+        hd = its.filter(function (t) {
+          return /alloc/i.test(t.s);
+        })[0],
+        col = its.filter(function (t) {
+          return /^\d{10}$/.test(t.s) && known[t.s];
+        })[0];
+      if (hd) hdX = hd.x;
+      its.forEach(function (a) {
+        if (!/^\d{10}$/.test(a.s) || (col && Math.abs(a.x - col.x) > 15)) return;
+        var nums = its.filter(function (t) {
+            return t !== a && Math.abs(t.y - a.y) <= 3 && num.test(t.s) && !/^\d{10}$/.test(t.s);
+          }),
+          q =
+            hdX != null
+              ? nums.sort(function (u, v) {
+                  return Math.abs(u.x - hdX) - Math.abs(v.x - hdX);
+                })[0]
+              : nums
+                  .filter(function (t) {
+                    return t.x > a.x;
+                  })
+                  .sort(function (u, v) {
+                    return u.x - v.x;
+                  })[0],
+          l = its
+            .filter(function (t) {
+              return /^CSGCW/i.test(t.s) && a.y - t.y >= -3 && a.y - t.y <= 12;
+            })
+            .sort(function (u, v) {
+              return v.y - u.y;
+            })[0],
+          loc = l ? l.s : "";
+        // A locator wrapped onto the next row ("…000." + "0FF.000…") joins back up.
+        if (l)
+          its
+            .filter(function (t) {
+              return Math.abs(t.x - l.x) <= 4 && l.y - t.y > 3 && l.y - t.y <= 12;
+            })
+            .sort(function (u, v) {
+              return v.y - u.y;
+            })
+            .forEach(function (t) {
+              if (loc.split(".").length < 7) loc += t.s;
+            });
+        var it = known[a.s];
+        rows.push({
+          n: a.s,
+          d: it ? it.d : "",
+          u: it ? it.u : "",
+          q: q ? parseFloat(q.s.replace(/,/g, "")) : 0,
+          loc: loc ? padP(normP(loc)) : "",
+          g: "",
+          t: "",
+          set: "",
+        });
+      });
+    }
+    return rows;
+  }
+  async function paLoad(rp) {
+    try {
+      var lib = await loadPdfJs(),
+        doc = await lib.getDocument({
+          data: new Uint8Array(await rp.file.arrayBuffer()),
+          useSystemFonts: true,
+          isEvalSupported: false,
+          verbosity: 0,
+          wasmUrl: WASM_BASE,
+        }).promise;
+      rp.rows = await paParse(doc);
+    } catch (x) {
+      rp.err = x.message || "This file could not be read.";
+    }
+    renderPa();
+  }
+  function paAddFiles(files) {
+    var pdfs = files.filter(function (f) {
+      return /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+    });
+    if (!pdfs.length) return toast("Pick a PDF file.");
+    pdfs.forEach(function (f) {
+      var rp = { name: f.name, file: f, rows: null };
+      paReps.push(rp);
+      paLoad(rp);
+    });
+    renderPa();
+  }
+  function paWhere(r) {
+    return r.loc || r.set;
+  }
+  // Where a line with no location goes: master tab, then sub-tab, then location (as in Transfer).
+  function paPickHtml(r, k, j) {
+    var id = k + "." + j,
+      h =
+        '<div class="papick"><select data-pag="' + id + '" aria-label="Master tab for item ' + esc(r.n) + '"><option value=""' + (r.g === "" ? " selected" : "") + " disabled>Master tab…</option>" +
+        GROUPS.map(function (G, g) {
+          return g;
+        })
+          .sort(function (a, b) {
+            return GROUPS[a].o - GROUPS[b].o;
+          })
+          .map(function (g) {
+            return '<option value="' + g + '"' + (r.g === g ? " selected" : "") + ">" + esc(gname(g)) + "</option>";
+          })
+          .join("") +
+        "</select>";
+    if (r.g !== "") {
+      var subs = TABS.map(function (t, i) {
+        return t.g === r.g ? '<option value="' + i + '"' + (r.t === i ? " selected" : "") + ">" + esc(tname(i)) + "</option>" : "";
+      }).join("");
+      h += subs
+        ? '<select data-pat="' + id + '" aria-label="Sub-tab for item ' + esc(r.n) + '"><option value=""' + (r.t === "" ? " selected" : "") + " disabled>Sub-tab…</option>" + subs + "</select>"
+        : '<span class="m">No sub-tabs yet. Add one from the sidebar.</span>';
+    }
+    if (r.t !== "") {
+      var gen = padP(TABS[r.t].p),
+        cnt = {};
+      items.forEach(function (it) {
+        if (it.t === r.t && it.l !== gen) cnt[it.l] = (cnt[it.l] || 0) + 1;
+      });
+      h +=
+        '<select data-pal="' + id + '" aria-label="Location for item ' + esc(r.n) + '"><option value="' + esc(gen) + '"' + (r.set === gen ? " selected" : "") + ">General location – " + esc(gen) + "</option>" +
+        Object.keys(cnt)
+          .sort()
+          .map(function (l) {
+            return '<option value="' + esc(l) + '"' + (r.set === l ? " selected" : "") + ">" + esc(l) + " (" + cnt[l] + (cnt[l] === 1 ? " item" : " items") + ")</option>";
+          })
+          .join("") +
+        "</select>";
+    }
+    return h + "</div>";
+  }
+  function paRepHtml(rp, k) {
+    var head =
+      '<div class="pahead"><h3>' + esc(rp.name) + "</h3>" +
+      (rp.sent ? "" : '<button type="button" data-parm="' + k + '">Remove</button>') + "</div>";
+    if (rp.err) return head + '<p class="pknote">' + esc(rp.err) + "</p>";
+    if (!rp.rows) return head + '<p class="pknote">Reading the report…</p>';
+    if (!rp.rows.length)
+      return head + '<p class="pknote">No item numbers were found in this PDF. Check that it is a Put Away Report.</p>';
+    var ready = rp.rows.filter(function (r) {
+      return r.d && paWhere(r) && r.q > 0;
+    }).length;
+    return (
+      head +
+      '<table class="pktab patab"><thead><tr><th>Item #</th><th>Description</th><th>Allocated</th><th>Location</th><th>Status</th></tr></thead><tbody>' +
+      rp.rows
+        .map(function (r, j) {
+          var s = !r.d ? "Not in item list" : !(r.q > 0) ? "No allocated qty" : rp.sent ? (r.done ? "Put away" : "Skipped") : paWhere(r) ? "Ready" : "Choose a location";
+          return (
+            '<tr><td data-l="Item #"><b>' + esc(r.n) + '</b></td><td data-l="Description" class="pad">' + esc(String(r.d || "–").slice(0, 80)) +
+            '</td><td data-l="Allocated">' + (r.q > 0 ? fmtQ(r.q) + " " + esc(r.u) : "–") +
+            '</td><td data-l="Location" class="pal">' +
+            (r.loc ? esc(r.loc) : rp.sent || !r.d ? esc(r.set || "–") : paPickHtml(r, k, j)) +
+            '</td><td data-l="Status"' + (s === "Ready" || s === "Put away" ? "" : ' class="pkoff"') + ">" + s + "</td></tr>"
+          );
+        })
+        .join("") +
+      "</tbody></table>" +
+      (rp.sent
+        ? '<p class="pknote">Put away ' + esc(dvWhen(rp.sent)) + ". You'll find it under Put Away in your profile.</p>"
+        : '<div class="pksub"><span class="m">' + ready + " of " + rp.rows.length + (rp.rows.length === 1 ? " line" : " lines") + ' ready</span><button type="button" class="primary" data-pago="' + k + '"' + (ready ? "" : " disabled") + ">Put away " + ready + (ready === 1 ? " line" : " lines") + "</button></div>")
+    );
+  }
+  function renderPa() {
+    if ($("paPdf").hidden) return;
+    $("paList").innerHTML = paReps
+      .map(function (rp, k) {
+        return '<section class="pacard">' + paRepHtml(rp, k) + "</section>";
+      })
+      .join("");
+  }
+  function paSend(k) {
+    var rp = paReps[k];
+    if (!rp || rp.sent) return;
+    if (!can("qty")) return deny("add or edit quantities");
+    var go = rp.rows.filter(function (r) {
+      return r.d && paWhere(r) && r.q > 0;
+    });
+    if (!confirm("Put away " + go.length + (go.length === 1 ? " line" : " lines") + " from " + rp.name + "?\n\nEach allocated qty is added at its location. Lines without a location are skipped.")) return;
+    var note = "Put away from " + rp.name;
+    go.forEach(function (r) {
+      var l = paWhere(r),
+        base = items.find(function (i) {
+          return i.n === r.n;
+        }),
+        tg = items.find(function (i) {
+          return i.n === r.n && i.l === l;
+        });
+      if (tg) adjustQty(tg.id, r.q, note);
+      else {
+        // Not at that location yet: a new record there, like a transfer to a new location.
+        var a = { id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: base.n, d: base.d, l: l, q: r4(r.q), u: base.u, notes: base.notes };
+        st.added.push(a);
+        logE(a, "add", r.q, { note: note });
+        rebuild();
+      }
+      r.done = 1;
+    });
+    audit("Put aways", rp.name + ": " + go.length + (go.length === 1 ? " line" : " lines") + " put away");
+    st.audit[st.audit.length - 1].pa = {
+      name: rp.name,
+      rows: rp.rows.map(function (r) {
+        return { n: r.n, q: r.q, u: r.u, l: paWhere(r) || "", done: r.done ? 1 : 0 };
+      }),
+    };
+    rp.sent = Date.now();
+    save();
+    render();
+    toast("Put away " + go.length + (go.length === 1 ? " line." : " lines."));
+  }
+  $("paAdd").onclick = function () {
+    pickFiles("application/pdf,.pdf", false, paAddFiles);
+  };
+  $("paDrop").addEventListener("dragover", function (e) {
+    e.preventDefault();
+    this.classList.add("over");
+  });
+  $("paDrop").addEventListener("dragleave", function () {
+    this.classList.remove("over");
+  });
+  $("paDrop").addEventListener("drop", function (e) {
+    e.preventDefault();
+    this.classList.remove("over");
+    paAddFiles([].slice.call(e.dataTransfer.files));
+  });
+  $("paList").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.parm) {
+      paReps.splice(+b.dataset.parm, 1);
+      renderPa();
+    } else if (b.dataset.pago) paSend(+b.dataset.pago);
+  });
+  $("paList").addEventListener("change", function (e) {
+    var s = e.target,
+      id = s.dataset.pag || s.dataset.pat || s.dataset.pal;
+    if (!id) return;
+    var r = paReps[+id.split(".")[0]].rows[+id.split(".")[1]];
+    if (s.dataset.pag) {
+      r.g = +s.value;
+      r.t = "";
+      r.set = "";
+    } else if (s.dataset.pat) {
+      r.t = +s.value;
+      r.set = padP(TABS[r.t].p); // the sub-tab's general location, until another is picked
+    } else r.set = s.value;
+    renderPa();
+    // The menus are redrawn: keep focus on the next one to fill in.
+    var nx = $("paList").querySelector("[data-" + (s.dataset.pag ? "pat" : "pal") + '="' + id + '"]');
+    if (nx) nx.focus();
+  });
   /* =====================================================================
      EWO (stock removal requests)
      ===================================================================== */
@@ -20411,7 +20710,11 @@ var ZXING_Z = [
       return inspAll().filter(function (r) {
         return r.by === me;
       });
-    return null; // Put Away isn't built yet, so nobody has records there.
+    if (i === 3)
+      return (st.audit || []).filter(function (e) {
+        return e.pa && e.by === me;
+      });
+    return null;
   }
   // Profile tiles: only this person's records, for Today, Yesterday or All time.
   var pfDay = "t";
@@ -20455,9 +20758,7 @@ var ZXING_Z = [
     if (!pfWorkSel) return;
     var name = esc(pfName(pfWorkSel)),
       l = (pfDayList(pfWorkSel) || []).slice().reverse();
-    if (pfWorkSel === 3) {
-      box.innerHTML = '<div class="empty">' + name + " isn't set up yet, so there's nothing to show.</div>";
-    } else if (pfWorkSel === 5) {
+    if (pfWorkSel === 5) {
       box.innerHTML = grSheetsHtml(l, true);
     } else if (!l.length) {
       box.innerHTML = '<div class="empty">You have no ' + name + " records " + when + ".</div>";
@@ -20486,6 +20787,18 @@ var ZXING_Z = [
               '</td><td class="act"><button type="button" data-msview="' + esc(e.k) + '">View</button><button type="button" data-msview="' + esc(e.k) +
               '" data-msprint="1">Print</button></td></tr>'
             );
+          })
+          .join("") +
+        "</tbody></table></div>";
+    } else if (pfWorkSel === 3) {
+      box.innerHTML =
+        '<div class="tw"><table class="sumtbl"><thead><tr><th>Put Away Report</th><th>Lines</th><th>Submitted</th></tr></thead><tbody>' +
+        l
+          .map(function (e) {
+            var n = e.pa.rows.filter(function (r) {
+              return r.done;
+            }).length;
+            return '<tr><td class="cname">' + esc(e.pa.name) + '</td><td class="ph">' + n + " of " + e.pa.rows.length + "</td><td>" + dvWhen(e.ts) + "</td></tr>";
           })
           .join("") +
         "</tbody></table></div>";
@@ -26675,7 +26988,7 @@ var ZXING_Z = [
     if (st.audit.length > 2000) {
       var cut = st.audit.length - 2000;
       st.audit = st.audit.filter(function (e, i) {
-        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.ms || e.pick || e.issue || e.issueRes || e.sol;
+        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.ms || e.pick || e.pa || e.issue || e.issueRes || e.sol;
       });
     }
   }
@@ -26683,7 +26996,7 @@ var ZXING_Z = [
   // Each record: { by, ts, c: [cells] }; c[0] names it, the rest fill that section's columns.
   var SUM_SECS = [
     { k: "pk", t: "Pick Lists", one: "pick list", many: "pick lists", cols: ["Pick List", "Lines", "Picked", "Problems"], none: "No pick lists were submitted on this day." },
-    { k: "pa", t: "Put Aways", one: "put away", many: "put aways", cols: ["Put Away"], none: "No put aways on this day. Put Away isn't set up yet, so none are recorded." },
+    { k: "pa", t: "Put Aways", one: "put away", many: "put aways", cols: ["Put Away"], none: "No put aways on this day." },
     { k: "dv", t: "Deliveries", one: "trip", many: "trips", cols: ["Trip", "Receipts", "Boxes", "Status"], none: "No delivery trips were started on this day." },
     { k: "gn", t: "Greens", one: "move", many: "moves", cols: ["What", "Items", "Total"], none: "No Greens counts or transfers on this day." },
   ];

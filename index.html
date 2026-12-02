@@ -14,7 +14,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261202a" />
+    <link rel="stylesheet" href="css/styles.css?v=20261202b" />
     <script src="js/theme.js"></script>
   </head>
   <body>
@@ -57,7 +57,7 @@
       <section class="ldfeat" aria-label="What the storeroom app does">
         <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h2>Deliver</h2><p>Load a trip, scan each box, and mark every stop delivered.</p></div>
         <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M3 5l1.5 1.5L7 4M3 12l1.5 1.5L7 11M3 19l1.5 1.5L7 18"/></svg></span><h2>Pick</h2><p>Work a pick slip line by line and flag anything that's short.</p></div>
-        <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h2>Put Away</h2><p>Put new stock on the shelf and record where it went. Coming soon.</p></div>
+        <div class="ldf"><span class="ldic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h2>Put Away</h2><p>Upload a Put Away Report, then add each line's stock at its location.</p></div>
       </section>
       <footer class="ldlegal"><a href="terms.html">Terms of service</a><a href="cookies.html">Cookie policy</a></footer>
       <dialog id="ldDlg" class="lddlg" aria-labelledby="ldDlgH">
@@ -239,6 +239,15 @@
               </div>
             </div>
             <div class="putconv" id="putConv" hidden><svg viewBox="30 160 580 162" aria-hidden="true"><defs><clipPath id="cvClip"><rect x="40" y="120" width="560" height="112"/></clipPath></defs><g clip-path="url(#cvClip)"><g class="cv-box"><rect class="cv-boxr" x="-70" y="182" width="50" height="50" rx="4"/><path class="sv-acc-s" d="M-45 182v18" stroke-width="5"/></g><g class="cv-box cv-b2"><rect class="cv-boxr" x="-64" y="194" width="40" height="38" rx="4"/><path class="sv-acc-s" d="M-44 194v14" stroke-width="5"/></g><g class="cv-box cv-b3"><rect class="cv-boxr" x="-80" y="170" width="62" height="62" rx="4"/><path class="sv-acc-s" d="M-49 170v20" stroke-width="5"/></g></g><rect class="cv-belt" x="40" y="232" width="560" height="28" rx="14"/><path class="cv-dash" d="M54 233.5H586" stroke-width="3" stroke-dasharray="10 14"/><g class="cv-roll"><circle cx="60" cy="246" r="7"/><path class="cv-spoke" d="M60 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="140" cy="246" r="7"/><path class="cv-spoke" d="M140 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="220" cy="246" r="7"/><path class="cv-spoke" d="M220 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="300" cy="246" r="7"/><path class="cv-spoke" d="M300 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="380" cy="246" r="7"/><path class="cv-spoke" d="M380 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="460" cy="246" r="7"/><path class="cv-spoke" d="M460 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="540" cy="246" r="7"/><path class="cv-spoke" d="M540 241v3" stroke-width="2"/></g><g class="cv-roll"><circle cx="580" cy="246" r="7"/><path class="cv-spoke" d="M580 241v3" stroke-width="2"/></g><path class="cv-leg" d="M90 260l-14 54M550 260l14 54M60 316h60M520 316h60" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+            <div class="mgpad" id="paPdf" hidden>
+              <div class="pkdrop" id="paDrop">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+                <b>Add a Put Away Report</b>
+                <span class="m"><span class="pkdnd">Drop PDFs here, or choose them. </span>They stay until you close or reload the page.</span>
+                <button class="primary" id="paAdd">Choose PDFs</button>
+              </div>
+              <div id="paList"></div>
+            </div>
             <div class="empty" id="topEmpty">Nothing here yet.</div>
             <div class="mgpad" id="pkPdf" hidden>
               <div id="pkHome">
@@ -1204,6 +1213,6 @@
          the page (async); app.js fills in the items when it arrives. The PDF and barcode readers
          load on first use. -->
     <script id="itemsData" src="js/data/items-data.js?v=data-20261128" async fetchpriority="low"></script>
-    <script src="js/app.js?v=20261202a" defer></script>
+    <script src="js/app.js?v=20261202b" defer></script>
   </body>
 </html>
