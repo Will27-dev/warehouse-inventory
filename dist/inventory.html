@@ -5228,6 +5228,31 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 .grnhsheet summary span { color: var(--mute); font-size: 14px; }
 .grnhsheet .grnh, .grnhsheet .grubtns { padding: 0 14px 12px; margin: 0; }
 .grnh[hidden], .grnhnames[hidden], #grNhStep1[hidden] { display: none; }
+
+/* Section tabs (not Home): on wider screens they get their own full-width row under profile and
+   Manage, so they can be larger and spread out. */
+@media (min-width: 641px) {
+  .topbar { row-gap: 8px; }
+  .topbar .topnav { grid-column: 1 / -1; grid-row: 2; }
+  .profilebtn { grid-column: 2; grid-row: 1; }
+  .manage { grid-column: 3; grid-row: 1; }
+  .topnav { gap: clamp(28px, 2.8vw, 64px); }
+  .topnav button { font-size: 17px; }
+}
+/* Narrower laptops and tablets: a little smaller and closer, so Home through Greens still fit on the row. */
+@media (min-width: 641px) and (max-width: 1239px) {
+  .topnav { gap: 16px; }
+  .topnav button { font-size: 15px; }
+}
+@media (max-width: 640px) {
+  .topnav button { font-size: 16px; }
+}
+/* Manage: the owner/admin door, so it gets a shield and an accent ring. */
+.manage { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--acc1); }
+.manage svg { flex: none; color: var(--pie4); }
+.manage:hover svg, .manage.on svg { color: currentColor; }
+.manage.on { background: var(--acc1); color: var(--on-acc); box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ink); }
+html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) svg { color: var(--char); } /* light button in dark mode: dark text and shield */
 </style>
     <script>
 /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
@@ -5382,7 +5407,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
             <nav class="topnav" id="topnav" aria-label="Sections"></nav>
             <span class="whoami" id="whoami"></span
             ><button class="profilebtn" id="profileBtn" title="Your profile" hidden></button
-            ><button class="manage" id="manageBtn" title="Manage users">Manage</button>
+            ><button class="manage" id="manageBtn" title="Manage users"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Manage</button>
           </div>
           <header class="bar">
             <label class="search invonly"
