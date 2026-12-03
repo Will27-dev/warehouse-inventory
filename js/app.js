@@ -8765,10 +8765,16 @@
   }
   // Saved count sheets live in the activity log (st.audit entries with .gr), which syncs to every device.
   function grSheets(me) {
-    var gone = grGone();
-    return (st.audit || []).filter(function (e) {
-      return e.gr && !gone[e.k] && (!me || e.by === me);
-    });
+    var gone = grGone(),
+      back = grBack();
+    return (st.audit || [])
+      .filter(function (e) {
+        return e.gr && !gone[e.k] && (!me || e.by === me);
+      })
+      .map(function (e) {
+        // A restored sheet never sets quantities again; "Use count sheet for updated Qty" does that.
+        return back[e.k] ? Object.assign({}, e, { gr: Object.assign({}, e.gr, { noQty: true }) }) : e;
+      });
   }
   // Save for later: a new count is kept on the person's profile (grSaved) until they continue or delete it.
   function grSavedL() {
@@ -8837,11 +8843,16 @@
   });
   // Deleted count sheets and transfers stay in the shared log; list them (view only), newest first.
   function grDelHtml() {
-    var rows = (st.audit || [])
+    var gone = grGone(),
+      seen = {},
+      rows = (st.audit || [])
       .filter(function (d) {
-        return d.grdel;
+        return d.grdel && gone[d.grdel];
       })
       .reverse()
+      .filter(function (d) {
+        return !seen[d.grdel] && (seen[d.grdel] = 1); // deleted again after a restore: list it once
+      })
       .map(function (d) {
         var sh = (st.audit || []).find(function (e) {
             return e.gr && e.k === d.grdel;
@@ -8861,6 +8872,7 @@
           '</td><td class="ph">' + g.order.length + (g.order.length === 1 ? " item, " : " items, ") + tot + " total</td><td>" +
           esc(whoName(d.by)) + "</td><td>" + dvWhen(d.ts) + '</td><td class="act">' +
           (sh ? '<button type="button" data-grview="' + esc(sh.k) + '">View</button>' : "") +
+          (sh && can("greens") ? '<button type="button" data-grundel="' + esc(sh.k) + '">Restore</button>' : "") +
           "</td></tr>"
         );
       })
@@ -8872,20 +8884,54 @@
       "del",
       "Deleted",
       all > 3 ? "last 3 of " + all : all + " deleted",
-      "The most recently deleted count sheets and transfers. They no longer count toward stock.",
+      "The most recently deleted count sheets and transfers. They no longer count toward stock. Restore puts a count sheet back without changing quantities.",
       '<div class="tw"><table class="sumtbl grsheets"><thead><tr><th>What</th><th>Items</th><th>Deleted By</th><th>Deleted</th><th></th></tr></thead><tbody>' +
         rows.join("") +
         "</tbody></table></div>"
     );
   }
   // Deleting a count sheet or transfer adds an entry naming it (.grdel), because the shared log is add-only.
+  // Restoring a count sheet adds one too (.grundel); the newest of the two wins.
   function grGone() {
-    var g = {};
+    var t = {},
+      g = {};
     (st.audit || []).forEach(function (e) {
-      if (e.grdel) g[e.grdel] = 1;
+      var k = e.grdel || e.grundel;
+      if (k && !(t[k] > e.ts)) {
+        t[k] = e.ts;
+        if (e.grdel) g[k] = 1;
+        else delete g[k];
+      }
     });
     return g;
   }
+  function grBack() {
+    var b = {};
+    (st.audit || []).forEach(function (e) {
+      if (e.grundel) b[e.grundel] = 1;
+    });
+    return b;
+  }
+  // Restore a deleted count sheet to Count Sheets. Quantities stay as they are until someone uses it.
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-grundel]");
+    if (!b) return;
+    if (!can("greens")) return deny("restore Greens count sheets");
+    var k = b.dataset.grundel,
+      sh = (st.audit || []).find(function (e) {
+        return e.gr && e.k === k;
+      });
+    if (!sh || !grGone()[k]) {
+      renderGr();
+      return toast("That count sheet is already back in Count Sheets.");
+    }
+    var what = "the " + sh.gr.site + " count sheet from " + dvWhen(sh.ts);
+    audit("Greens", "Restored " + what + " (quantities not changed)");
+    st.audit[st.audit.length - 1].grundel = k;
+    save();
+    renderGr();
+    toast("Restored " + what + ". To change quantities, use it with Use count sheet for updated Qty.");
+  });
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("button[data-grdel]");
     if (!b) return;
@@ -11684,7 +11730,7 @@
     if (st.audit.length > 2000) {
       var cut = st.audit.length - 2000;
       st.audit = st.audit.filter(function (e, i) {
-        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.ms || e.pick || e.pa || e.issue || e.issueRes || e.sol;
+        return i >= cut || e.insp || e.inspdel || e.gr || e.gt || e.gn || e.tabs || e.grdel || e.grundel || e.ms || e.pick || e.pa || e.issue || e.issueRes || e.sol;
       });
     }
   }
