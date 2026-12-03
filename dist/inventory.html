@@ -5229,23 +5229,38 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 .grnhsheet .grnh, .grnhsheet .grubtns { padding: 0 14px 12px; margin: 0; }
 .grnh[hidden], .grnhnames[hidden], #grNhStep1[hidden] { display: none; }
 
-/* Section tabs (not Home): on wider screens they get their own full-width row under profile and
-   Manage, so they can be larger and spread out. */
-@media (min-width: 641px) {
+/* Section tabs (not Home). 1240px and wider: one row with profile and Manage on the tab line, larger
+   and spread out. Narrower (641-1239px): the tabs get their own row under profile and Manage, so
+   Home through Greens still fit. */
+@media (min-width: 1240px) {
+  .topbar { padding-top: 12px; }
+  .topnav { gap: 12px; }
+  .topnav button { font-size: 15px; }
+}
+@media (min-width: 1280px) {
+  .topnav button { font-size: 16px; }
+}
+@media (min-width: 1400px) {
+  .topnav { gap: 18px; }
+}
+@media (min-width: 1500px) {
+  .topnav { gap: clamp(24px, 2vw, 56px); }
+  .topnav button { font-size: 17px; }
+}
+@media (min-width: 641px) and (max-width: 1239px) {
   .topbar { row-gap: 8px; }
   .topbar .topnav { grid-column: 1 / -1; grid-row: 2; }
   .profilebtn { grid-column: 2; grid-row: 1; }
   .manage { grid-column: 3; grid-row: 1; }
-  .topnav { gap: clamp(28px, 2.8vw, 64px); }
-  .topnav button { font-size: 17px; }
-}
-/* Narrower laptops and tablets: a little smaller and closer, so Home through Greens still fit on the row. */
-@media (min-width: 641px) and (max-width: 1239px) {
   .topnav { gap: 16px; }
   .topnav button { font-size: 15px; }
 }
 @media (max-width: 640px) {
   .topnav button { font-size: 16px; }
+}
+/* The middle content: wider on big screens, and drawn a little larger there so it's easier on the eyes. */
+@media (min-width: 1240px) {
+  main { max-width: 1560px; zoom: 1.06; }
 }
 /* Manage: the owner/admin door, so it gets a shield and an accent ring. */
 .manage { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--acc1); }
