@@ -5337,10 +5337,10 @@ html:not(.dark) th { background: #C3CDD7; border-bottom-color: #7D8EA0; }
 html:not(.dark) :is(.panel > .head, .grsec > h3, .mgbar h3, .mgpad > h3, .antitle h3, .soladd h3, .pfday h3, dialog form > h2, .railcard h2, .hmleft h2, fieldset > legend, th),
 html:not(.dark) :is(.panel > .head, .grsec > h3, .mgbar h3, .mgpad > h3, .antitle h3, .soladd h3, .pfday h3, dialog form > h2, .railcard h2, .hmleft h2, fieldset > legend, th) * { --mute: #3A4960; }
 html:not(.dark) :is(.dvopt, .soltile, .soladd, .pfdark, .pfacts button) { box-shadow: 0 0 0 1px var(--line); }
-/* Home Shortcuts: a small drop shadow under each, and a little more room between them. */
-.hmside { gap: 24px; }
-.hmside button { box-shadow: 0 3px 8px rgba(19, 35, 63, .16); }
-html.dark .hmside button { box-shadow: 0 3px 10px rgba(0, 0, 0, .4); }
+/* Home Shortcuts: a firm offset shadow down and to the left, with room between them for it. */
+.hmside { gap: 28px; }
+.hmside button { box-shadow: -12px 12px 4px rgba(19, 35, 63, .4); }
+html.dark .hmside button { box-shadow: -12px 12px 4px rgba(0, 0, 0, .55); }
 </style>
     <script>
 /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
