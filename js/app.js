@@ -2058,8 +2058,47 @@
         ? ""
         : '<div class="pksub">' +
           pkProgHtml(p) +
-          '<button type="button" id="pkNewItem">Add item not on the list</button><button type="button" id="pkDiscard">Cancel pick list</button><button type="button" class="primary" id="pkSubmit">Submit pick list</button></div>')
+          '<button type="button" id="pkNewItem">Add item not on the list</button><button type="button" id="pkUpdAll"' +
+          (pkDiffs(p).length ? "" : ' disabled title="Every quantity that can be updated already matches the slip"') +
+          '>Update All QTY</button><button type="button" id="pkDiscard">Cancel pick list</button><button type="button" class="primary" id="pkSubmit">Submit pick list</button></div>')
     );
+  }
+  // Lines whose saved qty differs from the slip's On hand and can be updated (not already ticked).
+  function pkDiffs(p) {
+    return p.rows
+      .map(function (r, j) {
+        return j;
+      })
+      .filter(function (j) {
+        var tg = !p.upd[j] && pkTarget(p.rows[j]),
+          want = pkNum(p.rows[j].oh);
+        return tg && want != null && want !== (Number(tg.q) || 0);
+      });
+  }
+  // Update All QTY: same as ticking Update qty on every line that differs; lines that match stay as they are.
+  function pkUpdAll(p) {
+    if (!can("qty")) return deny("add or edit quantities");
+    var js = pkDiffs(p),
+      cant = p.rows.filter(function (r, j) {
+        var now = pkNow(r);
+        return !p.upd[j] && !pkTarget(r) && now != null && pkNum(r.oh) !== now;
+      }).length,
+      cantTxt = cant ? "\n\n" + cant + (cant === 1 ? " line differs but can't be updated" : " lines differ but can't be updated") + ", because the item is in more than one bin." : "";
+    if (!js.length) return toast("Every quantity that can be updated already matches the slip.");
+    if (!confirm("Update " + js.length + (js.length === 1 ? " quantity" : " quantities") + " to the slip's On hand?\n\nLines that already match are left as they are. Untick Update qty on a line to put it back." + cantTxt)) return;
+    var n = 0;
+    js.forEach(function (j) {
+      var r = p.rows[j],
+        tg = pkTarget(r),
+        want = pkNum(r.oh);
+      if (!tg || want == null || want === (Number(tg.q) || 0)) return; // an earlier line of the same item already set it
+      p.upd[j] = { id: tg.id, old: Number(tg.q) || 0 };
+      adjustQty(tg.id, want - p.upd[j].old, "Pick slip " + ((p.meta && p.meta.no) || p.name));
+      n++;
+    });
+    save();
+    renderPk();
+    toast("Updated " + n + (n === 1 ? " quantity." : " quantities."));
   }
   // What stays in stock once this line's Picked comes off (On hand now − Picked); below 0 is short.
   function pkLeftTd(now, got) {
@@ -2461,6 +2500,7 @@
   $("pkRows").addEventListener("click", function (e) {
     if (e.target.closest("#pkSubmit") && pkPdfs[pkOpen]) pkSubmit(pkPdfs[pkOpen]);
     if (e.target.closest("#pkDiscard") && pkPdfs[pkOpen]) pkDiscard(pkPdfs[pkOpen]);
+    if (e.target.closest("#pkUpdAll") && pkPdfs[pkOpen]) pkUpdAll(pkPdfs[pkOpen]);
     // An item the slip has that the item list doesn't: create it at a location (same form and rules as Add item),
     // filled in from the slip. The bottom button fills it in when only one line is missing.
     var nb = e.target.closest("button[data-pknew], #pkNewItem"),
