@@ -1673,7 +1673,7 @@
     st.side = null;
     st.manage = false;
     ewoMenuOn = false;
-    if (i === 0 && st.sel === "e") st.sel = st.lastSel || "t0";
+    if (i === 0) st.sel = "a"; // the items tab always opens on All Locations
     st.top = i === 0 ? null : i;
     render();
   });
