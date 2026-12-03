@@ -5328,6 +5328,15 @@ html:not(.dark) .dlbtn:not(.on) { background: #fff; }
 /* Light mode home bar: a deeper slate band with a firm outline; Manage sits on it as a light pill. */
 html:not(.dark) .hmbar { background: #BAC6D2; box-shadow: 0 0 0 1px #8E9DAD, 0 12px 28px rgba(19, 35, 63, .12); }
 html:not(.dark) .hmmg { background: var(--panel); }
+/* Light mode darker highlights: page headers become an outlined slate band, section headings sit in outlined slate tags,
+   table headers go slate, and cards that had no edge get one. Text on slate uses a deeper grey so it stays readable. */
+html:not(.dark) .panel > .head { background: #C3CDD7; border-bottom: 0; box-shadow: inset 0 0 0 1px #7D8EA0; }
+html:not(.dark) :is(.grsec > h3, .mgbar h3, .mgpad > h3, .antitle h3, .soladd h3, .pfday h3, dialog form > h2, .railcard h2, .hmleft h2, fieldset > legend) { width: fit-content; padding: 4px 12px; border: 1px solid #7D8EA0; border-radius: 10px; background: #C3CDD7; }
+html:not(.dark) th { background: #C3CDD7; border-bottom-color: #7D8EA0; }
+/* Deeper grey for muted text on the slate (the colour variables sit on every element, so set them on the children too). */
+html:not(.dark) :is(.panel > .head, .grsec > h3, .mgbar h3, .mgpad > h3, .antitle h3, .soladd h3, .pfday h3, dialog form > h2, .railcard h2, .hmleft h2, fieldset > legend, th),
+html:not(.dark) :is(.panel > .head, .grsec > h3, .mgbar h3, .mgpad > h3, .antitle h3, .soladd h3, .pfday h3, dialog form > h2, .railcard h2, .hmleft h2, fieldset > legend, th) * { --mute: #3A4960; }
+html:not(.dark) :is(.dvopt, .soltile, .soladd, .pfdark, .pfacts button) { box-shadow: 0 0 0 1px var(--line); }
 </style>
     <script>
 /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
