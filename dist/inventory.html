@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-y/qo6f17JZHzpl704fXVzi/aEpmCbCnEoR4BUfzIs4M=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-Z5w0+3E3sZWnRmKojUr/pHFreTOl/JhI6NbjgCT5eQQ=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1244,14 +1244,15 @@ dialog input[readonly] {
   min-height: 46vh;
 }
 .dlbtns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
 }
 .dlbtn {
-  padding: 16px 36px;
-  font-size: 17px;
+  padding: 30px 24px;
+  font-size: 18px;
   font-weight: 700;
   border-radius: 14px;
   border: 2px solid var(--line);
@@ -3096,10 +3097,10 @@ main > section:not([hidden]),
    ===================================================================== */
 :root, :root * {
   /* palette: Ledger (navy, cobalt, rust on blue-grey paper) */
-  --page:#E6ECEF;   /* page behind the app */
+  --page:#CCD5DE;   /* page behind the app */
   --char:#13233F;   /* sidebar, dark tags and buttons */
-  --canvas:#E6ECEF; /* main page background */
-  --tile:#F7F9FA;   /* controls on the canvas */
+  --canvas:#CCD5DE; /* main page background */
+  --tile:#E1E7ED;   /* controls on the canvas */
   --acc1:#C2410C;   /* main accent: actions, selected tab (deep orange: AA as text on white and under white text) */
   --acc2:#B33D17;   /* second accent: attention */
   --on-acc:#fff;    /* text on acc1 / acc2 */
@@ -3108,12 +3109,12 @@ main > section:not([hidden]),
   --acc1-hover: color-mix(in srgb, var(--acc1) 82%, #000);
   --acc1-soft: color-mix(in srgb, var(--acc1) 16%, #fff);
   --on-dark:#F7F9FA; --on-dark-mute:#9FB0C4;
-  --bg:var(--canvas); --panel:#F7F9FA; --ink:#13233F; --mute:#4A5A72; --line:#C9D3DC; --head:#fff;
+  --bg:var(--canvas); --panel:#ECF0F4; --ink:#13233F; --mute:#4A5A72; --line:#AAB7C4; --head:#DCE3EA;
   --side:var(--char); --side2:var(--char); --side-ink:var(--on-dark); --side-mute:var(--on-dark-mute);
   --btn:var(--char); --btn-ink:#fff; --tab:var(--char); --warn:#B33D17; --shadow:none;
   --r-lg: 20px;
   --r-md: 16px;
-  --hair: rgba(19, 35, 63, .14);
+  --hair: rgba(19, 35, 63, .2);
 }
 
 /* App frame on the tinted page */
@@ -5179,6 +5180,22 @@ html.dark .grsprout { --g: #5FD68C; }
 .railtips li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 2px; background: var(--acc1); }
 .railtips li:first-child::before { top: 12px; }
 .railrack { flex: 0 1 33vh; min-height: 0; width: 100%; margin-top: auto; }
+/* Delivery Locations: the route map takes the tips' place, and shrinks to fit short screens. */
+.dlroute, .rail.onmap .railtips, .rail.onmap .railrack { display: none; }
+.rail.onmap .dlroute { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+.dlroute h2 { display: flex; align-items: center; gap: 8px; }
+.dlroute h2 svg { color: var(--acc1); flex: none; }
+#dlRouteMap { flex: 0 1 auto; min-height: 0; display: flex; }
+#dlRouteMap svg { width: 100%; height: auto; max-height: 100%; min-height: 0; }
+#dlRouteMap .rd { fill: none; stroke: var(--line); stroke-width: 20; stroke-linecap: round; }
+#dlRouteMap .rdl { fill: none; stroke: var(--panel); stroke-width: 2; stroke-dasharray: 8 10; }
+#dlRouteMap .shed { fill: none; stroke: var(--ink); stroke-opacity: .38; stroke-width: 2; stroke-linejoin: round; }
+#dlRouteMap rect { fill: var(--panel); stroke: var(--line); }
+#dlRouteMap text { fill: var(--ink); font-size: 14px; font-weight: 700; }
+#dlRouteMap .pin { stroke: var(--panel); stroke-width: 4; }
+#dlRouteMap .dot { fill: #fff; }
+/* Short screens: drop Recent Activity here so the map keeps readable labels. */
+@media (max-height: 1000px) { .rail.onmap .railcard:first-child { display: none; } }
 
 /* ---- Profile: "Your work" tiles, one per job, for Today / Yesterday / All time. Select one to list only your records. ---- */
 .pfday { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
@@ -5278,6 +5295,8 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 /* The middle content: wider on big screens, and drawn a little larger there so it's easier on the eyes. */
 @media (min-width: 1240px) {
   main { max-width: 1560px; zoom: 1.06; }
+  /* Manage fills the room up to the right rail, with a smaller gap before it. */
+  body.onmg main { max-width: none; padding-right: 24px; }
 }
 /* Manage: the owner/admin door, so it gets a shield and an accent ring. */
 .manage { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--acc1); }
@@ -5296,6 +5315,16 @@ html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) s
 .recent b { font-size: 15px; font-variant-numeric: tabular-nums; }
 .recent span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--on-dark-mute); }
 @media (max-width: 640px) { .recent li:nth-child(n+4) { display: none; } } /* phone menu: 3, so Edit tab names stays in view */
+
+/* Light mode: grey panels with outlines so white doesn't wash everything out; inputs and area buttons stay white. */
+html:not(.dark) .panel, html:not(.dark) dialog { box-shadow: 0 0 0 1px var(--line); }
+html:not(.dark) .panel > .head { background: var(--head); border-bottom: 1px solid var(--line); }
+html:not(.dark) input:not([type=checkbox]):not([type=radio]), html:not(.dark) select, html:not(.dark) textarea { background: #fff; border-color: #9AA8B6; }
+html:not(.dark) .dlbtn:not(.on) { background: #fff; }
+@media (max-width: 640px) {
+  .dlbtns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dlbtn { padding: 20px 12px; font-size: 16px; }
+}
 </style>
     <script>
 /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
@@ -6011,6 +6040,7 @@ html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) s
         <aside class="rail" id="rail" aria-label="Recent activity and tips" hidden>
           <section class="railcard"><h2>Recent Activity</h2><ul id="railAct"></ul></section>
           <section class="railcard railtips"><h2>Tips For This Page</h2><ul id="railTips"></ul></section>
+          <section class="railcard dlroute" id="dlRoute"><h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Delivery Route</h2><div id="dlRouteMap"></div></section>
           <svg class="railrack" viewBox="0 0 220 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" class="sv-ink-s" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><path d="M20 10V354M30 10V354M190 10V354M200 10V354M18 10h14M188 10h14"/><path d="M25 18V348M195 18V348" stroke-dasharray="2 9"/><path d="M30 30L20 60M30 90L20 120M30 150L20 180M30 210L20 240M30 270L20 300M200 30L190 60M200 90L190 120M200 150L190 180M200 210L190 240M200 270L190 300"/><path d="M40 110h140v8H40zM40 226h140v8H40zM40 342h140v8H40z"/><path d="M46 62h60v48H46zM76 62v14M112 76h62v34h-62zM143 76v12M48 170h78v56H48zM87 170v16M132 188h44v38h-44zM154 188v12M46 292h52v50H46zM72 292v14M104 280h72v62h-72zM140 280v18"/><path d="M0 356H220"/></g><path class="sv-acc-s" stroke-width="3" stroke-linecap="round" opacity=".55" d="M30 120H190M30 236H190M30 352H190"/></svg>
         </aside>
       </div>
@@ -6221,7 +6251,7 @@ html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) s
         </div>
         <p class="mgmsg" id="pfMsg" role="alert"></p>
         <div class="actions">
-          <span class="sp"></span><button type="button" id="pfCancel">Cancel</button
+          <button type="button" id="pfOut">Log out</button><span class="sp"></span><button type="button" id="pfCancel">Cancel</button
           ><button class="primary" value="save">Save</button>
         </div>
       </form>
@@ -16146,8 +16176,10 @@ var ZXING_Z = [
     ["Problems show here when someone uses App problems? in the left menu.", "Add a note if you like, then tick Resolved.", "The person who reported it sees the note under the bell on their profile."],
   ];
   function renderRail(k) {
-    $("rail").hidden = !(k >= 0 && RAIL_TIPS[k]);
+    var onMap = k === "map";
+    $("rail").hidden = !(onMap || (k >= 0 && RAIL_TIPS[k]));
     if ($("rail").hidden) return;
+    $("rail").classList.toggle("onmap", onMap);
     var mgr = isMgr(),
       me = curEmail(),
       acts = (st.audit || [])
@@ -16164,6 +16196,7 @@ var ZXING_Z = [
           })
           .join("")
       : '<li class="m">Nothing yet. What you do shows up here.</li>';
+    if (onMap) return routeMap();
     $("railTips").innerHTML = RAIL_TIPS[k]
       .map(function (t) {
         return "<li>" + esc(t) + "</li>";
@@ -16235,7 +16268,7 @@ var ZXING_Z = [
     if (!$("solPanel").hidden) renderSol();
     if (tp === 5) renderSummary();
     if (onEwos) renderEwosPage();
-    renderRail(onSide ? -1 : onMg ? 7 + mgOpt : onInv ? 0 : tp);
+    renderRail(onSide ? (st.side === 2 ? "map" : -1) : onMg ? 7 + mgOpt : onInv ? 0 : tp);
     if (!onInv) return;
     var list = m.list,
       vis = list.slice(0, shown);
@@ -19542,6 +19575,45 @@ var ZXING_Z = [
   /* =====================================================================
      Delivery Locations page
      ===================================================================== */
+  // Right rail on wide screens: a winding road with one pin per area, in the area's colour.
+  var ROUTE_SHEDS = [
+    "M0 30V14l10-6v6l10-6v6l10-6v22z",
+    "M0 30V12h22v18zM16 12V0h5v12",
+    "M4 30V8l6-6h8l6 6v22zM0 30h28",
+    "M6 30V4h8v26M14 30V14h10v16M2 30h26",
+    "M0 30V10h28v20M4 10V4h20v6M10 30v-10h8v10",
+  ];
+  function routeMap() {
+    var areas = dl.areas,
+      H = 110 * areas.length + 40,
+      pts = areas.map(function (a, i) {
+        return [i % 2 ? 196 : 84, 70 + i * 110];
+      });
+    if (!areas.length) return ($("dlRouteMap").innerHTML = "");
+    var d = "M" + pts[0][0] + " 0L" + pts[0][0] + " " + pts[0][1];
+    for (var i = 1; i < pts.length; i++)
+      d += "C" + pts[i - 1][0] + " " + (pts[i - 1][1] + 60) + " " + pts[i][0] + " " + (pts[i][1] - 60) + " " + pts[i][0] + " " + pts[i][1];
+    d += "L" + pts[pts.length - 1][0] + " " + H;
+    $("dlRouteMap").innerHTML =
+      '<svg viewBox="0 0 280 ' + H + '" aria-hidden="true"><path class="rd" d="' + d + '"/><path class="rdl" d="' + d + '"/>' +
+      areas
+        .map(function (a, i) {
+          var x = pts[i][0],
+            y = pts[i][1],
+            left = !(i % 2),
+            lx = left ? x + 24 : x - 24,
+            n = a.name.length > 18 ? a.name.slice(0, 17) + "…" : a.name,
+            w = n.length * 8.2 + 20;
+          return (
+            '<path class="shed" transform="translate(' + (left ? 14 : 236) + " " + (y - 18) + ')" d="' + ROUTE_SHEDS[i % ROUTE_SHEDS.length] + '"/>' +
+            '<rect x="' + (left ? lx : lx - w) + '" y="' + (y - 15) + '" width="' + w + '" height="30" rx="15"/>' +
+            '<text x="' + (left ? lx + 10 : lx - 10) + '" y="' + (y + 5) + '" text-anchor="' + (left ? "start" : "end") + '">' + esc(n) + "</text>" +
+            '<circle class="pin" cx="' + x + '" cy="' + y + '" r="13" style="fill:' + esc(a.color || "#6b7280") + '"/><circle class="dot" cx="' + x + '" cy="' + y + '" r="4.5"/>'
+          );
+        })
+        .join("") +
+      "</svg>";
+  }
   function renderMap() {
     document.documentElement.style.setProperty("--tab", "#2f7fd1");
     var n = 0;
@@ -21213,6 +21285,12 @@ var ZXING_Z = [
   $("pfCancel").onclick = function () {
     $("profDlg").close();
   };
+  $("pfOut").onclick = function () {
+    $("profDlg").close();
+    cloudSignOut();
+    render();
+    toast("Signed out.");
+  };
   $("pfUpload").onclick = function () {
     $("pfFile").click();
   };
@@ -21421,6 +21499,7 @@ var ZXING_Z = [
       })
       .join(""));
     hmSet($("hmSide"), SIDES.map(function (x, i) {
+      if (!i) return ""; // Log in: you're already signed in here; Log out is in your profile
       return (
         '<li><button type="button" data-hmside="' + i + '">' + HM_SVG(HM_SIDE[i]) + "<span>" + esc(sname(i)) + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>'
       );

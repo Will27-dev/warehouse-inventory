@@ -474,8 +474,10 @@
     ["Problems show here when someone uses App problems? in the left menu.", "Add a note if you like, then tick Resolved.", "The person who reported it sees the note under the bell on their profile."],
   ];
   function renderRail(k) {
-    $("rail").hidden = !(k >= 0 && RAIL_TIPS[k]);
+    var onMap = k === "map";
+    $("rail").hidden = !(onMap || (k >= 0 && RAIL_TIPS[k]));
     if ($("rail").hidden) return;
+    $("rail").classList.toggle("onmap", onMap);
     var mgr = isMgr(),
       me = curEmail(),
       acts = (st.audit || [])
@@ -492,6 +494,7 @@
           })
           .join("")
       : '<li class="m">Nothing yet. What you do shows up here.</li>';
+    if (onMap) return routeMap();
     $("railTips").innerHTML = RAIL_TIPS[k]
       .map(function (t) {
         return "<li>" + esc(t) + "</li>";
@@ -563,7 +566,7 @@
     if (!$("solPanel").hidden) renderSol();
     if (tp === 5) renderSummary();
     if (onEwos) renderEwosPage();
-    renderRail(onSide ? -1 : onMg ? 7 + mgOpt : onInv ? 0 : tp);
+    renderRail(onSide ? (st.side === 2 ? "map" : -1) : onMg ? 7 + mgOpt : onInv ? 0 : tp);
     if (!onInv) return;
     var list = m.list,
       vis = list.slice(0, shown);
@@ -3870,6 +3873,45 @@
   /* =====================================================================
      Delivery Locations page
      ===================================================================== */
+  // Right rail on wide screens: a winding road with one pin per area, in the area's colour.
+  var ROUTE_SHEDS = [
+    "M0 30V14l10-6v6l10-6v6l10-6v22z",
+    "M0 30V12h22v18zM16 12V0h5v12",
+    "M4 30V8l6-6h8l6 6v22zM0 30h28",
+    "M6 30V4h8v26M14 30V14h10v16M2 30h26",
+    "M0 30V10h28v20M4 10V4h20v6M10 30v-10h8v10",
+  ];
+  function routeMap() {
+    var areas = dl.areas,
+      H = 110 * areas.length + 40,
+      pts = areas.map(function (a, i) {
+        return [i % 2 ? 196 : 84, 70 + i * 110];
+      });
+    if (!areas.length) return ($("dlRouteMap").innerHTML = "");
+    var d = "M" + pts[0][0] + " 0L" + pts[0][0] + " " + pts[0][1];
+    for (var i = 1; i < pts.length; i++)
+      d += "C" + pts[i - 1][0] + " " + (pts[i - 1][1] + 60) + " " + pts[i][0] + " " + (pts[i][1] - 60) + " " + pts[i][0] + " " + pts[i][1];
+    d += "L" + pts[pts.length - 1][0] + " " + H;
+    $("dlRouteMap").innerHTML =
+      '<svg viewBox="0 0 280 ' + H + '" aria-hidden="true"><path class="rd" d="' + d + '"/><path class="rdl" d="' + d + '"/>' +
+      areas
+        .map(function (a, i) {
+          var x = pts[i][0],
+            y = pts[i][1],
+            left = !(i % 2),
+            lx = left ? x + 24 : x - 24,
+            n = a.name.length > 18 ? a.name.slice(0, 17) + "…" : a.name,
+            w = n.length * 8.2 + 20;
+          return (
+            '<path class="shed" transform="translate(' + (left ? 14 : 236) + " " + (y - 18) + ')" d="' + ROUTE_SHEDS[i % ROUTE_SHEDS.length] + '"/>' +
+            '<rect x="' + (left ? lx : lx - w) + '" y="' + (y - 15) + '" width="' + w + '" height="30" rx="15"/>' +
+            '<text x="' + (left ? lx + 10 : lx - 10) + '" y="' + (y + 5) + '" text-anchor="' + (left ? "start" : "end") + '">' + esc(n) + "</text>" +
+            '<circle class="pin" cx="' + x + '" cy="' + y + '" r="13" style="fill:' + esc(a.color || "#6b7280") + '"/><circle class="dot" cx="' + x + '" cy="' + y + '" r="4.5"/>'
+          );
+        })
+        .join("") +
+      "</svg>";
+  }
   function renderMap() {
     document.documentElement.style.setProperty("--tab", "#2f7fd1");
     var n = 0;
@@ -5541,6 +5583,12 @@
   $("pfCancel").onclick = function () {
     $("profDlg").close();
   };
+  $("pfOut").onclick = function () {
+    $("profDlg").close();
+    cloudSignOut();
+    render();
+    toast("Signed out.");
+  };
   $("pfUpload").onclick = function () {
     $("pfFile").click();
   };
@@ -5749,6 +5797,7 @@
       })
       .join(""));
     hmSet($("hmSide"), SIDES.map(function (x, i) {
+      if (!i) return ""; // Log in: you're already signed in here; Log out is in your profile
       return (
         '<li><button type="button" data-hmside="' + i + '">' + HM_SVG(HM_SIDE[i]) + "<span>" + esc(sname(i)) + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>'
       );

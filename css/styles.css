@@ -1227,14 +1227,15 @@ dialog input[readonly] {
   min-height: 46vh;
 }
 .dlbtns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
 }
 .dlbtn {
-  padding: 16px 36px;
-  font-size: 17px;
+  padding: 30px 24px;
+  font-size: 18px;
   font-weight: 700;
   border-radius: 14px;
   border: 2px solid var(--line);
@@ -3079,10 +3080,10 @@ main > section:not([hidden]),
    ===================================================================== */
 :root, :root * {
   /* palette: Ledger (navy, cobalt, rust on blue-grey paper) */
-  --page:#E6ECEF;   /* page behind the app */
+  --page:#CCD5DE;   /* page behind the app */
   --char:#13233F;   /* sidebar, dark tags and buttons */
-  --canvas:#E6ECEF; /* main page background */
-  --tile:#F7F9FA;   /* controls on the canvas */
+  --canvas:#CCD5DE; /* main page background */
+  --tile:#E1E7ED;   /* controls on the canvas */
   --acc1:#C2410C;   /* main accent: actions, selected tab (deep orange: AA as text on white and under white text) */
   --acc2:#B33D17;   /* second accent: attention */
   --on-acc:#fff;    /* text on acc1 / acc2 */
@@ -3091,12 +3092,12 @@ main > section:not([hidden]),
   --acc1-hover: color-mix(in srgb, var(--acc1) 82%, #000);
   --acc1-soft: color-mix(in srgb, var(--acc1) 16%, #fff);
   --on-dark:#F7F9FA; --on-dark-mute:#9FB0C4;
-  --bg:var(--canvas); --panel:#F7F9FA; --ink:#13233F; --mute:#4A5A72; --line:#C9D3DC; --head:#fff;
+  --bg:var(--canvas); --panel:#ECF0F4; --ink:#13233F; --mute:#4A5A72; --line:#AAB7C4; --head:#DCE3EA;
   --side:var(--char); --side2:var(--char); --side-ink:var(--on-dark); --side-mute:var(--on-dark-mute);
   --btn:var(--char); --btn-ink:#fff; --tab:var(--char); --warn:#B33D17; --shadow:none;
   --r-lg: 20px;
   --r-md: 16px;
-  --hair: rgba(19, 35, 63, .14);
+  --hair: rgba(19, 35, 63, .2);
 }
 
 /* App frame on the tinted page */
@@ -5162,6 +5163,22 @@ html.dark .grsprout { --g: #5FD68C; }
 .railtips li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 2px; background: var(--acc1); }
 .railtips li:first-child::before { top: 12px; }
 .railrack { flex: 0 1 33vh; min-height: 0; width: 100%; margin-top: auto; }
+/* Delivery Locations: the route map takes the tips' place, and shrinks to fit short screens. */
+.dlroute, .rail.onmap .railtips, .rail.onmap .railrack { display: none; }
+.rail.onmap .dlroute { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+.dlroute h2 { display: flex; align-items: center; gap: 8px; }
+.dlroute h2 svg { color: var(--acc1); flex: none; }
+#dlRouteMap { flex: 0 1 auto; min-height: 0; display: flex; }
+#dlRouteMap svg { width: 100%; height: auto; max-height: 100%; min-height: 0; }
+#dlRouteMap .rd { fill: none; stroke: var(--line); stroke-width: 20; stroke-linecap: round; }
+#dlRouteMap .rdl { fill: none; stroke: var(--panel); stroke-width: 2; stroke-dasharray: 8 10; }
+#dlRouteMap .shed { fill: none; stroke: var(--ink); stroke-opacity: .38; stroke-width: 2; stroke-linejoin: round; }
+#dlRouteMap rect { fill: var(--panel); stroke: var(--line); }
+#dlRouteMap text { fill: var(--ink); font-size: 14px; font-weight: 700; }
+#dlRouteMap .pin { stroke: var(--panel); stroke-width: 4; }
+#dlRouteMap .dot { fill: #fff; }
+/* Short screens: drop Recent Activity here so the map keeps readable labels. */
+@media (max-height: 1000px) { .rail.onmap .railcard:first-child { display: none; } }
 
 /* ---- Profile: "Your work" tiles, one per job, for Today / Yesterday / All time. Select one to list only your records. ---- */
 .pfday { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
@@ -5261,6 +5278,8 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 /* The middle content: wider on big screens, and drawn a little larger there so it's easier on the eyes. */
 @media (min-width: 1240px) {
   main { max-width: 1560px; zoom: 1.06; }
+  /* Manage fills the room up to the right rail, with a smaller gap before it. */
+  body.onmg main { max-width: none; padding-right: 24px; }
 }
 /* Manage: the owner/admin door, so it gets a shield and an accent ring. */
 .manage { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--acc1); }
@@ -5279,3 +5298,13 @@ html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) s
 .recent b { font-size: 15px; font-variant-numeric: tabular-nums; }
 .recent span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--on-dark-mute); }
 @media (max-width: 640px) { .recent li:nth-child(n+4) { display: none; } } /* phone menu: 3, so Edit tab names stays in view */
+
+/* Light mode: grey panels with outlines so white doesn't wash everything out; inputs and area buttons stay white. */
+html:not(.dark) .panel, html:not(.dark) dialog { box-shadow: 0 0 0 1px var(--line); }
+html:not(.dark) .panel > .head { background: var(--head); border-bottom: 1px solid var(--line); }
+html:not(.dark) input:not([type=checkbox]):not([type=radio]), html:not(.dark) select, html:not(.dark) textarea { background: #fff; border-color: #9AA8B6; }
+html:not(.dark) .dlbtn:not(.on) { background: #fff; }
+@media (max-width: 640px) {
+  .dlbtns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dlbtn { padding: 20px 12px; font-size: 16px; }
+}

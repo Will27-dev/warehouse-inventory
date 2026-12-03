@@ -14,7 +14,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Sans:wght@600;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261204g" />
+    <link rel="stylesheet" href="css/styles.css?v=20261204k" />
     <script src="js/theme.js"></script>
   </head>
   <body>
@@ -717,6 +717,7 @@
         <aside class="rail" id="rail" aria-label="Recent activity and tips" hidden>
           <section class="railcard"><h2>Recent Activity</h2><ul id="railAct"></ul></section>
           <section class="railcard railtips"><h2>Tips For This Page</h2><ul id="railTips"></ul></section>
+          <section class="railcard dlroute" id="dlRoute"><h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Delivery Route</h2><div id="dlRouteMap"></div></section>
           <svg class="railrack" viewBox="0 0 220 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" class="sv-ink-s" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><path d="M20 10V354M30 10V354M190 10V354M200 10V354M18 10h14M188 10h14"/><path d="M25 18V348M195 18V348" stroke-dasharray="2 9"/><path d="M30 30L20 60M30 90L20 120M30 150L20 180M30 210L20 240M30 270L20 300M200 30L190 60M200 90L190 120M200 150L190 180M200 210L190 240M200 270L190 300"/><path d="M40 110h140v8H40zM40 226h140v8H40zM40 342h140v8H40z"/><path d="M46 62h60v48H46zM76 62v14M112 76h62v34h-62zM143 76v12M48 170h78v56H48zM87 170v16M132 188h44v38h-44zM154 188v12M46 292h52v50H46zM72 292v14M104 280h72v62h-72zM140 280v18"/><path d="M0 356H220"/></g><path class="sv-acc-s" stroke-width="3" stroke-linecap="round" opacity=".55" d="M30 120H190M30 236H190M30 352H190"/></svg>
         </aside>
       </div>
@@ -927,7 +928,7 @@
         </div>
         <p class="mgmsg" id="pfMsg" role="alert"></p>
         <div class="actions">
-          <span class="sp"></span><button type="button" id="pfCancel">Cancel</button
+          <button type="button" id="pfOut">Log out</button><span class="sp"></span><button type="button" id="pfCancel">Cancel</button
           ><button class="primary" value="save">Save</button>
         </div>
       </form>
@@ -1220,6 +1221,6 @@
          the page (async); app.js fills in the items when it arrives. The PDF and barcode readers
          load on first use. -->
     <script id="itemsData" src="js/data/items-data.js?v=data-20261128" async fetchpriority="low"></script>
-    <script src="js/app.js?v=20261204g" defer></script>
+    <script src="js/app.js?v=20261204k" defer></script>
   </body>
 </html>
