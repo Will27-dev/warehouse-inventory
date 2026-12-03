@@ -5736,6 +5736,9 @@
     $("hmProf").innerHTML = avatarHtml(sess.email, sess.name) + '<span class="pl">' + esc(nm) + "</span>";
     $("hmProf").title = "Your profile";
     hmSet($("hmNav"), l
+      .filter(function (r) {
+        return r[0] !== 7; // Manage sits under the profile button
+      })
       .map(function (r) {
         return '<button type="button" data-hm="' + r[0] + '">' + esc(r[1]) + "</button>";
       })
@@ -5767,7 +5770,7 @@
       }),
       c = $("hmCard");
     hmKey = r ? r[0] : null;
-    [].forEach.call($("hmNav").children, function (b) {
+    [].forEach.call(document.querySelectorAll(".hmbar [data-hm]"), function (b) {
       b.classList.toggle("on", !!r && b.dataset.hm === String(r[0]));
     });
     var h = r
@@ -5791,11 +5794,11 @@
     }, 160);
   }
   var hmT = 0;
-  $("hmNav").addEventListener("mouseover", function (e) {
+  document.querySelector(".hmbar").addEventListener("mouseover", function (e) {
     var b = e.target.closest("button[data-hm]");
     if (b && b.dataset.hm !== String(hmKey)) hmShow(b.dataset.hm, true);
   });
-  $("hmNav").addEventListener("focusin", function (e) {
+  document.querySelector(".hmbar").addEventListener("focusin", function (e) {
     var b = e.target.closest("button[data-hm]");
     if (b && b.dataset.hm !== String(hmKey)) hmShow(b.dataset.hm, true);
   });

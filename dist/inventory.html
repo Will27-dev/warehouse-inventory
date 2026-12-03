@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-pJQ8LGft+aYBr1wPu/qmQLcdC7Lq5rjqr0fY/Nxzpzk=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-y/qo6f17JZHzpl704fXVzi/aEpmCbCnEoR4BUfzIs4M=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4645,21 +4645,28 @@ html.dark .ldlegal a:hover, html.dark .lglegal a:hover, html.dark .ldnote a:hove
 .hmbar .ldlogo { flex: none; }
 /* Two lines ("Granite City" over "Steel") so the top row stays on one line. */
 .hmbar .ldlogo b { max-width: 6.5em; font-size: 18px; line-height: 1.1; }
-.hmnav { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 4px 8px; }
-.hmnav button { min-height: 44px; padding: 0 clamp(10px, 1.1vw, 18px); border: 0; border-radius: 999px; background: none; color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.hmnav { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 4px; }
+.hmnav button { min-height: 48px; padding: 0 clamp(8px, .8vw, 18px); border: 0; border-radius: 999px; background: none; color: var(--ink); font-family: "Overpass", "Segoe UI", sans-serif; font-size: 17px; font-weight: 800; white-space: nowrap; }
 .hmnav button:hover, .hmnav button.on { background: var(--sel); }
 .hmprof { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 18px 4px 4px; border: 0; border-radius: 999px; background: var(--char); color: #fff; font-weight: 700; white-space: nowrap; }
 .hmprof:hover { background: var(--acc1); color: var(--on-acc); }
 .hmprof .avatar { width: 36px; height: 36px; font-size: 13px; }
+/* Profile on top, Manage under it, on the right of the home bar. */
+.hmme { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.hmmg { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--head); color: var(--ink); font-family: "Overpass", "Segoe UI", sans-serif; font-size: 16px; font-weight: 800; white-space: nowrap; box-shadow: 0 0 0 2px var(--head), 0 0 0 4px var(--acc1); }
+.hmmg svg { flex: none; color: var(--pie4); }
+@media (max-width: 1279px) { .hmnav button { font-size: 15px; padding: 0 6px; } } /* keeps the sections on one line */
+.hmmg:hover, .hmmg.on { background: var(--acc1); color: var(--on-acc); }
+.hmmg:hover svg, .hmmg.on svg, html.dark .hmmg svg { color: currentColor; } /* amber is too faint on the dark bar */
 .hmbody { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; margin: 16px clamp(16px, 4vw, 48px) 24px; }
 .hmleft { padding: 24px 8px 0; }
 .hmleft h1 { margin: 0; font-family: var(--disp); font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -.03em; }
 .hmsub { margin: 12px 0 24px; font-size: 18px; line-height: 1.45; color: var(--mute); }
-.hmsh { margin: 0 0 12px; font-size: 15px; color: var(--mute); }
+.hmsh { margin: 0 0 12px; font-size: 16px; color: var(--mute); }
 .hmside { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
-.hmside button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--head); color: var(--ink); font-size: 15px; font-weight: 700; text-align: left; }
+.hmside button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 0 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--head); color: var(--ink); font-family: "Overpass", "Segoe UI", sans-serif; font-size: 19px; font-weight: 600; text-align: left; }
 .hmside button:hover { border-color: var(--acc1); }
-.hmside svg { flex: none; width: 22px; height: 22px; color: var(--acc1); }
+.hmside svg { flex: none; width: 24px; height: 24px; color: var(--acc1); }
 .hmside .chev { margin-left: auto; width: 18px; height: 18px; color: var(--mute); }
 /* Moving between shortcuts: the pointed-at one slides right a touch, an accent bar grows up its left edge
    and the arrow steps forward, then they ease back as the pointer moves on. */
@@ -4694,8 +4701,8 @@ html.dark .ldlegal a:hover, html.dark .lglegal a:hover, html.dark .ldnote a:hove
 /* Narrow screens have no hover: the sections become cards with their description, under the greeting. */
 @media (max-width: 1099px) {
   .hmbar { position: static; padding: 8px 8px 8px 16px; }
-  .hmnav, .hmright { display: none; }
-  .hmprof { margin-left: auto; }
+  .hmnav, .hmright, .hmmg { display: none; }
+  .hmme { margin-left: auto; }
   .hmbody { grid-template-columns: minmax(0, 1fr); margin: 0 clamp(16px, 4vw, 48px) 32px; }
   .hmleft { padding: 32px 0 0; }
   .hmsub { margin-bottom: 24px; }
@@ -5369,7 +5376,10 @@ html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) s
       <header class="hmbar">
         <div class="ldlogo"><img class="ldmark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" alt="" /><b>Granite City Steel</b></div>
         <nav class="hmnav" id="hmNav" aria-label="Sections"></nav>
-        <button type="button" class="hmprof" id="hmProf"></button>
+        <div class="hmme">
+          <button type="button" class="hmprof" id="hmProf"></button>
+          <button type="button" class="hmmg" data-hm="7"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Manage</button>
+        </div>
       </header>
       <div class="hmbody">
         <div class="hmleft">
@@ -21398,6 +21408,9 @@ var ZXING_Z = [
     $("hmProf").innerHTML = avatarHtml(sess.email, sess.name) + '<span class="pl">' + esc(nm) + "</span>";
     $("hmProf").title = "Your profile";
     hmSet($("hmNav"), l
+      .filter(function (r) {
+        return r[0] !== 7; // Manage sits under the profile button
+      })
       .map(function (r) {
         return '<button type="button" data-hm="' + r[0] + '">' + esc(r[1]) + "</button>";
       })
@@ -21429,7 +21442,7 @@ var ZXING_Z = [
       }),
       c = $("hmCard");
     hmKey = r ? r[0] : null;
-    [].forEach.call($("hmNav").children, function (b) {
+    [].forEach.call(document.querySelectorAll(".hmbar [data-hm]"), function (b) {
       b.classList.toggle("on", !!r && b.dataset.hm === String(r[0]));
     });
     var h = r
@@ -21453,11 +21466,11 @@ var ZXING_Z = [
     }, 160);
   }
   var hmT = 0;
-  $("hmNav").addEventListener("mouseover", function (e) {
+  document.querySelector(".hmbar").addEventListener("mouseover", function (e) {
     var b = e.target.closest("button[data-hm]");
     if (b && b.dataset.hm !== String(hmKey)) hmShow(b.dataset.hm, true);
   });
-  $("hmNav").addEventListener("focusin", function (e) {
+  document.querySelector(".hmbar").addEventListener("focusin", function (e) {
     var b = e.target.closest("button[data-hm]");
     if (b && b.dataset.hm !== String(hmKey)) hmShow(b.dataset.hm, true);
   });

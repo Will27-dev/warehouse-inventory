@@ -14,7 +14,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Overpass:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261204c" />
+    <link rel="stylesheet" href="css/styles.css?v=20261204f" />
     <script src="js/theme.js"></script>
   </head>
   <body>
@@ -82,7 +82,10 @@
       <header class="hmbar">
         <div class="ldlogo"><img class="ldmark" src="img/logo.svg" alt="" /><b>Granite City Steel</b></div>
         <nav class="hmnav" id="hmNav" aria-label="Sections"></nav>
-        <button type="button" class="hmprof" id="hmProf"></button>
+        <div class="hmme">
+          <button type="button" class="hmprof" id="hmProf"></button>
+          <button type="button" class="hmmg" data-hm="7"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Manage</button>
+        </div>
       </header>
       <div class="hmbody">
         <div class="hmleft">
@@ -1217,6 +1220,6 @@
          the page (async); app.js fills in the items when it arrives. The PDF and barcode readers
          load on first use. -->
     <script id="itemsData" src="js/data/items-data.js?v=data-20261128" async fetchpriority="low"></script>
-    <script src="js/app.js?v=20261204c" defer></script>
+    <script src="js/app.js?v=20261204f" defer></script>
   </body>
 </html>
