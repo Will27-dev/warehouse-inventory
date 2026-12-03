@@ -1830,7 +1830,79 @@
   };
   // Problem rows: a black circle on the item # in the slip, and a Problems page after the last page.
   var pkStamp = -1; // row whose circle was just added, so only that one animates
+  // The slip's Picked Qty column ("Picked Qty" header at x 696–722 of the 792pt page); picked amounts are written there.
+  var PK_PICKX = (709 / 792) * 100,
+    PK_INK = "#0a3d91";
+  function pkQtys(p) {
+    var box = $("pkDoc");
+    box.querySelectorAll(".pkqty").forEach(function (el) {
+      el.remove();
+    });
+    (p.rows || []).forEach(function (r, j) {
+      var v = p.picked[j],
+        pg = box.querySelector('.pkpage[data-pg="' + r.pg + '"]');
+      if (v == null || v === "" || !pg) return;
+      var s = document.createElement("span");
+      s.className = "pkqty";
+      s.textContent = v;
+      s.style.cssText = "left:" + PK_PICKX + "%;top:" + (r.box[1] + r.box[3] / 2) + "%";
+      pg.appendChild(s);
+    });
+  }
+  // The slip PDF with each picked amount written in its Picked Qty column, as a PDF to print.
+  async function pkSlipPdf(bytes, s) {
+    var lib = await loadPdfJs(),
+      doc = await lib.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true, isEvalSupported: false, verbosity: 0, wasmUrl: WASM_BASE }).promise,
+      rows = (await pkParse(doc)).rows,
+      imgs = [];
+    if (
+      rows.length !== s.rows.length ||
+      rows.some(function (r, j) {
+        return r.n !== s.rows[j].n;
+      })
+    )
+      throw new Error("The saved slip doesn't match this pick list, so it can't be filled in.");
+    for (var i = 1; i <= doc.numPages; i++) {
+      var pg = await doc.getPage(i),
+        v1 = pg.getViewport({ scale: 1 }),
+        vp = pg.getViewport({ scale: 2 }),
+        cv = document.createElement("canvas");
+      cv.width = Math.round(vp.width);
+      cv.height = Math.round(vp.height);
+      var cx = cv.getContext("2d");
+      cx.fillStyle = "#fff";
+      cx.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: cx, viewport: vp, intent: "print" }).promise;
+      cx.fillStyle = PK_INK;
+      cx.font = "bold " + Math.round(cv.width * 0.014) + "px Arial, sans-serif";
+      cx.textAlign = "center";
+      cx.textBaseline = "middle";
+      rows.forEach(function (r, j) {
+        var v = s.picked[j];
+        if (r.pg === i && v != null && v !== "") cx.fillText(v, (cv.width * PK_PICKX) / 100, (cv.height * (r.box[1] + r.box[3] / 2)) / 100);
+      });
+      var jb = await new Promise(function (res) {
+        cv.toBlob(res, "image/jpeg", 0.9);
+      });
+      imgs.push({ w: cv.width, h: cv.height, pw: Math.round(v1.width * 100) / 100, ph: Math.round(v1.height * 100) / 100, jpg: new Uint8Array(await jb.arrayBuffer()) });
+    }
+    return imgPdfBytes(imgs);
+  }
+  // Submitted pick lists keep their slip PDF in the cloud (pick.pdf); older ones have none.
+  async function pkPrint(k) {
+    var e = pkLatest(k),
+      s = e && e.pick;
+    if (!s || !s.pdf) return toast("This pick list was submitted before slips were saved, so it can't be printed.");
+    toast("Filling in the pick slip…");
+    try {
+      var blob = await sbDownload("inspection-pdfs", s.pdf);
+      tpShow(await pkSlipPdf(await blob.arrayBuffer(), s), "Pick slip " + String(s.no || s.name).replace(/\.pdf$/i, ""), false);
+    } catch (x) {
+      toast(x.message || "The pick slip could not be filled in.");
+    }
+  }
   function pkMarks(p) {
+    pkQtys(p);
     var box = $("pkDoc");
     box.querySelectorAll(".pkmark, .pkprobs").forEach(function (el) {
       el.remove();
@@ -1907,8 +1979,9 @@
             return (
               "<tr" + (p.prob[j] != null ? ' class="pkprob"' : "") + '><td data-l="Item #"><b>' +
               esc(r.n) +
-              '</b></td><td data-l="Allocated">' +
+              '</b></td><td data-l="Allocated" class="pkal"><b>' +
               esc(r.alloc) +
+              "</b>" +
               '</td><td data-l="UOM">' +
               esc(r.uom) +
               '</td><td data-l="Deliver to" title="' +
@@ -1932,8 +2005,9 @@
           return (
             "<tr" + (p.prob[j] != null ? ' class="pkprob"' : "") + '><td data-l="Item #"><b>' +
             esc(r.n) +
-            '</b></td><td data-l="Allocated">' +
+            '</b></td><td data-l="Allocated" class="pkal"><b>' +
             esc(r.alloc) +
+            "</b>" +
             '</td><td data-l="UOM">' +
             esc(r.uom) +
             '</td><td data-l="Deliver to" title="' +
@@ -2117,7 +2191,10 @@
         adjustQty(tg.id, -got, "Picked on pick slip " + (no || p.name));
         taken[j] = got;
       });
-    var ts = Date.now();
+    var ts = Date.now(),
+      k = nid("a"),
+      // shortcut: kept under sheets/ because staff may already add files there (storage rules); give pick slips their own folder rule if that changes.
+      pdf = cloudOn() && p.file ? "sheets/picks/" + k + ".pdf" : "";
     if (!st.audit) st.audit = [];
     st.audit.push({
       ts: ts,
@@ -2129,8 +2206,9 @@
         p.rows.length +
         (p.rows.length === 1 ? " line" : " lines") +
         (probs ? ", " + probs + (probs === 1 ? " problem" : " problems") : ""),
-      k: nid("a"),
+      k: k,
       pick: {
+        pdf: pdf,
         no: no,
         date: (p.meta && p.meta.date) || "",
         name: p.name,
@@ -2147,6 +2225,11 @@
       },
     });
     save();
+    // Add only (no x-upsert), like inspection sheet pages: staff may add files there but not replace them.
+    if (pdf)
+      sbFetch("/storage/v1/object/inspection-pdfs/" + sbPath(pdf), { method: "POST", headers: { "Content-Type": "application/pdf" }, body: p.file }).catch(function (x) {
+        toast("The pick slip PDF didn't reach the cloud, so it can't be printed later: " + x.message);
+      });
     p.sent = ts;
     // Show on-hand as it was before the pick, so Left after pick isn't counted twice.
     p.rows.forEach(function (r, j) {
@@ -2217,11 +2300,15 @@
       pkRowsHtml(p, pkSub.editing ? "edit" : true) +
       (Object.keys(p.prob).length ? '<section class="pkprobs">' + pkProbsHtml(p) + "</section>" : "");
     $("pkSubEdit").hidden = pkSub.editing || !can("pkedit");
+    $("pkSubPrint").hidden = pkSub.editing || !s.pdf;
     $("pkSubSave").hidden = $("pkSubCancel").hidden = !pkSub.editing;
     $("pkSubClose").hidden = pkSub.editing;
   }
   $("pkSubClose").onclick = function () {
     $("pkSubDlg").close();
+  };
+  $("pkSubPrint").onclick = function () {
+    pkPrint(pkSub.k);
   };
   $("pkSubEdit").onclick = function () {
     if (!can("pkedit")) return;
@@ -2282,8 +2369,8 @@
     $("pkDlg").showModal();
   });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-pkview]");
-    if (b) pkViewSub(b.dataset.pkview);
+    var b = e.target.closest("button[data-pkview], button[data-pkprint]");
+    if (b) b.dataset.pkview ? pkViewSub(b.dataset.pkview) : pkPrint(b.dataset.pkprint);
   });
   function renderPk() {
     var p = pkPdfs[pkOpen];
@@ -2397,11 +2484,20 @@
     if (t >= 0) locFill(TABS[t].g, t);
     f.d.focus();
   });
+  // A mouse wheel over a focused Picked box would change the number: let go of the box so the page scrolls instead.
+  document.addEventListener(
+    "wheel",
+    function (e) {
+      if (e.target === document.activeElement && e.target.matches("input[data-pk]")) e.target.blur();
+    },
+    { passive: true }
+  );
   $("pkRows").addEventListener("input", function (e) {
     var p = pkPdfs[pkOpen];
     if (p && e.target.dataset.pk) {
       p.picked[e.target.dataset.pk] = e.target.value;
       if ($("pkProg")) $("pkProg").outerHTML = pkProgHtml(p);
+      pkQtys(p);
       var r = p.rows[e.target.dataset.pk],
         td = e.target.closest("tr").querySelector('[data-l="Left after pick"]');
       if (td) td.outerHTML = pkLeftTd("now" in r ? r.now : pkNow(r), pkNum(e.target.value));
@@ -4306,19 +4402,32 @@
   function renderContacts() {
     document.documentElement.style.setProperty("--tab", "#f5b335");
     $("ctTitle").textContent = sname(1);
-    var list = st.contacts.slice().sort(function (a, b) {
-      return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+    // Grouped by department (A to Z, spelling and case ignored), names A to Z inside; no department last.
+    var dk = function (c) {
+        return String(c.dept || "").trim().toLowerCase();
+      },
+      list = st.contacts.slice().sort(function (a, b) {
+        var x = dk(a),
+          y = dk(b);
+        if (x !== y) return !x ? 1 : !y ? -1 : x < y ? -1 : 1;
+        return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+      }),
+      cnt = {};
+    list.forEach(function (c) {
+      cnt[dk(c)] = (cnt[dk(c)] || 0) + 1;
     });
     $("ctN").textContent = list.length;
     $("ctWrap").hidden = !list.length;
     $("ctEmpty").hidden = !!list.length;
     $("ctRows").innerHTML = list
-      .map(function (c) {
+      .map(function (c, i) {
+        var g = dk(c);
         return (
+          (i && dk(list[i - 1]) === g
+            ? ""
+            : '<tr class="ctgrp"><th colspan="5" scope="colgroup">' + (g ? esc(String(c.dept).trim()) : "No Department") + "<span>" + cnt[g] + "</span></th></tr>") +
           '<tr><td class="cname">' +
           esc(c.name) +
-          "</td><td>" +
-          (esc(c.dept) || "–") +
           '</td><td class="ph">' +
           (esc(c.phone) || "–") +
           '</td><td class="ph">' +
@@ -5276,7 +5385,9 @@
               dvWhen(e.ts) +
               '</td><td class="act"><button type="button" data-pkview="' +
               esc(e.k) +
-              '">View</button></td></tr>'
+              '">View</button>' +
+              (pkLatest(e.k).pick.pdf ? '<button type="button" data-pkprint="' + esc(e.k) + '">Print</button>' : "") +
+              "</td></tr>"
             );
           })
           .join("") +
@@ -5430,19 +5541,7 @@
         (profOf(sess.email).bio
           ? '<div class="lgbio">' + esc(profOf(sess.email).bio) + "</div>"
           : "") +
-        '</div><div class="lgcan"><h3>What You Can Do</h3><ul>' +
-        PERMS.map(function (k) {
-          var y = can(k[0]);
-          return (
-            '<li class="' + (y ? "yes" : "no") + '">' +
-            (y ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>') +
-            "<span>" +
-            esc(k[1]) +
-            (y ? "" : "<small>Ask a manager if you need this.</small>") +
-            "</span></li>"
-          );
-        }).join("") +
-        '</ul></div><div class="lgbtns">' +
+        '</div><div class="lgbtns">' +
         '<button id="lgProfile">Edit profile</button>' +
         (isMgr() ? '<button id="lgManage" class="lgmg">Open Manage</button>' : "") +
         '<span class="sp"></span><button id="lgOut">Sign out</button></div>' +
@@ -6915,6 +7014,7 @@
               (e.pick && pkLatest(e.k) !== e ? ' <span class="m">(edited)</span>' : "") +
               "</span>" +
               (e.pick ? '<button type="button" data-pkview="' + esc(e.k) + '">View</button>' : "") +
+              (e.pick && pkLatest(e.k).pick.pdf ? '<button type="button" data-pkprint="' + esc(e.k) + '">Print</button>' : "") +
               "</li>"
             );
           })

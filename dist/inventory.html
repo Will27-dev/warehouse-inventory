@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-gTJ61NQVpdwOoheLvNgoNsi/ZOQNOhmBwtcor1EERSM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-TIx8pYj7Cy8a+ZVroE3oTzQPnkfXa7wuSnUYBqbnE9U=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1526,6 +1526,25 @@ dialog input[readonly] {
 .cttbl td.ph {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+/* One heading row per department, with how many contacts it has. */
+.cttbl tr.ctgrp th {
+  padding-top: 24px;
+  padding-bottom: 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  text-transform: none !important; /* beats the all-caps th rule */
+  letter-spacing: 0 !important;
+}
+.cttbl tr.ctgrp th span {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mute);
 }
 .topbar {
   display: grid;
@@ -3596,6 +3615,9 @@ body:not(.ontop):not(.onside):not(.onsum) #panel .scroll { max-height: none; }
 .pktab th { width: auto; position: static; background: none; text-transform: none; letter-spacing: 0; font-size: 13px; text-align: left; font-weight: 590; color: var(--mute); padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
 .pktab td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .pktab td .m { color: var(--mute); }
+/* Allocated: the number to pick, so it reads first on the row. */
+.pktab td.pkal b { display: inline-block; min-width: 44px; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--acc1) 16%, transparent); box-shadow: inset 0 0 0 2px var(--acc1); color: var(--ink); font-size: 18px; font-weight: 800; text-align: center; }
+@media (max-width: 640px) { .pktab td.pkal b { align-self: flex-start; } }
 .pktab input { width: 60px; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--head); color: var(--ink); font: inherit; }
 .pktab input:focus-visible { border-color: var(--acc1); }
 @media (max-width: 1240px) { .pksplit { grid-template-columns: minmax(0, 1fr); } .pkdocwrap { max-width: 820px; } }
@@ -3619,7 +3641,9 @@ body:not(.ontop):not(.onside):not(.onsum) #panel .scroll { max-height: none; }
 .pacard .pksub { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; }
 .pacard .pksub .m { color: var(--mute); }
 @media (max-width: 640px) { .patab td.pal { grid-column: 1 / -1; } .papick select { flex: 1 1 100%; } }
-.pkpage { position: relative; }
+.pkpage { position: relative; container-type: inline-size; }
+/* A picked amount written in the slip's Picked Qty column, sized to the page like the printed one. */
+.pkqty { position: absolute; transform: translate(-50%, -50%); color: #0a3d91; font: 700 1.4cqw/1 Arial, sans-serif; pointer-events: none; }
 .pkpage canvas { display: block; }
 .pkmark { position: absolute; border: 2.5px solid #000; border-radius: 50%; pointer-events: none; }
 .pkprobs { background: #fff; color: #111; border-radius: 10px; padding: 24px 28px; aspect-ratio: 792 / 612; overflow-wrap: anywhere; }
@@ -3637,6 +3661,8 @@ dialog.pksubdlg { width: min(760px, calc(100vw - 24px)); }
 .pksubdlg .pkprobs { aspect-ratio: auto; margin-top: 16px; }
 .mglist li button { margin-left: auto; flex: none; padding: 0 14px; border-radius: 999px; background: var(--head); color: var(--ink); border: 1px solid var(--line); font: inherit; font-weight: 590; cursor: pointer; min-height: 44px; }
 .mglist li button:hover { border-color: var(--acc1); }
+.mglist li button + button { margin-left: 8px; }
+@media (max-width: 640px) { .mglist li { flex-wrap: wrap; align-items: center; } .mglist time { width: 100%; } .mglist li > span { flex: 1 1 100%; } }
 #pkOkBody p { margin: 0 0 10px; }
 #pkOkBody .m { color: var(--mute); font-size: 14px; }
 .pkwarn b { color: var(--ink); }
@@ -3687,23 +3713,13 @@ dialog[open]::backdrop { animation: bdIn .22s ease-out; }
 #lgForm .lgsubmit { min-height: 48px; border: 0; border-radius: 999px; font-size: 16px; }
 
 /* Login: signed-in account */
-.lgacct { width: min(820px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; }
+.lgacct { width: min(820px, 100%); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; }
 .lgprof { gap: 18px; margin: 0; }
 .lgname { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
 .lgnick { font-size: 14px; margin-top: 2px; }
 .lgmail { margin: 10px 0 0; font-size: 14px; overflow-wrap: anywhere; }
 .lgrole { display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 999px; background: var(--char); color: var(--acc1); font-size: 13px; font-weight: 650; }
 .lgbio { margin-top: 16px; max-width: 60ch; }
-.lgcan { padding: 20px 22px; border-radius: var(--r-md); background: var(--head); }
-.lgcan h3 { margin: 0 0 10px; font-size: 16px; font-weight: 650; }
-.lgcan ul { list-style: none; margin: 0; padding: 0; }
-.lgcan li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
-.lgcan li:first-child { border-top: 0; }
-.lgcan li svg { flex: none; width: 26px; height: 26px; padding: 4px; border-radius: 999px; }
-.lgcan li.yes svg { background: var(--acc1); color: var(--char); }
-.lgcan li.no { color: var(--mute); }
-.lgcan li.no svg { background: var(--line); color: var(--mute); }
-.lgcan li small { display: block; font-size: 13px; }
 .lgbtns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
 .lgbtns .sp { flex: 1; }
 .lgbtns button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--head); color: var(--ink); font: inherit; font-weight: 590; cursor: pointer; }
@@ -3713,7 +3729,6 @@ dialog[open]::backdrop { animation: bdIn .22s ease-out; }
 #lgOut { background: none; border-color: transparent; color: var(--warn); }
 #lgOut:hover { border-color: var(--warn); }
 @media (max-width: 720px) {
-  .lgacct { grid-template-columns: minmax(0, 1fr); }
   .lgbtns .sp { display: none; }
 }
 
@@ -3863,7 +3878,7 @@ html body:not(.ontop):not(.onside):not(.onsum) #panel tbody td.loc { border-left
 
 /* Text on cobalt / rust stays readable */
 .side :focus-visible { outline-color: #fff !important; }
-.dvic, .dvchip.submitted, .dvcard.on, .dvcard.on .dvloc, .pfacts button[aria-selected="true"] .c, .lgcan li.yes svg { color: var(--on-acc); }
+.dvic, .dvchip.submitted, .dvcard.on, .dvcard.on .dvloc, .pfacts button[aria-selected="true"] .c { color: var(--on-acc); }
 .dvopt:nth-child(4) .dvic, .dvchip.draft, .dvchip.loading, .lgbtns .lgmg { color: #fff; }
 .mgnav button.on .mgic { background: var(--acc1); color: var(--on-acc); border-color: var(--acc1); }
 .dvopt:hover, .dvcard:hover, .pfacts button:hover { box-shadow: 0 0 0 2px var(--acc1); }
@@ -5697,7 +5712,6 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
                 <thead>
                   <tr>
                     <th>Name</th>
-                    <th>Department</th>
                     <th>Phone Number</th>
                     <th>Extension</th>
                     <th>Fax Number</th>
@@ -6374,7 +6388,7 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
       <p class="pkmeta" id="pkSubMeta"></p>
       <div id="pkSubBody"></div>
       <div class="actions">
-        <button type="button" id="pkSubEdit" hidden>Edit</button><span class="sp"></span
+        <button type="button" id="pkSubEdit" hidden>Edit</button><button type="button" id="pkSubPrint" hidden>Print</button><span class="sp"></span
         ><button type="button" id="pkSubCancel" hidden>Cancel</button
         ><button type="button" id="pkSubClose">Close</button
         ><button type="button" class="primary" id="pkSubSave" hidden>Save changes</button>
@@ -17414,7 +17428,79 @@ var ZXING_Z = [
   };
   // Problem rows: a black circle on the item # in the slip, and a Problems page after the last page.
   var pkStamp = -1; // row whose circle was just added, so only that one animates
+  // The slip's Picked Qty column ("Picked Qty" header at x 696–722 of the 792pt page); picked amounts are written there.
+  var PK_PICKX = (709 / 792) * 100,
+    PK_INK = "#0a3d91";
+  function pkQtys(p) {
+    var box = $("pkDoc");
+    box.querySelectorAll(".pkqty").forEach(function (el) {
+      el.remove();
+    });
+    (p.rows || []).forEach(function (r, j) {
+      var v = p.picked[j],
+        pg = box.querySelector('.pkpage[data-pg="' + r.pg + '"]');
+      if (v == null || v === "" || !pg) return;
+      var s = document.createElement("span");
+      s.className = "pkqty";
+      s.textContent = v;
+      s.style.cssText = "left:" + PK_PICKX + "%;top:" + (r.box[1] + r.box[3] / 2) + "%";
+      pg.appendChild(s);
+    });
+  }
+  // The slip PDF with each picked amount written in its Picked Qty column, as a PDF to print.
+  async function pkSlipPdf(bytes, s) {
+    var lib = await loadPdfJs(),
+      doc = await lib.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true, isEvalSupported: false, verbosity: 0, wasmUrl: WASM_BASE }).promise,
+      rows = (await pkParse(doc)).rows,
+      imgs = [];
+    if (
+      rows.length !== s.rows.length ||
+      rows.some(function (r, j) {
+        return r.n !== s.rows[j].n;
+      })
+    )
+      throw new Error("The saved slip doesn't match this pick list, so it can't be filled in.");
+    for (var i = 1; i <= doc.numPages; i++) {
+      var pg = await doc.getPage(i),
+        v1 = pg.getViewport({ scale: 1 }),
+        vp = pg.getViewport({ scale: 2 }),
+        cv = document.createElement("canvas");
+      cv.width = Math.round(vp.width);
+      cv.height = Math.round(vp.height);
+      var cx = cv.getContext("2d");
+      cx.fillStyle = "#fff";
+      cx.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: cx, viewport: vp, intent: "print" }).promise;
+      cx.fillStyle = PK_INK;
+      cx.font = "bold " + Math.round(cv.width * 0.014) + "px Arial, sans-serif";
+      cx.textAlign = "center";
+      cx.textBaseline = "middle";
+      rows.forEach(function (r, j) {
+        var v = s.picked[j];
+        if (r.pg === i && v != null && v !== "") cx.fillText(v, (cv.width * PK_PICKX) / 100, (cv.height * (r.box[1] + r.box[3] / 2)) / 100);
+      });
+      var jb = await new Promise(function (res) {
+        cv.toBlob(res, "image/jpeg", 0.9);
+      });
+      imgs.push({ w: cv.width, h: cv.height, pw: Math.round(v1.width * 100) / 100, ph: Math.round(v1.height * 100) / 100, jpg: new Uint8Array(await jb.arrayBuffer()) });
+    }
+    return imgPdfBytes(imgs);
+  }
+  // Submitted pick lists keep their slip PDF in the cloud (pick.pdf); older ones have none.
+  async function pkPrint(k) {
+    var e = pkLatest(k),
+      s = e && e.pick;
+    if (!s || !s.pdf) return toast("This pick list was submitted before slips were saved, so it can't be printed.");
+    toast("Filling in the pick slip…");
+    try {
+      var blob = await sbDownload("inspection-pdfs", s.pdf);
+      tpShow(await pkSlipPdf(await blob.arrayBuffer(), s), "Pick slip " + String(s.no || s.name).replace(/\.pdf$/i, ""), false);
+    } catch (x) {
+      toast(x.message || "The pick slip could not be filled in.");
+    }
+  }
   function pkMarks(p) {
+    pkQtys(p);
     var box = $("pkDoc");
     box.querySelectorAll(".pkmark, .pkprobs").forEach(function (el) {
       el.remove();
@@ -17491,8 +17577,9 @@ var ZXING_Z = [
             return (
               "<tr" + (p.prob[j] != null ? ' class="pkprob"' : "") + '><td data-l="Item #"><b>' +
               esc(r.n) +
-              '</b></td><td data-l="Allocated">' +
+              '</b></td><td data-l="Allocated" class="pkal"><b>' +
               esc(r.alloc) +
+              "</b>" +
               '</td><td data-l="UOM">' +
               esc(r.uom) +
               '</td><td data-l="Deliver to" title="' +
@@ -17516,8 +17603,9 @@ var ZXING_Z = [
           return (
             "<tr" + (p.prob[j] != null ? ' class="pkprob"' : "") + '><td data-l="Item #"><b>' +
             esc(r.n) +
-            '</b></td><td data-l="Allocated">' +
+            '</b></td><td data-l="Allocated" class="pkal"><b>' +
             esc(r.alloc) +
+            "</b>" +
             '</td><td data-l="UOM">' +
             esc(r.uom) +
             '</td><td data-l="Deliver to" title="' +
@@ -17701,7 +17789,10 @@ var ZXING_Z = [
         adjustQty(tg.id, -got, "Picked on pick slip " + (no || p.name));
         taken[j] = got;
       });
-    var ts = Date.now();
+    var ts = Date.now(),
+      k = nid("a"),
+      // shortcut: kept under sheets/ because staff may already add files there (storage rules); give pick slips their own folder rule if that changes.
+      pdf = cloudOn() && p.file ? "sheets/picks/" + k + ".pdf" : "";
     if (!st.audit) st.audit = [];
     st.audit.push({
       ts: ts,
@@ -17713,8 +17804,9 @@ var ZXING_Z = [
         p.rows.length +
         (p.rows.length === 1 ? " line" : " lines") +
         (probs ? ", " + probs + (probs === 1 ? " problem" : " problems") : ""),
-      k: nid("a"),
+      k: k,
       pick: {
+        pdf: pdf,
         no: no,
         date: (p.meta && p.meta.date) || "",
         name: p.name,
@@ -17731,6 +17823,11 @@ var ZXING_Z = [
       },
     });
     save();
+    // Add only (no x-upsert), like inspection sheet pages: staff may add files there but not replace them.
+    if (pdf)
+      sbFetch("/storage/v1/object/inspection-pdfs/" + sbPath(pdf), { method: "POST", headers: { "Content-Type": "application/pdf" }, body: p.file }).catch(function (x) {
+        toast("The pick slip PDF didn't reach the cloud, so it can't be printed later: " + x.message);
+      });
     p.sent = ts;
     // Show on-hand as it was before the pick, so Left after pick isn't counted twice.
     p.rows.forEach(function (r, j) {
@@ -17801,11 +17898,15 @@ var ZXING_Z = [
       pkRowsHtml(p, pkSub.editing ? "edit" : true) +
       (Object.keys(p.prob).length ? '<section class="pkprobs">' + pkProbsHtml(p) + "</section>" : "");
     $("pkSubEdit").hidden = pkSub.editing || !can("pkedit");
+    $("pkSubPrint").hidden = pkSub.editing || !s.pdf;
     $("pkSubSave").hidden = $("pkSubCancel").hidden = !pkSub.editing;
     $("pkSubClose").hidden = pkSub.editing;
   }
   $("pkSubClose").onclick = function () {
     $("pkSubDlg").close();
+  };
+  $("pkSubPrint").onclick = function () {
+    pkPrint(pkSub.k);
   };
   $("pkSubEdit").onclick = function () {
     if (!can("pkedit")) return;
@@ -17866,8 +17967,8 @@ var ZXING_Z = [
     $("pkDlg").showModal();
   });
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-pkview]");
-    if (b) pkViewSub(b.dataset.pkview);
+    var b = e.target.closest("button[data-pkview], button[data-pkprint]");
+    if (b) b.dataset.pkview ? pkViewSub(b.dataset.pkview) : pkPrint(b.dataset.pkprint);
   });
   function renderPk() {
     var p = pkPdfs[pkOpen];
@@ -17981,11 +18082,20 @@ var ZXING_Z = [
     if (t >= 0) locFill(TABS[t].g, t);
     f.d.focus();
   });
+  // A mouse wheel over a focused Picked box would change the number: let go of the box so the page scrolls instead.
+  document.addEventListener(
+    "wheel",
+    function (e) {
+      if (e.target === document.activeElement && e.target.matches("input[data-pk]")) e.target.blur();
+    },
+    { passive: true }
+  );
   $("pkRows").addEventListener("input", function (e) {
     var p = pkPdfs[pkOpen];
     if (p && e.target.dataset.pk) {
       p.picked[e.target.dataset.pk] = e.target.value;
       if ($("pkProg")) $("pkProg").outerHTML = pkProgHtml(p);
+      pkQtys(p);
       var r = p.rows[e.target.dataset.pk],
         td = e.target.closest("tr").querySelector('[data-l="Left after pick"]');
       if (td) td.outerHTML = pkLeftTd("now" in r ? r.now : pkNow(r), pkNum(e.target.value));
@@ -19890,19 +20000,32 @@ var ZXING_Z = [
   function renderContacts() {
     document.documentElement.style.setProperty("--tab", "#f5b335");
     $("ctTitle").textContent = sname(1);
-    var list = st.contacts.slice().sort(function (a, b) {
-      return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+    // Grouped by department (A to Z, spelling and case ignored), names A to Z inside; no department last.
+    var dk = function (c) {
+        return String(c.dept || "").trim().toLowerCase();
+      },
+      list = st.contacts.slice().sort(function (a, b) {
+        var x = dk(a),
+          y = dk(b);
+        if (x !== y) return !x ? 1 : !y ? -1 : x < y ? -1 : 1;
+        return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+      }),
+      cnt = {};
+    list.forEach(function (c) {
+      cnt[dk(c)] = (cnt[dk(c)] || 0) + 1;
     });
     $("ctN").textContent = list.length;
     $("ctWrap").hidden = !list.length;
     $("ctEmpty").hidden = !!list.length;
     $("ctRows").innerHTML = list
-      .map(function (c) {
+      .map(function (c, i) {
+        var g = dk(c);
         return (
+          (i && dk(list[i - 1]) === g
+            ? ""
+            : '<tr class="ctgrp"><th colspan="5" scope="colgroup">' + (g ? esc(String(c.dept).trim()) : "No Department") + "<span>" + cnt[g] + "</span></th></tr>") +
           '<tr><td class="cname">' +
           esc(c.name) +
-          "</td><td>" +
-          (esc(c.dept) || "–") +
           '</td><td class="ph">' +
           (esc(c.phone) || "–") +
           '</td><td class="ph">' +
@@ -20860,7 +20983,9 @@ var ZXING_Z = [
               dvWhen(e.ts) +
               '</td><td class="act"><button type="button" data-pkview="' +
               esc(e.k) +
-              '">View</button></td></tr>'
+              '">View</button>' +
+              (pkLatest(e.k).pick.pdf ? '<button type="button" data-pkprint="' + esc(e.k) + '">Print</button>' : "") +
+              "</td></tr>"
             );
           })
           .join("") +
@@ -21014,19 +21139,7 @@ var ZXING_Z = [
         (profOf(sess.email).bio
           ? '<div class="lgbio">' + esc(profOf(sess.email).bio) + "</div>"
           : "") +
-        '</div><div class="lgcan"><h3>What You Can Do</h3><ul>' +
-        PERMS.map(function (k) {
-          var y = can(k[0]);
-          return (
-            '<li class="' + (y ? "yes" : "no") + '">' +
-            (y ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>') +
-            "<span>" +
-            esc(k[1]) +
-            (y ? "" : "<small>Ask a manager if you need this.</small>") +
-            "</span></li>"
-          );
-        }).join("") +
-        '</ul></div><div class="lgbtns">' +
+        '</div><div class="lgbtns">' +
         '<button id="lgProfile">Edit profile</button>' +
         (isMgr() ? '<button id="lgManage" class="lgmg">Open Manage</button>' : "") +
         '<span class="sp"></span><button id="lgOut">Sign out</button></div>' +
@@ -22499,6 +22612,7 @@ var ZXING_Z = [
               (e.pick && pkLatest(e.k) !== e ? ' <span class="m">(edited)</span>' : "") +
               "</span>" +
               (e.pick ? '<button type="button" data-pkview="' + esc(e.k) + '">View</button>' : "") +
+              (e.pick && pkLatest(e.k).pick.pdf ? '<button type="button" data-pkprint="' + esc(e.k) + '">Print</button>' : "") +
               "</li>"
             );
           })
