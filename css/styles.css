@@ -5308,3 +5308,6 @@ html:not(.dark) .dlbtn:not(.on) { background: #fff; }
   .dlbtns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .dlbtn { padding: 20px 12px; font-size: 16px; }
 }
+/* Light mode home bar: a deeper slate band with a firm outline; Manage sits on it as a light pill. */
+html:not(.dark) .hmbar { background: #BAC6D2; box-shadow: 0 0 0 1px #8E9DAD, 0 12px 28px rgba(19, 35, 63, .12); }
+html:not(.dark) .hmmg { background: var(--panel); }
