@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Security: scripts run only from this site (plus the PDF/barcode readers it unpacks into blob: URLs);
          data goes only to this site and the Supabase project. No inline scripts: build.py hashes the ones in dist. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-GNuXWjj7PvJzy8kCBbS4g466U+Xab1NvzKuIOM75ToA=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'sha256-LTRSn3NG5qY8EvbCNCLZ1rqUSeUpXDa+pdDy8tOW4Ys=' 'sha256-nUAzthOnRdQsyTJf0wzaETl3XTfJTOr2wggh3A/IEEU=' 'sha256-grh6/OGXEMEnKdkGE2ue2i3l0w8uR25HGGTDrRnKedc=' 'sha256-5Q49RCr/UqKU5GXWVejlrw4cI3GA4PHaHs0mjPA3MoM=' 'sha256-HZ1ISkZHDyos+RURLhAk429tCIqBAdIc8hB7AEazsi4=' 'sha256-BUSspnRwcW4yU2ahPW+RWRQUQer0PY56jSIWaxdHIU8=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mkovvhsceckubkdxuemi.supabase.co; connect-src 'self' blob: data: https://mkovvhsceckubkdxuemi.supabase.co; frame-src 'self' blob: https://mkovvhsceckubkdxuemi.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Warehouse Inventory</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDkiIGZpbGw9IiMwZjJhNWMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iI2ZmZiIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjKSIgc3Ryb2tlPSIjMGYyYTVjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YyYTYyZSIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMCA4MEw1MCA5MEwxMDAgODBWMTAwSDB6IiBmaWxsPSIjMWE3ZmQ0IiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xNCA0OGgyMnYzMEgxNHpNNjQgNDhoMjJ2MzBINjR6IiBmaWxsPSIjMWE3ZmQ0Ii8+CiAgICA8cGF0aCBkPSJNMTkgNTN2MjBNMjQgNTN2MjBNMjkgNTN2MjBNNzEgNTN2MjBNNzYgNTN2MjBNODEgNTN2MjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCAzNkw1MCAyNEw2NiAzNlY2MEgzNHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCAyNEw2NiAzNlY2MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTM0IDM2TDUwIDI0TDY2IDM2VjYwSDM0eiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTUwIDI5bDIuNiAyLjYtMi42IDIuNi0yLjYtMi42ek00NCAzNWwyLjYgMi42LTIuNiAyLjYtMi42LTIuNnpNNTYgMzVsMi42IDIuNi0yLjYgMi42LTIuNi0yLjZ6IiBmaWxsPSIjMGYyYTVjIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0zMCA4MFY1N0w1MCA0M0w3MCA1N1Y4MHoiIGZpbGw9IiNmM2UzYzMiLz4KICAgIDxwYXRoIGQ9Ik01MCA0M0w3MCA1N1Y4MEg1MHoiIGZpbGw9IiNlMmM5OWEiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTMwIDgwVjU3TDUwIDQzTDcwIDU3VjgwIiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMjUgNTlMNTAgNDFMNzUgNTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjYyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIGZpbGw9IiNmMmE2MmUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA3MWgyNE01MCA2MnYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDxwYXRoIGQ9Ik02IDc3TDUwIDg2TDk0IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMmE1YyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPC9zdmc+Cg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4267,7 +4267,8 @@ td.num .catid { display: block; font-size: 12px; font-weight: 500; letter-spacin
   .sidefoot { margin-top: auto; padding-bottom: 4px; }
   .menubtn { display: none; }
   .sidemenu { position: static; width: 100%; max-height: none; overflow: visible; visibility: visible; opacity: 1; transform: none; background: transparent; box-shadow: none; padding: 12px 0 0; gap: 28px; transition: none; }
-  .sidemenu .tabs { gap: 10px; }
+  .sidemenu .tabs { gap: 16px; }
+  .sidemenu .tabs + .tabs { margin-top: 16px; }
   .sidemenu .tabs button { min-height: 52px; padding: 0 14px; font-size: 16px; }
 }
 
@@ -5268,6 +5269,17 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 .manage:hover svg, .manage.on svg { color: currentColor; }
 .manage.on { background: var(--acc1); color: var(--on-acc); box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ink); }
 html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) svg { color: var(--char); } /* light button in dark mode: dark text and shield */
+
+/* Recently viewed: the last few items used, under the side options. */
+.recent { border-top: 1px solid #2E4366; padding-top: 16px; }
+.recent h2 { margin: 0 0 8px; padding: 0 12px; font-size: 15px; font-weight: 600; color: var(--on-dark); }
+.recent ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.recent button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--on-dark); text-align: left; cursor: pointer; }
+.recent button:hover { background: rgba(255, 255, 255, .08); }
+.recent button:focus-visible { outline: 2px solid var(--acc1); outline-offset: -2px; }
+.recent b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.recent span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--on-dark-mute); }
+@media (max-width: 640px) { .recent li:nth-child(n+4) { display: none; } } /* phone menu: 3, so Edit tab names stays in view */
 </style>
     <script>
 /* Apply dark mode before the page draws: the signed-in person's profile, or this device's setting. */
@@ -5413,6 +5425,7 @@ html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) s
             <div class="tabs" id="tabs" role="tablist" aria-orientation="vertical"></div>
             <div class="tabs"><button id="apBtn" hidden><i class="dot"></i><span class="lb">App problems?</span></button></div>
           </div>
+          <div class="recent" id="recent" hidden><h2>Recently Viewed</h2><ol id="recentList"></ol></div>
           <div class="sidefoot"><button class="ghost" id="editNames">Edit tab names</button></div>
         </div>
       </nav>
@@ -16182,6 +16195,7 @@ var ZXING_Z = [
     document.body.classList.toggle("onmg", onMg); // Back up / Restore / Export CSV show only here
     renderTop();
     renderAuth();
+    renderRecent();
     if (!$("home").hidden) sess ? renderHome() : homePage(false);
     if (onSide) {
       renderSide();
@@ -16742,6 +16756,7 @@ var ZXING_Z = [
       render();
       return;
     }
+    recentAdd(it);
     if (b.dataset.act === "hist") return openHist(it);
     if (!can("qty")) {
       deny("add or edit quantities");
@@ -16760,6 +16775,53 @@ var ZXING_Z = [
     save();
     it.q = d.q;
     render();
+  });
+
+  // Recently viewed: the last 5 items whose card was used (History, Edit, + or -), kept on this device.
+  var RECENT = "wh-recent";
+  function recentList() {
+    try {
+      return JSON.parse(localStorage.getItem(RECENT)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function recentAdd(it) {
+    var r = recentList().filter(function (x) {
+      return x.id !== it.id;
+    });
+    r.unshift({ id: it.id, n: it.n, d: String(it.d).slice(0, 60) });
+    localStorage.setItem(RECENT, JSON.stringify(r.slice(0, 5)));
+    renderRecent();
+  }
+  function renderRecent() {
+    var r = recentList();
+    $("recent").hidden = !sess || !r.length;
+    $("recentList").innerHTML = r
+      .map(function (x) {
+        return '<li><button type="button" data-rn="' + esc(x.n) + '" title="' + esc(x.d) + '"><b>' + esc(x.n) + "</b><span>" + esc(x.d) + "</span></button></li>";
+      })
+      .join("");
+    // Desktop column: show only as many as fit, so Customize stays in view; none fit (short screens): hide the list.
+    // Phones show all of them in the menu box.
+    var lis = $("recentList").children,
+      side = $("recent").closest(".side");
+    if (matchMedia("(min-width: 641px)").matches)
+      for (var i = lis.length - 1; i >= 0 && side.scrollHeight > side.clientHeight; i--) lis[i].hidden = true;
+    if (lis.length && lis[0].hidden) $("recent").hidden = true;
+  }
+  addEventListener("resize", renderRecent);
+  // Picking one searches its item number on the items screen.
+  $("recentList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-rn]");
+    if (!b) return;
+    sideMenu(false);
+    if (!$("home").hidden) homePage(false);
+    st.lowOnly = false;
+    st.sel = "a";
+    $("q").value = b.dataset.rn;
+    shown = PAGE;
+    $("topnav").children[1].click();
   });
 
   // Item history: every quantity change, transfer and EWO use synced in the quantity log, newest first.

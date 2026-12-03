@@ -4250,7 +4250,8 @@ td.num .catid { display: block; font-size: 12px; font-weight: 500; letter-spacin
   .sidefoot { margin-top: auto; padding-bottom: 4px; }
   .menubtn { display: none; }
   .sidemenu { position: static; width: 100%; max-height: none; overflow: visible; visibility: visible; opacity: 1; transform: none; background: transparent; box-shadow: none; padding: 12px 0 0; gap: 28px; transition: none; }
-  .sidemenu .tabs { gap: 10px; }
+  .sidemenu .tabs { gap: 16px; }
+  .sidemenu .tabs + .tabs { margin-top: 16px; }
   .sidemenu .tabs button { min-height: 52px; padding: 0 14px; font-size: 16px; }
 }
 
@@ -5251,3 +5252,14 @@ button.grnhp[aria-pressed="true"] { border-color: var(--acc1); background: var(-
 .manage:hover svg, .manage.on svg { color: currentColor; }
 .manage.on { background: var(--acc1); color: var(--on-acc); box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ink); }
 html.dark .manage:not(.on):not(:hover), html.dark .manage:not(.on):not(:hover) svg { color: var(--char); } /* light button in dark mode: dark text and shield */
+
+/* Recently viewed: the last few items used, under the side options. */
+.recent { border-top: 1px solid #2E4366; padding-top: 16px; }
+.recent h2 { margin: 0 0 8px; padding: 0 12px; font-size: 15px; font-weight: 600; color: var(--on-dark); }
+.recent ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.recent button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--on-dark); text-align: left; cursor: pointer; }
+.recent button:hover { background: rgba(255, 255, 255, .08); }
+.recent button:focus-visible { outline: 2px solid var(--acc1); outline-offset: -2px; }
+.recent b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.recent span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--on-dark-mute); }
+@media (max-width: 640px) { .recent li:nth-child(n+4) { display: none; } } /* phone menu: 3, so Edit tab names stays in view */

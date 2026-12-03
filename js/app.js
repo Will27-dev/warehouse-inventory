@@ -542,6 +542,7 @@
     document.body.classList.toggle("onmg", onMg); // Back up / Restore / Export CSV show only here
     renderTop();
     renderAuth();
+    renderRecent();
     if (!$("home").hidden) sess ? renderHome() : homePage(false);
     if (onSide) {
       renderSide();
@@ -1102,6 +1103,7 @@
       render();
       return;
     }
+    recentAdd(it);
     if (b.dataset.act === "hist") return openHist(it);
     if (!can("qty")) {
       deny("add or edit quantities");
@@ -1120,6 +1122,53 @@
     save();
     it.q = d.q;
     render();
+  });
+
+  // Recently viewed: the last 5 items whose card was used (History, Edit, + or -), kept on this device.
+  var RECENT = "wh-recent";
+  function recentList() {
+    try {
+      return JSON.parse(localStorage.getItem(RECENT)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function recentAdd(it) {
+    var r = recentList().filter(function (x) {
+      return x.id !== it.id;
+    });
+    r.unshift({ id: it.id, n: it.n, d: String(it.d).slice(0, 60) });
+    localStorage.setItem(RECENT, JSON.stringify(r.slice(0, 5)));
+    renderRecent();
+  }
+  function renderRecent() {
+    var r = recentList();
+    $("recent").hidden = !sess || !r.length;
+    $("recentList").innerHTML = r
+      .map(function (x) {
+        return '<li><button type="button" data-rn="' + esc(x.n) + '" title="' + esc(x.d) + '"><b>' + esc(x.n) + "</b><span>" + esc(x.d) + "</span></button></li>";
+      })
+      .join("");
+    // Desktop column: show only as many as fit, so Customize stays in view; none fit (short screens): hide the list.
+    // Phones show all of them in the menu box.
+    var lis = $("recentList").children,
+      side = $("recent").closest(".side");
+    if (matchMedia("(min-width: 641px)").matches)
+      for (var i = lis.length - 1; i >= 0 && side.scrollHeight > side.clientHeight; i--) lis[i].hidden = true;
+    if (lis.length && lis[0].hidden) $("recent").hidden = true;
+  }
+  addEventListener("resize", renderRecent);
+  // Picking one searches its item number on the items screen.
+  $("recentList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-rn]");
+    if (!b) return;
+    sideMenu(false);
+    if (!$("home").hidden) homePage(false);
+    st.lowOnly = false;
+    st.sel = "a";
+    $("q").value = b.dataset.rn;
+    shown = PAGE;
+    $("topnav").children[1].click();
   });
 
   // Item history: every quantity change, transfer and EWO use synced in the quantity log, newest first.
